@@ -17,6 +17,19 @@ export interface JourneyScoreEngineOptions {
   customWeights?: Partial<Record<JourneyGoalKind, number>>;
   timeZone?: string;
   evaluatedAt?: string;
+  /**
+   * JORNADA v1.0: o peso de cada missão é da categoria, dividido entre as metas aplicáveis
+   * dessa categoria no dia (duas metas de hidratação não dobram o peso da hidratação).
+   */
+  splitKindWeight?: boolean;
+  /**
+   * JORNADA v1.0: dia com metas aplicáveis e nenhum registro é "ausência de dados" (não avaliável),
+   * não zero. Com ao menos um registro, metas sem registro continuam no denominador para que a
+   * ausência seletiva não eleve a pontuação.
+   */
+  absenceAsNoData?: boolean;
+  /** Datas civis com falha técnica de sincronização conhecida: não avaliáveis. */
+  syncFailure?: boolean;
 }
 
 export interface JourneyScoreCalculationInput {
@@ -288,6 +301,53 @@ export function calculateDailyJourneyScore(
     });
   }
 
+  // 2b. Divisão do peso da categoria entre as metas aplicáveis do dia (JORNADA v1.0)
+  if (options.splitKindWeight) {
+    const perKind = new Map<string, number>();
+    for (const item of breakdown)
+      if (item.status === "eligible") perKind.set(item.kind, (perKind.get(item.kind) ?? 0) + 1);
+    totalEligibleWeight = 0;
+    achievedWeight = 0;
+    for (const item of breakdown) {
+      if (item.status !== "eligible") continue;
+      const share = perKind.get(item.kind) ?? 1;
+      item.weight = item.weight / share;
+      const contributed = item.weight * item.completionRatio;
+      item.contributedWeight = Math.round(contributed * 100) / 100;
+      totalEligibleWeight += item.weight;
+      achievedWeight += contributed;
+    }
+  }
+
+  const unavailable = (
+    reason: "no_records" | "sync_failure",
+    summary: string,
+  ): JourneyScoreResult =>
+    journeyScoreResultSchema.parse({
+      clinicId,
+      patientId,
+      evaluatedDate,
+      status: "not_evaluable",
+      score: null,
+      totalEligibleWeight: 0,
+      achievedWeight: 0,
+      breakdown,
+      rulesVersion: "v0.11.3",
+      evaluatedAt,
+      summary,
+      unavailableReason: reason,
+    });
+  // Falha técnica conhecida nunca vira pontuação, alta ou baixa.
+  if (options.syncFailure)
+    return unavailable("sync_failure", "Dia não avaliável: falha técnica de sincronização");
+  const eligibleItems = breakdown.filter((item) => item.status === "eligible");
+  if (
+    options.absenceAsNoData &&
+    eligibleItems.length > 0 &&
+    eligibleItems.every((item) => item.evidenceCount === 0)
+  )
+    return unavailable("no_records", "Dia não avaliável: nenhum registro nas metas aplicáveis");
+
   // 3. Verificação de dia não avaliável (PRD §11.4)
   if (totalEligibleWeight === 0) {
     const notEvaluableResult: JourneyScoreResult = {
@@ -302,6 +362,7 @@ export function calculateDailyJourneyScore(
       rulesVersion: "v0.11.3",
       evaluatedAt,
       summary: "Dia não avaliável: nenhuma meta elegível ativa para a data informada",
+      unavailableReason: "no_eligible_goals",
     };
     return journeyScoreResultSchema.parse(notEvaluableResult);
   }

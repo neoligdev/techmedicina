@@ -1,8 +1,6 @@
 import "@tanstack/react-start/server-only";
 import { z } from "zod";
 import {
-  DEFAULT_JOURNEY_WEIGHTS,
-  type JourneyGoalKind,
   type JourneyScoreResult,
   type ShieldCalculationResult,
   journeyScoreEventSchema,
@@ -11,6 +9,9 @@ import {
 import { ShieldService } from "@/features/journey/shield-service";
 import type { ShieldRepository } from "@/features/journey/shield-repository";
 import { calculateDailyJourneyScore } from "./score-engine";
+import { type JourneyScoringPolicy, journeyScoringPolicySchema } from "./journey-policy";
+
+export { journeyScoringPolicySchema, type JourneyScoringPolicy };
 
 /**
  * Processamento JORNADA → ESCUDOS (local, server-only, sem ativação).
@@ -23,25 +24,10 @@ import { calculateDailyJourneyScore } from "./score-engine";
  *   em vez de ser descartada silenciosamente.
  * - Não autoriza ninguém: o chamador precisa ser uma identidade de servidor confiável e o
  *   repositório precisa aplicar as próprias guardas de banco.
+ * - Sem nenhum dia avaliável e sem estado anterior, nada é gravado: o paciente não recebe
+ *   Origem automaticamente sem avaliação válida (a migração 050 aplica a mesma regra no banco).
+ * - Dias com falha técnica de sincronização informada ficam fora da janela como "sync_failure".
  */
-const kinds = Object.keys(DEFAULT_JOURNEY_WEIGHTS) as JourneyGoalKind[];
-
-export const journeyScoringPolicySchema = z
-  .object({
-    rulesVersion: z.string().trim().min(1).max(64),
-    weights: z
-      .object(
-        Object.fromEntries(
-          kinds.map((kind) => [kind, z.number().finite().positive().max(1000)]),
-        ) as {
-          [K in JourneyGoalKind]: z.ZodNumber;
-        },
-      )
-      .strict(),
-  })
-  .strict();
-export type JourneyScoringPolicy = z.infer<typeof journeyScoringPolicySchema>;
-
 const isoDate = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}$/)
@@ -67,6 +53,8 @@ const processorInputSchema = z
     goals: z.array(journeyScoreGoalSchema).max(200),
     events: z.array(journeyScoreEventSchema).max(5000),
     policy: journeyScoringPolicySchema,
+    /** Datas locais com falha técnica de sincronização conhecida (não são zero nem regressão). */
+    syncFailureDates: z.array(isoDate).max(7).default([]),
     requesterUserId: z.string().uuid(),
   })
   .strict();
@@ -89,11 +77,20 @@ export function journeyWindowDates(targetDate: string): string[] {
   });
 }
 
-export interface JourneyShieldProcessorResult {
-  rulesVersion: string;
-  dailyScores: JourneyScoreResult[];
-  shield: ShieldCalculationResult;
-}
+export type JourneyShieldProcessorResult =
+  | {
+      outcome: "evaluated";
+      rulesVersion: string;
+      dailyScores: JourneyScoreResult[];
+      shield: ShieldCalculationResult;
+    }
+  | {
+      /** Nenhum dia avaliável e nenhum escudo anterior: nada foi gravado. */
+      outcome: "insufficient_data";
+      rulesVersion: string;
+      dailyScores: JourneyScoreResult[];
+      shield: null;
+    };
 
 export async function processJourneyShieldWindow(
   rawInput: JourneyShieldProcessorInput,
@@ -109,6 +106,7 @@ export async function processJourneyShieldWindow(
   if (input.events.some((event) => !goalIds.has(event.goalId)))
     throw new Error("Event references a goal outside the provided set");
 
+  const syncFailures = new Set(input.syncFailureDates);
   const dailyScores = journeyWindowDates(input.targetDate).map((evaluatedDate) =>
     calculateDailyJourneyScore({
       clinicId: input.clinicId,
@@ -119,11 +117,26 @@ export async function processJourneyShieldWindow(
       // Every kind is present in the policy, so engine defaults and per-goal weights never apply.
       options: {
         customWeights: input.policy.weights,
+        splitKindWeight: input.policy.splitKindWeight,
+        absenceAsNoData: input.policy.absenceAsNoData,
+        syncFailure: syncFailures.has(evaluatedDate),
         timeZone: input.timeZone,
         evaluatedAt: input.evaluatedAt,
       },
     }),
   );
+
+  const hasValidEvaluation = dailyScores.some((score) => score.status === "evaluated");
+  if (!hasValidEvaluation) {
+    const existing = await repository.getState(input.clinicId, input.patientId);
+    if (!existing)
+      return {
+        outcome: "insufficient_data",
+        rulesVersion: input.policy.rulesVersion,
+        dailyScores,
+        shield: null,
+      };
+  }
 
   const shield = await new ShieldService(repository).evaluateAndPersistShield({
     clinicId: input.clinicId,
@@ -136,5 +149,5 @@ export async function processJourneyShieldWindow(
       requester: { userId: input.requesterUserId, role: "system", clinicId: input.clinicId },
     },
   });
-  return { rulesVersion: input.policy.rulesVersion, dailyScores, shield };
+  return { outcome: "evaluated", rulesVersion: input.policy.rulesVersion, dailyScores, shield };
 }

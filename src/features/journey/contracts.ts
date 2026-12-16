@@ -178,6 +178,8 @@ export const journeyScoreResultSchema = z
     rulesVersion: z.literal("v0.11.3"),
     evaluatedAt: z.string().datetime(),
     summary: z.string(),
+    /** Motivo de um dia não avaliável; ausência de dados nunca é convertida em zero. */
+    unavailableReason: z.enum(["no_eligible_goals", "no_records", "sync_failure"]).optional(),
   })
   .strict();
 

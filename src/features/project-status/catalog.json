@@ -3916,6 +3916,42 @@
       "done": "Módulo server-only processJourneyShieldWindow calcula as sete pontuações diárias com o motor existente a partir de metas/eventos persistidos e entrega a janela ao ShieldService. Exige política explícita com peso para todas as missões e versão de regras (nunca usa os pesos de exemplo do PRD §11.4), datas civis no fuso informado, recusa por inteiro entrada de outra clínica/paciente ou evento de meta desconhecida e não converte dias sem meta elegível em zero. 8 testes; suíte, tipos e build aprovados.",
       "next": "Sem rota, worker ou ativação. Depende de política de pesos aprovada, de identidade de servidor confiável para gravar (014 não aplicada; detecção de service_role da 014 usa GUC legado e deve ser revista), da decisão sobre dia com metas elegíveis e nenhum registro e da leitura dos eventos persistidos no servidor.",
       "requirements": []
+    },
+    {
+      "id": "CLOUD-READ-AUDIT-20261216",
+      "title": "Auditoria somente leitura do Cloud (migrações, RLS, RPCs, grants, domínios)",
+      "parent": "8.10",
+      "authors": [
+        "Claude Code"
+      ],
+      "status": "done",
+      "done": "Consulta apenas a catálogos/metadados, sem conteúdo clínico e sem escrita. Aplicadas: 001–013, 034–035, 041, 042, 044. Ausentes: 014–033, 036–040, 043, 045–049. 19 tabelas com RLS, anon sem leitura, authenticated sem escrita direta, funções com search_path vazio. Divergência: a 014 recria a restrição de recursos sem hydration_records e quebraria a 041 se aplicada sozinha. Relatório em docs/AUDITORIA_CLOUD_LEITURA_20261216.md.",
+      "next": "Decisão do proprietário sobre a ordem de aplicação remota (014 + 050 juntas, depois 015–033/043/045–049) com autorização específica.",
+      "requirements": []
+    },
+    {
+      "id": "SHIELD-TRANSITION-HARDENING-050",
+      "title": "Migração 050: gravação de escudos só pelo motor oficial (correção local da 014)",
+      "parent": "8.10",
+      "authors": [
+        "Claude Code"
+      ],
+      "status": "done",
+      "done": "Nova migração local 050 (não aplicada no Cloud): restaura hydration_records na restrição de recursos; gravação de escudos só por service_role sem usuário (lê request.jwt.claims e o GUC legado), médicos e pacientes negados mesmo com grant; validação de faixas, coerência média/dias/provisório, paciente ativo em clínica ativa, data não obsoleta, maior escudo não diminui, evento de histórico coerente, idempotência com detecção de conflito, sem escudo inicial sem avaliação válida; auditoria imutável (inclusive TRUNCATE) e permissões revistas. 14 testes PGlite.",
+      "next": "Aplicar 014 e 050 juntas no Cloud somente com autorização específica; criar o worker de servidor que chama o processador.",
+      "requirements": []
+    },
+    {
+      "id": "JOURNEY-V1-POLICY",
+      "title": "JORNADA v1.0: matriz de pesos provisória, ausência de dados e falha de sincronização",
+      "parent": "8.10",
+      "authors": [
+        "Claude Code"
+      ],
+      "status": "done",
+      "done": "Política jornada-v1.0 (sono, atividade e alimentação 20; medicação 15; hidratação e emocional 10; outros compromissos 5 repartidos em check-in 2,5 e protocolo 2,5), opcional e versionada; regras v0.11.3 preservadas. Motor: peso da categoria dividido entre metas da mesma categoria; dia sem nenhum registro vira não avaliável (no_records) em vez de zero; meta aplicável sem registro em dia com registros conta como não cumprida (evita inflação por ausência seletiva); falha de sincronização informada fica fora da média; motivo do dia não avaliável exposto. Processador não grava escudo inicial sem avaliação válida. 16 testes.",
+      "next": "Validação do proprietário/responsável clínico da matriz e da repartição de 'outros compromissos'; registro de não cumprimento comprovado; política gerida pelo Super ADM com auditoria.",
+      "requirements": []
     }
   ]
 }

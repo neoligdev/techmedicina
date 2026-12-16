@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { InMemoryShieldRepository } from "@/features/journey/shield-repository";
+import { JOURNEY_POLICY_V1_0, totalPolicyWeight } from "@/lib/journey/journey-policy";
 import {
   JourneyScopeError,
   journeyWindowDates,
@@ -27,6 +28,8 @@ const policy = {
     check_in: 1,
     protocol: 1,
   },
+  splitKindWeight: false,
+  absenceAsNoData: false,
 };
 const goals = [
   {
@@ -98,8 +101,9 @@ describe("Processador JORNADA → ESCUDOS (local)", () => {
     expect(result.dailyScores).toHaveLength(7);
     // Sono (peso 3) cumprido, hidratação (peso 1) não: 3/4 = 75, nunca os pesos padrão (15/25 = 60).
     for (const day of result.dailyScores) expect(day.score).toBe(75);
-    expect(result.shield.state.activeShield).toBe("equilibrio");
-    expect(result.shield.state.isProvisional).toBe(false);
+    expect(result.outcome).toBe("evaluated");
+    expect(result.shield?.state.activeShield).toBe("equilibrio");
+    expect(result.shield?.state.isProvisional).toBe(false);
   });
 
   it("atribui eventos ao dia civil do fuso informado, não ao dia UTC", async () => {
@@ -113,15 +117,18 @@ describe("Processador JORNADA → ESCUDOS (local)", () => {
     expect(last?.score).toBe(25);
   });
 
-  it("sem metas elegíveis os dias ficam não avaliáveis, sem virar zero", async () => {
-    const result = await processJourneyShieldWindow(
-      input({ goals: [], events: [] }),
-      new InMemoryShieldRepository(),
-    );
+  it("sem metas elegíveis os dias ficam não avaliáveis e nada é gravado (sem Origem automática)", async () => {
+    const repository = new InMemoryShieldRepository();
+    const result = await processJourneyShieldWindow(input({ goals: [], events: [] }), repository);
     expect(result.dailyScores.every((day) => day.status === "not_evaluable")).toBe(true);
     expect(result.dailyScores.every((day) => day.score === null)).toBe(true);
-    expect(result.shield.state.evaluableDaysCount).toBe(0);
-    expect(result.shield.state.scoreAverage ?? null).toBeNull();
+    expect(result.dailyScores.every((day) => day.unavailableReason === "no_eligible_goals")).toBe(
+      true,
+    );
+    expect(result.outcome).toBe("insufficient_data");
+    expect(result.shield).toBeNull();
+    expect(await repository.getState(clinic, patient)).toBeNull();
+    expect(await repository.getHistory(clinic, patient)).toEqual([]);
   });
 
   it("recusa política incompleta em vez de completar com pesos padrão", async () => {
@@ -173,5 +180,130 @@ describe("Processador JORNADA → ESCUDOS (local)", () => {
     const first = await repository.getHistory(clinic, patient);
     await processJourneyShieldWindow(input({ events }), repository);
     expect(await repository.getHistory(clinic, patient)).toEqual(first);
+  });
+});
+
+describe("JORNADA v1.0 (política provisória do proprietário)", () => {
+  const ids = {
+    activity: "41000000-0000-4000-8000-000000000001",
+    nutrition: "41000000-0000-4000-8000-000000000002",
+    nutrition2: "41000000-0000-4000-8000-000000000003",
+  };
+  const goal = (id: string, kind: "activity" | "nutrition" | "sleep") => ({
+    id,
+    clinicId: clinic,
+    patientId: patient,
+    kind,
+    effectiveFrom: "2026-01-01T00:00:00.000Z",
+  });
+  const v1 = (overrides: Partial<JourneyShieldProcessorInput> = {}) =>
+    input({ policy: JOURNEY_POLICY_V1_0, ...overrides });
+  const everyDay = (goalId: string) =>
+    journeyWindowDates("2026-12-14").map((day) => event(goalId, `${day}T15:00:00.000Z`));
+
+  it("soma 100 e usa a matriz sono/atividade/alimentação 20, medicação 15, hidratação/emocional 10, outros 5", () => {
+    expect(totalPolicyWeight(JOURNEY_POLICY_V1_0)).toBe(100);
+    expect(JOURNEY_POLICY_V1_0.weights).toMatchObject({
+      sleep: 20,
+      activity: 20,
+      nutrition: 20,
+      medication: 15,
+      hydration: 10,
+      emotion: 10,
+    });
+    expect(JOURNEY_POLICY_V1_0.weights.check_in + JOURNEY_POLICY_V1_0.weights.protocol).toBe(5);
+  });
+
+  it("normaliza pelas metas aplicáveis: sem medicação prescrita, 100 continua alcançável", async () => {
+    const result = await processJourneyShieldWindow(
+      v1({
+        goals: [goal(sleepGoal, "sleep"), goal(ids.activity, "activity")],
+        events: [...everyDay(sleepGoal), ...everyDay(ids.activity)],
+      }),
+      new InMemoryShieldRepository(),
+    );
+    expect(result.rulesVersion).toBe("jornada-v1.0");
+    for (const day of result.dailyScores) expect(day.score).toBe(100);
+    expect(result.shield?.state.activeShield).toBe("plenitude");
+  });
+
+  it("várias metas da mesma categoria dividem o peso, sem multiplicar a categoria", async () => {
+    const result = await processJourneyShieldWindow(
+      v1({
+        goals: [
+          goal(ids.nutrition, "nutrition"),
+          goal(ids.nutrition2, "nutrition"),
+          goal(ids.activity, "activity"),
+        ],
+        // Atividade cumprida, só uma das duas metas de alimentação cumprida.
+        events: [...everyDay(ids.activity), ...everyDay(ids.nutrition)],
+      }),
+      new InMemoryShieldRepository(),
+    );
+    // (20 + 10) / (20 + 20) = 75. Sem divisão seria (20 + 20) / 60 = 67.
+    for (const day of result.dailyScores) expect(day.score).toBe(75);
+  });
+
+  it("dia sem nenhum registro é ausência de dados: não vira zero nem regride o escudo", async () => {
+    const repository = new InMemoryShieldRepository();
+    const days = journeyWindowDates("2026-12-14");
+    const events = days.slice(0, 3).map((day) => event(sleepGoal, `${day}T15:00:00.000Z`));
+    const result = await processJourneyShieldWindow(
+      v1({ goals: [goal(sleepGoal, "sleep")], events }),
+      repository,
+    );
+    const missing = result.dailyScores.slice(3);
+    expect(missing.every((day) => day.status === "not_evaluable")).toBe(true);
+    expect(missing.every((day) => day.unavailableReason === "no_records")).toBe(true);
+    expect(result.shield?.state.evaluableDaysCount).toBe(3);
+    expect(result.shield?.state.isProvisional).toBe(true);
+    expect(result.shield?.state.consecutiveLowDays).toBe(0);
+  });
+
+  it("ausência seletiva não infla: meta aplicável sem registro conta como não cumprida no dia com registros", async () => {
+    const result = await processJourneyShieldWindow(
+      v1({
+        goals: [goal(sleepGoal, "sleep"), goal(ids.activity, "activity")],
+        events: everyDay(sleepGoal),
+      }),
+      new InMemoryShieldRepository(),
+    );
+    for (const day of result.dailyScores) expect(day.score).toBe(50);
+    expect(result.shield?.state.activeShield).toBe("ritmo");
+  });
+
+  it("falha técnica de sincronização fica fora da média, sem pontuação alta ou baixa", async () => {
+    const days = journeyWindowDates("2026-12-14");
+    const result = await processJourneyShieldWindow(
+      v1({
+        goals: [goal(sleepGoal, "sleep")],
+        events: everyDay(sleepGoal),
+        syncFailureDates: days.slice(6),
+      }),
+      new InMemoryShieldRepository(),
+    );
+    const last = result.dailyScores.at(-1);
+    expect(last?.status).toBe("not_evaluable");
+    expect(last?.unavailableReason).toBe("sync_failure");
+    expect(result.shield?.state.evaluableDaysCount).toBe(6);
+  });
+
+  it("sem nenhum registro na janela não cria escudo inicial", async () => {
+    const repository = new InMemoryShieldRepository();
+    const result = await processJourneyShieldWindow(
+      v1({ goals: [goal(sleepGoal, "sleep")], events: [] }),
+      repository,
+    );
+    expect(result.outcome).toBe("insufficient_data");
+    expect(await repository.getState(clinic, patient)).toBeNull();
+  });
+
+  it("recusa versão de política com formato inválido", async () => {
+    await expect(
+      processJourneyShieldWindow(
+        v1({ policy: { ...JOURNEY_POLICY_V1_0, rulesVersion: "Jornada V1!" } }),
+        new InMemoryShieldRepository(),
+      ),
+    ).rejects.toThrow();
   });
 });
