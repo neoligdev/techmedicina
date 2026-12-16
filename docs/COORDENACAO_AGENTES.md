@@ -75,3 +75,7 @@ O documento detalhado de transferência encontra-se registrado em `docs/HANDOFF_
 
 
 Nota de consolidação Codex: a referência de 1.112 testes acima pertence ao handoff Antigravity; a contagem efetiva da nova consolidação será registrada separadamente. Responsabilidade técnica por infraestrutura não autoriza mudanças remotas: continuam os limites explícitos da diretriz vigente.
+
+## Diretriz vigente — 16/12/2026: Claude Code desenvolvedor principal
+
+Por instrução expressa do proprietário, Claude Code assume o desenvolvimento integral a partir do PRD consolidado v0.12. Trilha única em develop; main somente com autorização humana. Codex, Antigravity, OpenCode e Lovable mantêm a autoria histórica de suas entregas. Branches dev/codex-backend e checkpoint/d69-d74 são ancestrais de main em 16/12/2026; qa/preview-aa61b4e guarda apenas evidências documentais. Limites remotos inalterados (SQL, DNS, Publish, credenciais, grants). Estado auditado em docs/AUDITORIA_CLAUDE_CODE_20261216.md.
