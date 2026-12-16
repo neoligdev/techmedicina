@@ -1,6 +1,6 @@
 # Status Temporário do Projeto
 
-Atualizado em 31/10/2026. Gerado a partir do catálogo; verde descreve somente o escopo entregue.
+Atualizado em 16/12/2026. Gerado a partir do catálogo; verde descreve somente o escopo entregue.
 
 ## 1 - Processo e estado das decisões 🔵
 
@@ -2839,3 +2839,10 @@ Atualizado em 31/10/2026. Gerado a partir do catálogo; verde descreve somente o
 - **Autores**: Codex
 - **Entregue**: Cliente browser-safe vincula a sessão à conta original, envia um comando e preserva ID/conteúdo após resposta incerta. GET compara escopo/autoria/texto; 404 não confirma falha. Deadline inclui token/rede/corpo; fechamento aborta transportes e ignora respostas tardias. Integração local cliente/HTTP/criptografia/SQL confirma resposta perdida sem duplicar registro. Histórico por página validado. Regressão ampliada: 218 testes/22 arquivos, tipos, lint e build aprovados.
 - **Próximo Passo**: Workspace e contexto profissional/host/KMS reais ainda não integrados. Sem rota ativada, grants clínicos ou 048–049 no Cloud. Instância/comando em memória devem ser removidos ao trocar sessão/paciente; assinatura e homologação continuam pendentes.
+
+## JOURNEY-SHIELD-PROCESSOR - JORNADA → ESCUDOS: processador determinístico da janela de 7 dias — local 🟢
+
+- **Status**: 🟢 Concluído no escopo descrito
+- **Autores**: Claude Code
+- **Entregue**: Módulo server-only processJourneyShieldWindow calcula as sete pontuações diárias com o motor existente a partir de metas/eventos persistidos e entrega a janela ao ShieldService. Exige política explícita com peso para todas as missões e versão de regras (nunca usa os pesos de exemplo do PRD §11.4), datas civis no fuso informado, recusa por inteiro entrada de outra clínica/paciente ou evento de meta desconhecida e não converte dias sem meta elegível em zero. 8 testes; suíte, tipos e build aprovados.
+- **Próximo Passo**: Sem rota, worker ou ativação. Depende de política de pesos aprovada, de identidade de servidor confiável para gravar (014 não aplicada; detecção de service_role da 014 usa GUC legado e deve ser revista), da decisão sobre dia com metas elegíveis e nenhum registro e da leitura dos eventos persistidos no servidor.
