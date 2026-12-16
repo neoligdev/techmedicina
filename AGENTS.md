@@ -11,6 +11,12 @@
 
 <!-- LOVABLE:END -->
 
+## Créditos do Lovable (diretriz do proprietário, 16/12/2026)
+
+- Não consumir créditos do Lovable. Nenhum agente (Claude Code, Codex, Antigravity, OpenCode ou outro) deve enviar mensagens ou prompts ao agente/chat do Lovable (incluindo Ask Lovable e `send_message`), criar ou remixar projetos, nem usar habilidades de anúncios, mídia ou SEO do Lovable.
+- Alterações de código são feitas diretamente neste repositório GitHub; a sincronização com o Lovable traz as mudanças ao editor sem custo de créditos.
+- Publicar/deploy no Lovable somente com autorização explícita do proprietário em cada ocasião.
+
 ## Application architecture
 
 - Extend the existing server-validated login surface for account signup and brokered Google OAuth, without provisioning tenant grants; account creation must not imply clinical authorization.
