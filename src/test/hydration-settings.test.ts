@@ -18,6 +18,7 @@ it("keeps goal absent instead of inventing a recommendation, and validates remin
   for (const patch of [
     { dailyGoalMl: 0 },
     { dailyGoalMl: 1.2 },
+    { dailyGoalMl: 5001 },
     { remindersEnabled: true },
     { reminderTimes: ["24:00"] },
     { reminderTimes: ["09:00", "09:00"] },
@@ -32,6 +33,8 @@ it("keeps goal absent instead of inventing a recommendation, and validates remin
       reminderTimes: ["08:00"],
     }).dailyGoalMl,
   ).toBe(1200);
+  // Teto técnico provisório (051): 5.000 mL aceito, acima recusado.
+  expect(hydrationSettingsSchema.parse({ ...settings, dailyGoalMl: 5000 }).dailyGoalMl).toBe(5000);
 });
 it("validates current settings and historical receipt against own scope and original command", () => {
   const command = {

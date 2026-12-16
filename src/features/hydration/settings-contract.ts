@@ -1,9 +1,14 @@
 import { z } from "zod";
 import { hydrationScopeSchema } from "./contracts";
+/**
+ * Teto técnico provisório da meta diária (diretriz do proprietário, 16/12/2026; migração 051).
+ * Não é recomendação médica e não limita o consumo registrado.
+ */
+export const HYDRATION_DAILY_GOAL_MAX_ML = 5000;
 /** Patient-entered preferences, never a generated prescription or notification delivery. */
 export const hydrationSettingsSchema = z
   .object({
-    dailyGoalMl: z.number().int().positive().max(Number.MAX_SAFE_INTEGER).nullable(),
+    dailyGoalMl: z.number().int().positive().max(HYDRATION_DAILY_GOAL_MAX_ML).nullable(),
     timeZone: z.enum(["America/Bahia", "America/Sao_Paulo", "UTC"]),
     remindersEnabled: z.boolean(),
     reminderTimes: z.array(z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/)).max(24),

@@ -147,7 +147,7 @@ export function HydrationSettingsPanel({
     });
     if (!parsed.success) {
       setMessage(
-        "Confira a meta inteira positiva ou deixe em branco; selecione o fuso e horários únicos HH:mm separados por vírgula (até 24).",
+        "Confira a meta inteira positiva de até 5.000 mL ou deixe em branco; selecione o fuso e horários únicos HH:mm separados por vírgula (até 24).",
       );
       return;
     }
@@ -190,8 +190,9 @@ export function HydrationSettingsPanel({
             />
           </label>
           <p className="text-sm text-muted-foreground">
-            Deixe em branco para não definir uma meta. Alterar este valor não modifica os registros
-            de consumo anteriores.
+            Deixe em branco para não definir uma meta. Limite técnico de 5.000 mL por dia, que não é
+            recomendação médica; siga a orientação da sua equipe, inclusive se houver restrição de
+            líquidos. Alterar este valor não modifica os registros de consumo anteriores.
           </p>
           <label className="block space-y-2">
             <span>Fuso dos lembretes</span>

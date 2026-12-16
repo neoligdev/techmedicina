@@ -58,6 +58,7 @@ beforeAll(async () => {
     "042_own_hydration_list.sql",
     "044_own_hydration_receipt.sql",
     "045_own_hydration_preferences.sql",
+    "051_hydration_goal_cap.sql",
   ])
     await db.exec(
       await readFile(new URL("../../database/migrations/" + file, import.meta.url), "utf8"),
@@ -501,6 +502,7 @@ it("rejects invalid preference payloads without changing revision", async () => 
   for (const bad of [
     { ...settings, dailyGoalMl: 0 },
     { ...settings, dailyGoalMl: -1 },
+    { ...settings, dailyGoalMl: 5001 },
     { ...settings, timeZone: "Europe/London" },
     { ...settings, remindersEnabled: true },
     { ...settings, reminderTimes: ["25:00"] },
@@ -519,4 +521,40 @@ it("rejects invalid preference payloads without changing revision", async () => 
     [clinic],
   );
   expect(current.rows[0]!.value.preferences.revision).toBe(2);
+});
+it("caps only the daily goal at 5000 mL (051) and never truncates recorded consumption", async () => {
+  await login();
+  const current = (
+    await db.query<{ value: { preferences: { revision: number } | null } }>(
+      "SELECT public.tm_get_own_hydration_preferences($1) AS value",
+      [clinic],
+    )
+  ).rows[0]!.value.preferences;
+  const saved = (
+    await db.query<{ value: { preferences: { settings: { dailyGoalMl: number } } } }>(
+      "SELECT public.tm_save_own_hydration_preferences($1,$2::jsonb) AS value",
+      [
+        clinic,
+        JSON.stringify({
+          sourceRequestId: randomUUID(),
+          expectedRevision: current?.revision ?? 0,
+          settings: {
+            dailyGoalMl: 5000,
+            timeZone: "UTC",
+            remindersEnabled: false,
+            reminderTimes: [],
+          },
+        }),
+      ],
+    )
+  ).rows[0]!.value;
+  expect(saved.preferences.settings.dailyGoalMl).toBe(5000);
+  const large = await mutate({
+    kind: "create",
+    recordId: randomUUID(),
+    sourceRequestId: randomUUID(),
+    expectedRevision: 0,
+    document: { volumeMl: 6000, occurredAt: "2026-10-30T12:00:00Z" },
+  });
+  expect(large.record).toMatchObject({ volumeMl: 6000 });
 });

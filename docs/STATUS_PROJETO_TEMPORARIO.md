@@ -2867,3 +2867,10 @@ Atualizado em 16/12/2026. Gerado a partir do catálogo; verde descreve somente o
 - **Autores**: Claude Code
 - **Entregue**: Política jornada-v1.0 (sono, atividade e alimentação 20; medicação 15; hidratação e emocional 10; outros compromissos 5 repartidos em check-in 2,5 e protocolo 2,5), opcional e versionada; regras v0.11.3 preservadas. Motor: peso da categoria dividido entre metas da mesma categoria; dia sem nenhum registro vira não avaliável (no_records) em vez de zero; meta aplicável sem registro em dia com registros conta como não cumprida (evita inflação por ausência seletiva); falha de sincronização informada fica fora da média; motivo do dia não avaliável exposto. Processador não grava escudo inicial sem avaliação válida. 16 testes.
 - **Próximo Passo**: Validação do proprietário/responsável clínico da matriz e da repartição de 'outros compromissos'; registro de não cumprimento comprovado; política gerida pelo Super ADM com auditoria.
+
+## HYDRATION-GOAL-CAP-051 - Hidratação: teto técnico provisório de 5.000 mL na meta diária (migração 051) 🟢
+
+- **Status**: 🟢 Concluído no escopo descrito
+- **Autores**: Claude Code
+- **Entregue**: Nova migração local 051 (045 preservada, não aplicada no Cloud) com gatilho que recusa meta diária acima de 5.000 mL (22023) em novas gravações; contrato e tela limitados a 5.000 com aviso de que não é recomendação médica e de respeitar restrição de líquidos. Consumo registrado não é truncado (teste com 6.000 mL) e o motor não dá bônus acima da meta (razão limitada a 1).
+- **Próximo Passo**: Exceções autorizadas por profissional e restrições clínicas de líquidos dependem de regra clínica aprovada; aplicar 045 e 051 juntas no Cloud somente com autorização.
