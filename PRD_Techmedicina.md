@@ -1488,3 +1488,7 @@ Aplicar o plano incremental de VITALIDADE/JORNADA/ESCUDOS somente após autoriza
 #### Autorização posterior — VJE-1 local, 12/10/2026
 
 Após a revisão documental, o proprietário autorizou somente contratos de metas/eventos, permissões e testes de isolamento locais. Cloud, DNS, infraestrutura, commit/push/deploy e cálculo numérico da VITALIDADE continuam excluídos. A autorização não aprova pesos, limiares ou fórmula nem libera VJE-2. Catálogo local de status atualizado, sem envio ao preview remoto.
+
+#### Decisão do proprietário — JORNADA v1.0, ausência de dados e hidratação, 16/12/2026
+
+Matriz JORNADA v1.0 **provisória, sem validação clínica**: Sono 20, Atividade física 20, Alimentação 20, Adesão medicamentosa 15, Hidratação 10, Bem-estar emocional 10, Outros compromissos de saúde 5. Pesos versionados e geridos pelo Super ADM com auditoria; normalização pelos critérios aplicáveis; dias sem registro não são zero nem regressão; ausência seletiva não infla; falha de sincronização fica fora da média; Origem não é atribuída sem avaliação válida; faixas dos cinco escudos mantidas. Meta diária de hidratação com teto técnico provisório de 5.000 mL (não é recomendação médica; consumo não truncado; sem bônus acima da meta). As regras v0.11.3 permanecem preservadas; a v1.0 é política versionada separada. Incompatibilidades, decisões de implementação e pendências em [DECISAO_JORNADA_V1_0_20261216.md](docs/DECISAO_JORNADA_V1_0_20261216.md). Implementação local nas migrações 050–052, sem aplicação ao Cloud.

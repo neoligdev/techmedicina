@@ -222,3 +222,19 @@ Totais: Pendente 66 · Parcialmente implementado 19 · Implementado localmente 8
 | 32.6 | Critérios de aceite propostos — protocolos                  | P2         | Pendente                           | Sem implementação. (0 entregas)                                                                                                                                                                        | —                                          | Falta implementar e validar critérios de aceite propostos — protocolos, respeitando as decisões pendentes do PRD.                                                                                       |
 | 33   | Critérios de aceite propostos — inovações aprovadas         | P1 · V1    | Parcialmente implementado          | Critério do cálculo didático apenas. (0 entregas)                                                                                                                                                      | —                                          | Faltam fórmulas oficiais, custos homologados, persistência/exportação e uso produtivo. Demais critérios pendentes.                                                                                      |
 | 34   | Prioridade recomendada e decisões pendentes                 | P0 · V1    | Parcialmente implementado          | Prioridades registradas; decisões abertas. (6 entregas)                                                                                                                                                | —                                          | Continuar auditoria e contexto White Label e recursos independentes. Hospedagem/DNS/TLS, contas QA clínicas, keystore, protocolo H59MAX/balança, fornecedores e condições comerciais/clínicas abertas…  |
+
+## Atualização — incrementos de 16/12/2026 (após as diretrizes de continuidade)
+
+Todos locais na develop; nenhum aplicado ao Cloud. Classificação: **Implementado localmente** (testado
+localmente, sem integração remota).
+
+| Entrega | Evidência | Requisito |
+| --- | --- | --- |
+| Auditoria somente leitura do Cloud | `docs/AUDITORIA_CLOUD_LEITURA_20261216.md` | Segurança / migrações |
+| 050 — gravação de escudos endurecida (corrige a 014) | `database/migrations/050_*.sql`, 14 testes | 8.10 ESCUDOS, isolamento |
+| JORNADA v1.0 (política, ausência de dados, sincronização, sem Origem automática) | `src/lib/journey/journey-policy.ts`, 16 testes do processador | 8.10 JORNADA |
+| 051 — teto de 5.000 mL na meta de hidratação | `database/migrations/051_*.sql`, testes de hidratação | Hidratação |
+| 052 — políticas versionadas pelo Super ADM | `database/migrations/052_*.sql`, 5 testes | JORNADA / Super ADM |
+
+Validação: 1559 testes (189 arquivos), tipos, lint (0 erros) e build aprovados.
+Decisões e pendências: `docs/DECISAO_JORNADA_V1_0_20261216.md`.

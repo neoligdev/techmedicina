@@ -2874,3 +2874,10 @@ Atualizado em 16/12/2026. Gerado a partir do catálogo; verde descreve somente o
 - **Autores**: Claude Code
 - **Entregue**: Nova migração local 051 (045 preservada, não aplicada no Cloud) com gatilho que recusa meta diária acima de 5.000 mL (22023) em novas gravações; contrato e tela limitados a 5.000 com aviso de que não é recomendação médica e de respeitar restrição de líquidos. Consumo registrado não é truncado (teste com 6.000 mL) e o motor não dá bônus acima da meta (razão limitada a 1).
 - **Próximo Passo**: Exceções autorizadas por profissional e restrições clínicas de líquidos dependem de regra clínica aprovada; aplicar 045 e 051 juntas no Cloud somente com autorização.
+
+## JOURNEY-POLICY-ADMIN-052 - JORNADA: políticas de pesos versionadas e auditadas pelo Super ADM (migração 052) 🟢
+
+- **Status**: 🟢 Concluído no escopo descrito
+- **Autores**: Claude Code
+- **Entregue**: Nova migração local 052 (não aplicada no Cloud): versões imutáveis de política (pesos das 8 missões, opções de ausência e divisão, justificativa e situação clínica), criação/ativação/listagem só por Super ADM ativo com motivo, ativação atômica que aposenta a vigente, auditoria append-only e leitura da vigente só pelo servidor. Contrato journeyPolicyFromRecord valida o retorno. Decisão e incompatibilidades em docs/DECISAO_JORNADA_V1_0_20261216.md e nota no PRD. 5 testes PGlite.
+- **Próximo Passo**: Tela do Super ADM para criar e ativar versões; ativar jornada-v1.0 após aplicação autorizada de 014+050+052.

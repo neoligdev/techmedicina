@@ -61,3 +61,29 @@ export const JOURNEY_POLICY_V1_0: JourneyScoringPolicy = journeyScoringPolicySch
 export function totalPolicyWeight(policy: JourneyScoringPolicy): number {
   return Object.values(policy.weights).reduce((sum, weight) => sum + weight, 0);
 }
+
+const journeyPolicyRecordSchema = z
+  .object({
+    rulesVersion: z.string(),
+    weights: z.record(z.number()),
+    splitKindWeight: z.boolean(),
+    absenceAsNoData: z.boolean(),
+    rationale: z.string(),
+    clinicalStatus: z.enum(["provisional", "clinically_reviewed"]),
+    createdAt: z.string(),
+    activatedAt: z.string().nullable(),
+    retiredAt: z.string().nullable(),
+    state: z.literal("active"),
+  })
+  .strict();
+
+/** Converte a versão vigente lida do banco (migração 052) na política usada pelo processador. */
+export function journeyPolicyFromRecord(raw: unknown): JourneyScoringPolicy {
+  const record = journeyPolicyRecordSchema.parse(raw);
+  return journeyScoringPolicySchema.parse({
+    rulesVersion: record.rulesVersion,
+    weights: record.weights,
+    splitKindWeight: record.splitKindWeight,
+    absenceAsNoData: record.absenceAsNoData,
+  });
+}
