@@ -87,10 +87,11 @@
       "title": "Prontuário e evoluções",
       "parent": "3",
       "status": "progress",
-      "done": "Ainda não há prontuário funcional validado. C010 (executor OpenCode) implementa unidade de criptografia server-only AES-256-GCM para o texto clínico, com testes unitários e endurecimento R1 (snapshot de contexto, IV/limites estritos); sem persistência, guarda, UI ou assinatura.",
-      "next": "Falta implementar e validar prontuário e evoluções, respeitando as decisões pendentes do PRD.",
+      "done": "Núcleo local server-only de evolução cifrada, autoria e cronologia preservadas, SQL 048 append-only, complemento e auditoria privada preparados. Sem endpoint, KMS ou acesso clínico produtivo. Histórico paginado privado 049/serviço com validação de escopo antes de decifrar e reautorização posterior, testado com 102 evoluções fictícias. Fronteira HTTP local exige contexto profissional verificado, corpo estrito e confirmação por ID sem retry automático; não há rota ativada.",
+      "next": "Integrar interface, Auth/host, cadastro profissional verificado e KMS/backup/rotação. 048–049 não aplicadas no Cloud; assinatura pendente. Não representa prontuário completo.",
       "authors": [
-        "OpenCode"
+        "OpenCode",
+        "Codex"
       ],
       "requirements": [
         "Caixa de texto onde o médico escreve orientações e conclusões e salva um novo registro.",
@@ -324,8 +325,8 @@
       "title": "Hidratação",
       "parent": "8",
       "status": "progress",
-      "done": "Contratos locais de volume/ocorrência e projeção de snapshots por clínica/paciente. Histórico diário, sete dias, mês e ano com fuso explícito; gráfico reutilizável e tabela acessível distinguem ausência de registro e zero informado. Sem metas clínicas automáticas ou armazenamento de saúde no navegador. Núcleo de transições de servidor preparado: criar/corrigir/anular com recibos idempotentes e revisões preservadas, sem persistência ativada. Proposta SQL local 041 persiste registro e recibo/versionamento na mesma transação; nova permissão explícita de hidratação restrita ao próprio paciente ativo. Testes locais cobrem isolamento, revogação e rollback de falha no recibo. Listagem local por intervalo e cursor validado, com fronteira HTTP e cliente preparados, sem rota pública ativada. Runtime e rotas locais de contexto/leitura próprios conferem host White Label verificado e sessão única; grants de Jornada não autorizam hidratação. PWA local integrado ao contexto/leitura próprios: consulta explícita por período/fuso, todas as páginas antes do gráfico, descarte de consulta antiga e remoção ao sair da sessão. Fluxo local completo de registro, correção/anulação versionadas, recuperação de recibo e atualização explícita dos gráficos conectado ao PWA por Codex em 30/10/2026.",
-      "next": "Homologar Cloud/host/identidade com permissões aprovadas; implementar meta diária, lembretes configuráveis e observações seguras da IA. Não há tabelas/funções de hidratação nem vínculos clínicos no Cloud conferido em 30/10.",
+      "done": "Contratos locais de volume/ocorrência e projeção de snapshots por clínica/paciente. Histórico diário, sete dias, mês e ano com fuso explícito; gráfico reutilizável e tabela acessível distinguem ausência de registro e zero informado. Sem metas clínicas automáticas ou armazenamento de saúde no navegador. Núcleo de transições de servidor preparado: criar/corrigir/anular com recibos idempotentes e revisões preservadas, sem persistência ativada. Proposta SQL local 041 persiste registro e recibo/versionamento na mesma transação; nova permissão explícita de hidratação restrita ao próprio paciente ativo. Testes locais cobrem isolamento, revogação e rollback de falha no recibo. Listagem local por intervalo e cursor validado, com fronteira HTTP e cliente preparados, sem rota pública ativada. Runtime e rotas locais de contexto/leitura próprios conferem host White Label verificado e sessão única; grants de Jornada não autorizam hidratação. PWA local integrado ao contexto/leitura próprios: consulta explícita por período/fuso, todas as páginas antes do gráfico, descarte de consulta antiga e remoção ao sair da sessão. Fluxo local completo de registro, correção/anulação versionadas, recuperação de recibo e atualização explícita dos gráficos conectado ao PWA por Codex em 30/10/2026. Cloud: migrações 041, 042 e 044 aplicadas e ACL/RLS conferidas em 30/10, sem dados/grants clínicos. Meta diária informada pelo paciente e horários/fuso de lembretes implementados localmente no PWA, API e proposta SQL 045, sem ativar notificações. Avisos visuais locais na tela de hidratação usam horários confirmados e pausam durante edição/aba oculta, sem confundir fechamento do aviso com consumo. Controle de tentativa de envio e resultados incertos implementado como referência server-only local, sem runtime externo. Fila privada proposta em SQL 046 acrescenta unicidade durável por ocorrência e CAS, testados em PostgreSQL embarcado e conectados ao executor local.",
+      "next": "Homologar 043/domínio, vínculos QA e preferências/045 após autorização; revisar 046, configurar privilégio/autorização de worker, inscrições/consentimento, canal e provedor antes de qualquer envio real. Observações da IA seguem pendentes.",
       "authors": [
         "Codex"
       ],
@@ -3780,8 +3781,128 @@
         "Codex"
       ],
       "status": "done",
-      "done": "PWA integra formulário com consumo e horário com fuso explícitos, correção com revisão e anulação confirmada. Envio único; resposta incerta mantém comando original e bloqueia novos registros até confirmação. Consulta de recibo não grava; repetição exige ação explícita e preserva IDs/payload. Gráficos anteriores são retirados após mudança até recarga manual. Testes de interface, API e PostgreSQL locais aprovados; design e rodapé preservados.",
-      "next": "Cloud conferido em 30/10: nenhuma tabela/função de hidratação e zero pacientes, memberships e grants. Sem homologação real. Migrações, vínculos QA e domínio operacional exigem seus escopos autorizados. Metas, lembretes e observações de IA continuam pendentes; esta entrega não conclui todo o requisito 8.3.",
+      "done": "PWA integra formulário com consumo e horário com fuso explícitos, correção com revisão e anulação confirmada. Envio único; resposta incerta mantém comando original e bloqueia novos registros até confirmação. Consulta de recibo não grava; repetição exige ação explícita e preserva IDs/payload. Gráficos anteriores são retirados após mudança até recarga manual. Testes de interface, API e PostgreSQL locais aprovados; design e rodapé preservados. Após autorização explícita, main 6a4936b enviada e preview conferido com 164 entregas. Cloud 041/042/044 aplicado, RLS e ACL verificados, zero registros/recibos/pacientes/vínculos/grants.",
+      "next": "Persistência preparada no Cloud, mas fluxo real ainda não homologado: 043/cadeia de domínios e vínculos QA não ativados. Metas, lembretes e IA pendentes. O registro desta aplicação é posterior à candidata 6a4936b e aguarda próxima integração autorizada para aparecer no preview.",
+      "requirements": []
+    },
+    {
+      "id": "HYDRATION-PREFERENCES",
+      "title": "Hidratação: meta informada e horários configuráveis no PWA — entrega local",
+      "parent": "8.3",
+      "authors": [
+        "Codex"
+      ],
+      "status": "done",
+      "done": "Painel integrado permite informar/remover meta diária sem valor automático e escolher horários/fuso de lembretes. API deriva escopo do servidor; proposta local 045 persiste preferências com revisão e recibos idempotentes. Resposta incerta exige confirmação original, bloqueia novos comandos e não causa retry automático. Interface distingue preferências salvas de envio de notificações, que não foi habilitado. Regressão ampliada: 97 testes/13 arquivos aprovados; build e lint válidos. Token da tela fica vinculado à conta original, com bloqueio de envio após logout/troca de usuário.",
+      "next": "045 não aplicada no Cloud; main/preview permanecem na candidata autorizada 6a4936b. Homologar preferências após autorização SQL, domínio e vínculos QA. Entrega real de notificações e observações de IA seguem pendentes; nenhuma meta foi prescrita automaticamente.",
+      "requirements": []
+    },
+    {
+      "id": "HYDRATION-FOREGROUND-REMINDERS",
+      "title": "Hidratação: avisos visuais com a tela aberta — entrega local",
+      "parent": "8.3",
+      "authors": [
+        "Codex"
+      ],
+      "status": "done",
+      "done": "Horário/fuso confirmado gera aviso visual genérico somente nesta tela aberta e visível. Uma chave por clínica/paciente/data/hora evita repetição na mesma montagem, inclusive após revisão das preferências e repetição de hora no DST. Edição, confirmação pendente, aba oculta e logout suspendem o aviso. Não registra consumo nem sugere volume; nenhuma permissão de navegador ou serviço foi ativado. Regressão ampliada: 104 testes/14 arquivos aprovados, com tipos/lint/build válidos. Teste integrado confirma que só preferências carregadas e confirmadas geram o aviso.",
+      "next": "Sem entrega em segundo plano, push, SMS/e-mail, recibo de provedor ou deduplicação durável entre abas/reloads. Não recupera horários perdidos. Depende de preferências autorizadas e 045 ainda local para uso real. Main, SQL remoto, DNS/grants e infraestrutura permanecem fora desta entrega; observações de IA pendentes.",
+      "requirements": []
+    },
+    {
+      "id": "HYDRATION-DISPATCH-REFERENCE",
+      "title": "Hidratação: controle de tentativa e resultado de entrega — referência local",
+      "parent": "8.3",
+      "authors": [
+        "Codex"
+      ],
+      "status": "done",
+      "done": "Executor server-only com dependências injetadas exige reivindicação atômica e persistência antes do provedor, revalida preferências/consentimento/destino e recusa horários expirados. Resposta perdida fica incerta e não gera reenvio automático; aceitação do provedor nunca é apresentada como entrega comprovada. Quatorze testes locais cobrem corrida, revogação, escopo, crash e falhas de confirmação, com fila/provedor simulados. Regressão ampliada: 118 testes em 15 arquivos, tipos/lint/build aprovados.",
+      "next": "Não há fila durável, planejador/cron, adaptador real de autorização, canal/provedor, credenciais, destino ou webhook de entrega configurados. Modelo de CAS dos testes não comprova contenção PostgreSQL real. Nenhum SQL, main, serviço ou infraestrutura ativado; opções de canal para segundo plano aguardam definição.",
+      "requirements": []
+    },
+    {
+      "id": "HYDRATION-PRIVATE-QUEUE",
+      "title": "Hidratação: fila privada com unicidade e CAS em SQL — proposta local",
+      "parent": "8.3",
+      "authors": [
+        "Codex"
+      ],
+      "status": "done",
+      "done": "Proposta SQL 046 cria fila privada, ocorrência única por clínica/paciente/data/hora, reivindicação e transições por revisão/tentativa, sem voltar estados terminais para fila. Adaptador server-only liga o executor ao SQL. Testes PostgreSQL embarcado verificam IDs diferentes no mesmo slot, DST, resultado incerto preservado entre instâncias e acesso negado inclusive a papel com permissões padrão herdadas. Regressão ampliada: 127 testes em 16 arquivos aprovados; SQL final revalidado em 9 testes, build e lint válidos.",
+      "next": "046 não aplicada no Cloud e sem role/credencial de worker, planejador/cron ou provedor configurados. Testes em uma instância embarcada não comprovam concorrência entre conexões PostgreSQL reais nem recuperação de disco. Entrega de notificações, inscrições/consentimento atuais e homologação dependem de integrações/autorização próprias. Main e 045 continuam pendentes de autorização explícita.",
+      "requirements": []
+    },
+    {
+      "id": "HYDRATION-BATCH-PLANNER",
+      "title": "Hidratação: planejador limitado e checkpoint por minuto — referência local",
+      "parent": "8.3",
+      "authors": [
+        "Codex"
+      ],
+      "status": "done",
+      "done": "Planejador server-only valida toda a página antes de gravar, limita 100 candidatos, exige ordenação e cursor coerentes e considera só o minuto atual. Falha não devolve checkpoint avançado; repetição depende da unicidade da fila 046. Testes locais com dependências simuladas cobrem páginas inválidas, janela expirada, retorno estrangeiro e resposta perdida.",
+      "next": "Fonte privada, adaptador de enqueue e testes integrados locais acrescentados na entrega HYDRATION-PLANNING-SQL. Aplicação remota, identidade/transporte operacional, cron, canal e consentimento seguem pendentes; não representa conclusão integral do requisito 8.3.",
+      "requirements": []
+    },
+    {
+      "id": "HYDRATION-PLANNING-SQL",
+      "title": "Hidratação: fonte privada e planejamento integrado à fila — proposta local",
+      "parent": "8.3",
+      "authors": [
+        "Codex"
+      ],
+      "status": "done",
+      "done": "Proposta 047 lista preferências elegíveis por cursor, com limite 100 e acesso restrito. Adaptador server-only conecta a seleção ao enqueue 046. Testes PostgreSQL embarcado percorrem 102 pacientes fictícios entre duas clínicas, repetem lotes sem duplicar ocorrências, simulam resposta perdida após commit e recusam revogação no intervalo. Função inacessível aos papéis de aplicação e a grants padrão herdados. Regressão ampliada: 142 testes em 17 arquivos, lint e build aprovados.",
+      "next": "045–047 não aplicadas no Cloud. Sem identidade/transporte operacional do worker, scheduler, canal, consentimento/inscrição ou entrega real. Avaliar plano/índices e carga na homologação; testes locais não comprovam concorrência entre conexões remotas. Main/preview permanecem 6a4936b, aguardando autorização específica para nova candidata.",
+      "requirements": []
+    },
+    {
+      "id": "MEDICAL-EVOLUTIONS-CORE",
+      "title": "Prontuário: evolução cifrada, autoria e imutabilidade — proposta local",
+      "parent": "3.2",
+      "authors": [
+        "Codex"
+      ],
+      "status": "done",
+      "done": "Serviço e adaptador server-only com criptografia clínica existente; SQL 048 persiste apenas envelope, recusa UPDATE/DELETE e exige médico autorizado no mesmo tenant. Complemento cria novo registro; replay conserva original e conteúdo diferente conflita. Auditoria privada registra criação/leitura sem texto. Testes locais com conteúdo fictício e chave efêmera.",
+      "next": "Histórico local acrescentado na entrega MEDICAL-EVOLUTION-HISTORY. Interface, contexto Auth/host e cadastro profissional/KMS/assinatura continuam pendentes; 048 não aplicada nem acesso clínico provisionado.",
+      "requirements": []
+    },
+    {
+      "id": "MEDICAL-EVOLUTION-HISTORY",
+      "title": "Prontuário: histórico cifrado paginado e reautorizado — proposta local",
+      "parent": "3.2",
+      "authors": [
+        "Codex"
+      ],
+      "status": "done",
+      "done": "SQL 049 e serviço/adaptador privados com páginas limitadas, data/ID e auditoria de leitura sem texto. Validação integral de escopo/ordem/cursor antes da chave; mesma conta reautorizada antes da devolução. Testados 102 registros cifrados fictícios em 100 + 2, escopo alheio e troca de sessão bloqueados. Regressão ampliada: 192 testes/20 arquivos, tipos, lint e build aprovados.",
+      "next": "Sem endpoint, interface ou KMS/cadastro profissional operacionais. 048–049 não aplicadas, sem grants clínicos. Assinatura, concorrência PostgreSQL remota, backup/rotação e homologação ponta a ponta ainda pendentes; requisito 3.2 permanece parcial.",
+      "requirements": []
+    },
+    {
+      "id": "MEDICAL-EVOLUTION-HTTP",
+      "title": "Prontuário: fronteira HTTP protegida e confirmação por ID — factory local",
+      "parent": "3.2",
+      "authors": [
+        "Codex"
+      ],
+      "status": "done",
+      "done": "Factory server-only de criação/leitura/histórico com contexto do servidor, médico verificado/grants, origem, corpo limitado, no-store e escopo do resultado. Erro após despacho fica incerto e preserva ID, sem retry. Teste integrado local liga HTTP, serviço, AES-GCM e SQL com dados fictícios. Regressão ampliada: 203 testes/21 arquivos, tipos, lint e build aprovados.",
+      "next": "Cliente local acrescentado em MEDICAL-EVOLUTION-CLIENT. Workspace, resolvedor Auth/host/profissional, KMS, aplicação 048–049 e grants clínicos continuam pendentes; nenhuma rota produtiva ativada.",
+      "requirements": []
+    },
+    {
+      "id": "MEDICAL-EVOLUTION-CLIENT",
+      "title": "Prontuário: cliente com prazo e confirmação do comando original — local",
+      "parent": "3.2",
+      "authors": [
+        "Codex"
+      ],
+      "status": "done",
+      "done": "Cliente browser-safe vincula a sessão à conta original, envia um comando e preserva ID/conteúdo após resposta incerta. GET compara escopo/autoria/texto; 404 não confirma falha. Deadline inclui token/rede/corpo; fechamento aborta transportes e ignora respostas tardias. Integração local cliente/HTTP/criptografia/SQL confirma resposta perdida sem duplicar registro. Histórico por página validado. Regressão ampliada: 218 testes/22 arquivos, tipos, lint e build aprovados.",
+      "next": "Workspace e contexto profissional/host/KMS reais ainda não integrados. Sem rota ativada, grants clínicos ou 048–049 no Cloud. Instância/comando em memória devem ser removidos ao trocar sessão/paciente; assinatura e homologação continuam pendentes.",
       "requirements": []
     }
   ]

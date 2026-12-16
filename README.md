@@ -57,3 +57,39 @@ Além das preferências visuais, o catálogo C005 guarda somente rascunhos comer
 - Médicos compartilham histórico somente na mesma clínica.
 - Protocolo exige aptidão registrada por médico.
 - Cliente possui um plano ativo.
+
+### Hidratação — preferências locais (30/10/2026)
+
+Meta informada pelo paciente e horários de lembretes estão implementados localmente no PWA/API, com revisão e recuperação de recibo. A migração 045 é proposta local; 041, 042 e 044 já foram aplicadas no Cloud por autorização própria. Horários salvos não ativam notificações, e a prévia mantém a proteção por host/identidade. Veja [a revisão da 045](docs/REVISAO_MIGRACAO_HIDRATACAO_045.md). Metas clínicas automáticas e entrega de lembretes não foram implementadas.
+
+### Avisos de hidratação na tela aberta (30/10/2026)
+
+Foi acrescentado um aviso visual no próprio painel, após carregar preferências confirmadas, apenas enquanto a tela de hidratação está aberta e visível. Não é push nem notificação em segundo plano e não garante entrega. Deduplicação em memória e limites estão em [avisos na tela aberta](docs/HIDRATACAO_LEMBRETES_TELA_ABERTA.md).
+
+### Fila privada de lembretes — proposta local (31/10/2026)
+
+A proposta SQL 046 acrescenta unicidade por ocorrência e transições de tentativa protegidas por revisão, com adaptador server-only testado em PostgreSQL embarcado. Não foi aplicada no Cloud e não concede acesso a roles de aplicação ou worker. Envio real e concorrência entre conexões remotas seguem pendentes. Veja [a revisão da fila](docs/REVISAO_MIGRACAO_HIDRATACAO_046.md).
+
+### Planejador de lembretes — referência local (31/10/2026)
+
+Planejamento limitado a 100 preferências por chamada, com validação de página e checkpoint por minuto, sem avanço após falha incerta. Ainda exige fonte privada e transporte SQL; nenhum envio foi ativado. Veja docs/HIDRATACAO_PLANEJADOR_LOCAL.md.
+
+### Candidatos privados e planejamento integrado — proposta local (31/10/2026)
+
+SQL 047 e adaptador server-only conectam preferências elegíveis ao planejador/fila. Testes locais percorrem 102 pacientes de duas clínicas sem duplicar ocorrências após replay. Não há concessão de papel, scheduler ou envio real; 045–047 continuam fora do Cloud. Revisão: docs/REVISAO_MIGRACAO_HIDRATACAO_047.md.
+
+### Prontuário — núcleo de evoluções local (31/10/2026)
+
+Texto cifrado com autoria preservada, append-only, complemento por novo registro, autorização médica e auditoria sem conteúdo clínico preparados em SQL 048/serviço/adaptador locais. Não há endpoint, KMS, cadastro profissional operacional ou concessão clínica. Revisão: docs/REVISAO_MIGRACAO_PRONTUARIO_048.md.
+
+### Histórico clínico paginado — proposta local (31/10/2026)
+
+SQL 049 e serviço de histórico validam todas as linhas antes da decifragem, com páginas de até 100, cursor por data/ID e reautorização antes da devolução. Testes usam 102 evoluções cifradas fictícias. Não expõe endpoint nem acesso ao Super ADM; produção e interface permanecem pendentes. Revisão: docs/REVISAO_MIGRACAO_PRONTUARIO_049.md.
+
+### Fronteira HTTP clínica local (31/10/2026)
+
+Factory protegida para criação, leitura por ID e histórico, com contexto derivado de servidor, JSON limitado e resposta incerta conservadora. Sem rota ativada ou resolvedor padrão. Teste integrado local percorre HTTP/serviço/criptografia/SQL com dados fictícios. Detalhes: docs/PRONTUARIO_FRONTEIRA_HTTP_LOCAL.md.
+
+### Cliente de confirmação clínica — local (31/10/2026)
+
+Cliente browser-safe com sessão vinculada à conta, deadline e confirmação GET do ID original após resultado incerto. Sem retry/cache local; fechar aborta transportes e recusa resultados tardios. Ainda sem workspace/rota produtivos. Detalhes: docs/PRONTUARIO_CLIENTE_CONFIRMACAO_LOCAL.md.

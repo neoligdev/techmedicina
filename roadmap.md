@@ -227,3 +227,75 @@ Registros anteriores preservam o estado de suas datas. Referência atual: docs/S
 - [ ] Homologação Cloud/host/contas com autorizações específicas; SQL 041–043 local.
 - [ ] Escrita HTTP, recuperação de recibo e formulário de registro/correção.
 - [ ] Metas/restrições, lembretes/canais, IA e leitura médica continuam pendentes.
+
+## Hidratação — preferências locais, 30/10/2026
+
+- [x] Meta diária informada pelo paciente, sem valor/fórmula automática, e horários/fuso de lembretes no PWA, API e proposta SQL local 045.
+- [x] Recibos idempotentes, revisão otimista, isolamento próprio e bloqueio integrado de consumo/filtros enquanto preferências estão incertas.
+- [ ] Aplicar 045 somente após autorização específica e pré-checagem; main permanece na candidata autorizada 6a4936b.
+- [ ] Homologar host/cadeia 043 e vínculos QA autorizados; 041/042/044 já aplicadas e verificadas no Cloud.
+- [ ] Implementar entrega real de lembretes e observações seguras da IA. Salvar horários ainda não agenda nem envia notificações.
+
+Revisão e limites: docs/REVISAO_MIGRACAO_HIDRATACAO_045.md.
+
+## Hidratação — avisos com tela aberta, 30/10/2026
+
+- [x] Avisos visuais locais por horário/fuso confirmado, com deduplicação em memória, pausa em edição e aba oculta, sem recuperar horários perdidos.
+- [ ] Entrega em segundo plano e deduplicação durável dependem de canal/infraestrutura autorizados; avisos visuais não concluem esse escopo.
+- [ ] 045 e main 804be82 seguem sem nova autorização explícita; 043/grants clínicos também não ativados.
+
+Detalhes e testes: docs/HIDRATACAO_LEMBRETES_TELA_ABERTA.md.
+
+## Hidratação — controle de tentativa local, 31/10/2026
+
+- [x] Referência server-only com reivindicação CAS, barreira antes do provedor, escopo/consentimento e tratamento de resultado incerto sem reenvio automático.
+- [ ] Implementar armazenamento durável/unique por ocorrência, autorização corrente e canal/provedor antes de qualquer ativação real; testes atuais usam fila/provedor fictícios.
+- [ ] Definir recibos verificados e reconciliação; aceitação pelo provedor não significa entrega.
+
+Limites: docs/HIDRATACAO_CONTROLE_ENTREGA_LOCAL.md.
+
+## Hidratação — fila SQL privada local, 31/10/2026
+
+- [x] Proposta 046: unicidade por ocorrência civil, claim/transições CAS, estados terminais e ACL privada, com adaptador ligado ao executor local.
+- [x] Testes em PostgreSQL embarcado conferem idempotência, resposta perdida entre instâncias e negação de grants padrão herdados sem alterar defaults globais.
+- [ ] 046 não aplicada; requer 045, revisão de privilégios de worker, autorização e homologação remota própria. Sem scheduler, provider ou notificações reais.
+- [ ] Concorrência entre conexões reais, recuperação de máquina, TTL e recibos verificados ainda pendentes.
+
+Revisão: docs/REVISAO_MIGRACAO_HIDRATACAO_046.md.
+
+## Hidratação — planejador local, 31/10/2026
+
+- [x] Contrato server-only de lotes, ordem, checkpoint e ocorrência no minuto confirmado; falhas não avançam checkpoint.
+- [ ] Fonte privada paginada, adaptador SQL e integração com fila ainda necessários; cron e notificações permanecem desativados.
+- Registro e limites: docs/HIDRATACAO_PLANEJADOR_LOCAL.md.
+
+## Hidratação — candidatos e fila integrados localmente, 31/10/2026
+
+- [x] Proposta privada 047 e adaptador de planejamento/enqueue; limites, keyset, ACL e revalidação de acesso testados em PostgreSQL embarcado.
+- [x] Fluxo de 102 pacientes fictícios em duas clínicas; replay e resposta perdida após commit sem duplicação.
+- [ ] Aplicação remota 045–047, identidade/transporte do worker, canal/consentimento e operação real pendentes. Não há notificações ativas.
+- Revisão: docs/REVISAO_MIGRACAO_HIDRATACAO_047.md.
+
+## Prontuário — núcleo local, 31/10/2026
+
+- [x] Evoluções cifradas, imutáveis, com complemento e confirmação de ID; autoria/cronologia preservadas e auditoria de acesso sem texto.
+- [ ] Histórico paginado e interface integrada; Auth/host profissional, KMS/rotação/backup e assinatura ainda não operacionais.
+- [ ] 048 não aplicada no Cloud; nenhum grant clínico provisionado. Revisão: docs/REVISAO_MIGRACAO_PRONTUARIO_048.md.
+
+## Prontuário — histórico paginado local, 31/10/2026
+
+- [x] Proposta 049/serviço/adaptador: páginas cifradas, cursor data/ID, auditoria de leitura e validação completa antes de decifrar; reautoriza antes da devolução.
+- [x] 102 evoluções fictícias em páginas 100 + 2, sem duplicação na fronteira e com troca de conta bloqueada.
+- [ ] Interface, contexto Auth/host, cadastro profissional verificado e KMS reais; 048–049 não aplicadas no Cloud. Assinatura não definida.
+
+## Prontuário — fronteira HTTP local, 31/10/2026
+
+- [x] Factory protegida com autorização existente, dados de contexto do servidor, JSON limitado, no-store e confirmação por ID sem retry automático.
+- [x] Teste HTTP + serviço + criptografia + SQL PGlite usando contexto e texto fictícios; sem exposição de rota.
+- [ ] Cliente/UX de incerteza, workspace, resolvedor Auth/host/profissional, KMS e acesso clínico autorizado. Nenhum endpoint produtivo ativado.
+
+## Prontuário — cliente de confirmação local, 31/10/2026
+
+- [x] Cliente com sessão vinculada, comando capturado antes de await, deadline, fechamento e leitura do ID original sem reenvio automático.
+- [x] Integração local cliente/HTTP/AES-GCM/SQL confirma resposta perdida com uma única linha; dados/token/chave fictícios.
+- [ ] Workspace, contexto/rota reais, cadastro profissional e KMS, autorizações SQL/grants e homologação ainda pendentes.
