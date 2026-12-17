@@ -8,9 +8,9 @@ Este plano atende ao item 7 da autorização de 17/12/2026: preparar a primeira 
 
 | Item                       | Estado                                                                                             |
 | -------------------------- | -------------------------------------------------------------------------------------------------- |
-| Cloud: migrações aplicadas | 001–013, 014, 034, 035, 041, 042, 044, 045, 050, 051, 052                                          |
+| Cloud: migrações aplicadas | 001–014, 017–029, 034, 035, 041–045, 050–052, 054 (D–H aplicados em 17/12/2026)                    |
 | Cloud: dados               | 1 clínica, 1 operador (Super ADM), 0 pacientes, 0 vínculos, 0 domínios ativos, 0 políticas JORNADA |
-| Apenas locais (na develop) | 015–033, 036–040, 043, 046–049, 053, 054                                                           |
+| Apenas locais (na develop) | 015, 016, 030–033, 036–040, 046–049, 053                                                           |
 | `main`                     | Não recebe nada deste plano sem autorização separada                                               |
 
 ## 2. Por que a cadeia de domínio é obrigatória
@@ -85,11 +85,13 @@ Todos os nomes e dados são fictícios e marcados como homologação.
 
 1. Aprovar este plano e responder às decisões da seção 9.
 2. Preparar e simular os lotes D–I (local, sem custo e sem efeito remoto). ✅ Concluído em 17/12/2026.
-3. Pedir autorização específica para aplicar D–H no Cloud.
+3. Pedir autorização específica para aplicar D–H no Cloud. ✅ Aplicados e verificados em 17/12/2026 ([registro](CLOUD_LOTES_D_H_APLICACAO_20261217.md)).
 4. Configurar DNS (proprietário) e ativar o domínio de homologação.
 5. Criar as contas e o cadastro sintético.
 6. Executar a bateria de isolamento e registrar evidências.
 7. Ativar a política JORNADA (Super ADM) e processar a primeira janela.
+
+> Atualização de 17/12/2026: a sequência detalhada a partir daqui está em [PLANO_PRIMEIRA_CLINICA_WHITE_LABEL_20261217.md](PLANO_PRIMEIRA_CLINICA_WHITE_LABEL_20261217.md). Lote I: [PLANO_PUBLICACAO_COORDENADA_053_20261217.md](PLANO_PUBLICACAO_COORDENADA_053_20261217.md). Chaves: [PROPOSTA_CHAVES_ROTEAMENTO_20261217.md](PROPOSTA_CHAVES_ROTEAMENTO_20261217.md).
 
 ## 9. Decisões que dependem do proprietário
 

@@ -500,7 +500,6 @@ Nunca transformar pontos de engajamento em suposta medida de saúde. O médico p
 4. Marcar explicitamente **DEFINIDO, RECOMENDADO e PENDENTE**, especialmente nomenclatura dos cinco níveis, limiares, valores por missão e metodologia do Índice VIVA.
 5. **Não alterar código, banco, DNS ou deploy nesta etapa sem autorização explícita. Não gerar Prompt Zero.**
 
-
 #### 11. VITALIDADE + JORNADA + ESCUDOS — DECISÃO APROVADA EM 12/10/2026 (SUBSTITUI SEÇÕES 4 E 10 EM CASO DE CONFLITO)
 
 ##### 11.1 Nomes e fronteiras conceituais — DEFINIDO
@@ -523,7 +522,7 @@ Nunca transformar pontos de engajamento em suposta medida de saúde. O médico p
 
 - Domínios candidatos: **cardiometabólico** (pressão, glicemia, lipídios, peso e contexto), **atividade/capacidade física**, **sono/recuperação**, **hábitos/alimentação/hidratação/tabaco/álcool** e **bem-estar emocional**. Adesão à medicação, exames realizados e check-ins são prioritariamente medidas de processo/adesão e não evidência direta de melhora clínica.
 - Pesos **30% cardiometabólico, 20% atividade, 20% sono, 20% hábitos e 10% bem-estar emocional** são apenas **hipótese de pesquisa**, NÃO regra de produção, NÃO comprovação científica. Pesos devem ser definidos após revisão bibliográfica, escolha de instrumentos e avaliação de especialistas; considerar populações, comorbidades, idade, acessibilidade e objetivos.
-- Referências candidatas: *Life's Essential 8* (AHA) para saúde cardiovascular, PSQI para sono, WHO-5 para bem-estar, instrumentos alimentares validados e diretrizes de atividade física. São **referências para estudo**, não autorização para afirmar que uma nova combinação é validada, nem para reproduzir questionários protegidos sem verificar licença.
+- Referências candidatas: _Life's Essential 8_ (AHA) para saúde cardiovascular, PSQI para sono, WHO-5 para bem-estar, instrumentos alimentares validados e diretrizes de atividade física. São **referências para estudo**, não autorização para afirmar que uma nova combinação é validada, nem para reproduzir questionários protegidos sem verificar licença.
 - Especificar finalidade de uso, população-alvo, interpretação, pesos, normalização, limites, missingness, confiança, sensibilidade, variabilidade biológica, diferenças por perfil, testes de confiabilidade, validade e equidade, revisão médica, versionamento e eventual enquadramento de software como dispositivo médico. Antes disso, usar interface informativa sem escore clínico numérico.
 - Uma alteração crítica de sinais ou sintomas gera fluxo clínico próprio, independente do escore agregado. Nunca usar VITALIDADE para diagnosticar, prescrever, negar serviço ou classificar urgência sem protocolo clínico aprovado.
 
@@ -578,7 +577,6 @@ Nunca transformar pontos de engajamento em suposta medida de saúde. O médico p
 3. Propor plano incremental de menor impacto, migrações futuras, dependências, testes, riscos e rollback, sem reconstruir o projeto e sem duplicar estruturas já existentes.
 4. **Não alterar código-fonte, banco, migrações, deploy ou DNS nesta etapa sem autorização expressa. Não gerar Prompt Zero.**
 5. Manter a distinção **DEFINIDO** (identidade, separação, proteção, histórico, gestão central), **RECOMENDADO** (normalização, média e limiares operacionais) e **PENDENTE** (algoritmo VITALIDADE validado, parâmetros definitivos, dispositivos homologados, condições clínicas específicas).
-
 
 ## 9. Loja do Super ADM e loja da clínica
 
@@ -1502,4 +1500,8 @@ Matriz JORNADA v1.0 **provisória, sem validação clínica**: Sono 20, Atividad
 - Super ADM: painel "Pesos da JORNADA" com versões imutáveis, total, simulação de perfis, justificativa, situação provisória/homologada, ativação explícita e auditoria. A versão usada em cada avaliação fica registrada.
 - Processamento da JORNADA no servidor a partir de registros persistidos, somente com política ativa autorizada, isolamento por clínica/paciente, idempotência e auditoria das transições de escudo. O frontend consome o resultado oficial do servidor.
 - Homologação White Label: [plano para aprovação](docs/PLANO_HOMOLOGACAO_WHITE_LABEL_20261217.md). Nenhuma mudança de infraestrutura adicional antes da aprovação.
-- Migrações locais novas, não aplicadas ao Cloud: 053 ("Não realizei") e 054 (leitura da auditoria de políticas).
+- Cloud: lotes D (017–019), E (020–024), F (025, 026, 043), G (027–029) e H (054) aplicados um a um, atomicamente, com impressões digitais, sondas sintéticas, RLS, isolamento e regressão de A–C verificados ([registro](docs/CLOUD_LOTES_D_H_APLICACAO_20261217.md)). Nenhuma chave de roteamento, domínio ativo ou política JORNADA criados.
+- Migração 053 ("Não realizei"): **bloqueada**; só com a publicação coordenada da develop ([plano](docs/PLANO_PUBLICACAO_COORDENADA_053_20261217.md)), porque a `main` atual não lê o novo estado.
+- Chaves de roteamento: [proposta](docs/PROPOSTA_CHAVES_ROTEAMENTO_20261217.md) (Ed25519 gerada pelo proprietário, privada só no cofre do servidor, banco guarda apenas o resumo da pública, cadastro auditado pela futura 055). Nenhuma chave criada.
+- Primeira clínica de homologação: [plano definitivo](docs/PLANO_PRIMEIRA_CLINICA_WHITE_LABEL_20261217.md) com endpoints, segredos, DNS, TLS, permissões e contas sintéticas ainda necessários.
+- Pulseira H59: [auditoria e roteiro BLE](docs/PLANO_PULSEIRA_H59_BLE_20261217.md) e ferramenta local de diagnóstico somente leitura (`tools/h59-diagnostico`), apenas com serviços padrão do Bluetooth SIG. Compatibilidade continua não confirmada até o teste físico.

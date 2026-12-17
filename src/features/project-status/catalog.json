@@ -3556,6 +3556,56 @@
       "done": "Plano em docs/PLANO_HOMOLOGACAO_WHITE_LABEL_20261217.md: lotes D–I (cadeia de domínio 017–026, 043, 027–029, 054; 053 em lote próprio I) preparados e simulados localmente (scripts/build-cloud-batches-dh.mjs, database/cloud-batches/lote-d..i, sondas e reversões testadas), DNS, TLS, segredos, autenticação, cadastro sintético e testes de isolamento entre duas clínicas.",
       "next": "Comparar as impressões digitais no Cloud (somente leitura) e pedir autorização específica para aplicar D–H; I só com a publicação da develop.",
       "requirements": []
+    },
+    {
+      "id": "CLOUD-LOTES-DH-20261217",
+      "title": "Cloud: lotes D–H aplicados e verificados",
+      "parent": "8.10",
+      "authors": ["Claude Code"],
+      "status": "done",
+      "done": "Lotes D (017–019), E (020–024), F (025, 026, 043), G (027–029) e H (054) aplicados um a um no Cloud (PostgreSQL 17.11), com impressões digitais exatas antes e depois, sondas sintéticas (10/17/24/30/35 verificações), RLS, ausência de acesso anônimo, linhas existentes preservadas e regressão de A–C (19 verificações). Simulação também em PostgreSQL 17.5. Registro em docs/CLOUD_LOTES_D_H_APLICACAO_20261217.md.",
+      "next": "Lote I (053) somente com a publicação coordenada da develop.",
+      "requirements": []
+    },
+    {
+      "id": "LOT-I-PUBLICATION-PLAN",
+      "title": "Plano de publicação coordenada da 053",
+      "parent": "8.10",
+      "authors": ["Claude Code"],
+      "status": "done",
+      "done": "Matriz de compatibilidade main/develop × 053, sequência código antes do banco, janela de observação, sonda de 44 verificações e reversão em docs/PLANO_PUBLICACAO_COORDENADA_053_20261217.md.",
+      "next": "Autorização do proprietário para promover develop → main, publicar e aplicar o lote I.",
+      "requirements": []
+    },
+    {
+      "id": "ROUTING-KEYS-PROPOSAL",
+      "title": "Proposta de chaves de roteamento White Label",
+      "parent": "8.10",
+      "authors": ["Claude Code"],
+      "status": "done",
+      "done": "Geração Ed25519 pelo proprietário, privada só no cofre do servidor, banco com apenas o resumo da pública, rotação com sobreposição, revogação e auditoria existentes e cadastro auditado proposto (055) em docs/PROPOSTA_CHAVES_ROTEAMENTO_20261217.md. Nenhuma chave criada.",
+      "next": "Aprovação do cofre, da migração 055 e da política de rotação.",
+      "requirements": []
+    },
+    {
+      "id": "FIRST-CLINIC-PLAN",
+      "title": "Plano definitivo da primeira clínica White Label",
+      "parent": "8.10",
+      "authors": ["Claude Code"],
+      "status": "done",
+      "done": "Lista exata de endpoints faltantes, segredos, domínio, DNS, TLS, permissões e contas sintéticas em docs/PLANO_PRIMEIRA_CLINICA_WHITE_LABEL_20261217.md.",
+      "next": "Implementar os endpoints C1–C6 na develop e obter as decisões do proprietário.",
+      "requirements": []
+    },
+    {
+      "id": "H59-BLE-DIAGNOSTIC",
+      "title": "Pulseira H59: auditoria BLE e ferramenta de diagnóstico",
+      "parent": "25.2",
+      "authors": ["Claude Code"],
+      "status": "done",
+      "done": "Auditoria (nenhum adaptador BLE existente), ferramenta local somente leitura em tools/h59-diagnostico com parsers dos serviços padrão do Bluetooth SIG e 15 testes, e roteiro de testes físicos em docs/PLANO_PULSEIRA_H59_BLE_20261217.md. Compatibilidade ainda não confirmada.",
+      "next": "Teste físico com a pulseira (etapas 0–3) e classificação de viabilidade A/B/C.",
+      "requirements": []
     }
   ]
 }
