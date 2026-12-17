@@ -80,3 +80,36 @@ it("resposta de outro paciente não anuncia confirmação", async () => {
   await screen.findByText(/Não foi possível confirmar/);
   expect(screen.queryByText("Registro confirmado.")).not.toBeInTheDocument();
 });
+it("Realizei / Não realizei: escolha simples, reenvio mantém o desfecho", async () => {
+  const send = vi
+    .fn()
+    .mockRejectedValueOnce(new Error("network"))
+    .mockResolvedValueOnce({ ...receipt, outcome: "not_done" });
+  render(<JourneySelfReportCard {...props} canReport allowNotDone send={send} />);
+  expect(screen.getByText(/fica como não informada/)).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Realizei" })).toBeEnabled();
+  fireEvent.click(screen.getByRole("button", { name: "Não realizei" }));
+  await screen.findByText(/Não foi possível confirmar/);
+  expect(screen.queryByRole("button", { name: "Realizei" })).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Reenviar mesmo registro" }));
+  await screen.findByText("Registro confirmado: não realizei.");
+  expect(send).toHaveBeenNthCalledWith(1, { ...input, outcome: "not_done" });
+  expect(send).toHaveBeenNthCalledWith(2, { ...input, outcome: "not_done" });
+  expect(screen.getByRole("button", { name: "Não realizei" })).toBeDisabled();
+});
+it("recibo com desfecho diferente do escolhido não confirma", async () => {
+  render(
+    <JourneySelfReportCard
+      {...props}
+      canReport
+      allowNotDone
+      send={async () => ({ ...receipt, outcome: "done" })}
+    />,
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Não realizei" }));
+  await screen.findByText(/Não foi possível confirmar/);
+});
+it("sem a migração 053 o cartão mantém só o registro de atividade realizada", () => {
+  render(<JourneySelfReportCard {...props} canReport send={vi.fn()} />);
+  expect(screen.queryByRole("button", { name: "Não realizei" })).toBeNull();
+});

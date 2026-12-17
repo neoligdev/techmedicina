@@ -17,6 +17,8 @@ export const selfReportHistoryPageSchema = z
           sourceEventId: z.string().uuid(),
           occurredAt: z.string().datetime({ offset: true }),
           receivedAt: z.string().datetime({ offset: true }),
+          // 053 (local). Ausente = evento anterior, equivale a "Realizei".
+          outcome: z.enum(["done", "not_done"]).optional(),
         })
         .strict()
         .refine((e) => Date.parse(e.occurredAt) <= Date.parse(e.receivedAt)),

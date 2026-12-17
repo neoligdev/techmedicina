@@ -55,3 +55,19 @@ it("falha desconhecida não transforma dados em sucesso", async () => {
     repository.pause(context, { p_goal_id: patient, p_expected_version: 1 }),
   ).rejects.toThrow("Journey unavailable");
 });
+it("autorrelato: só 'Não realizei' usa a RPC 053; 'Realizei' segue na RPC do Cloud", async () => {
+  const transport = vi.fn().mockResolvedValue({ data: {}, error: null });
+  const { selfReportRpc } = createJourneyRpcRepository(transport);
+  const base = {
+    p_clinic_id: "00000000-0000-4000-8000-000000000001",
+    p_goal_id: "00000000-0000-4000-8000-000000000002",
+    p_source_event_id: "00000000-0000-4000-8000-000000000003",
+    p_occurred_at: "2026-12-16T10:00:00Z",
+  };
+  await selfReportRpc(base);
+  await selfReportRpc({ ...base, p_outcome: "not_done" });
+  expect(transport.mock.calls.map(([name]) => name)).toEqual([
+    "tm_submit_journey_self_report_for_clinic",
+    "tm_submit_journey_self_report_outcome_for_clinic",
+  ]);
+});

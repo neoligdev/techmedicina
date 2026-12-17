@@ -66,7 +66,10 @@ it("keeps separate pagination cursors and appends confirmed reports", async () =
   expect(screen.getByText("Hidratação")).toBeTruthy();
   history.mockResolvedValueOnce({
     ...scope,
-    events: [{ id: "event-2", occurredAt: "2026-10-03T10:00:00Z" }],
+    events: [
+      { id: "event-2", occurredAt: "2026-10-03T10:00:00Z" },
+      { id: "event-3", occurredAt: "2026-10-03T11:00:00Z", outcome: "not_done" },
+    ],
     nextCursor: null,
   });
   await act(async () => {
@@ -74,6 +77,7 @@ it("keeps separate pagination cursors and appends confirmed reports", async () =
   });
   expect(history).toHaveBeenLastCalledWith({ before: "event-1" });
   expect(screen.getAllByText("Atividade registrada")).toHaveLength(2);
+  expect(screen.getByText("Você informou que não realizou")).toBeTruthy();
 });
 it("clears previous scope immediately and discards late responses after patient change", async () => {
   let resolve!: (value: unknown) => void;

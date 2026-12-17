@@ -74,3 +74,23 @@ it.each(["clinic_id", "patient_id", "actor_user_id", "goal_id", "source_event_id
     ).rejects.toThrow("Unconfirmed self-report");
   },
 );
+it("'Não realizei' envia p_outcome e exige confirmação do mesmo desfecho", async () => {
+  const rpc = vi.fn().mockResolvedValue({ ...row, outcome: "not_done" });
+  const receipt = await submitJourneySelfReport(context, { ...input, outcome: "not_done" }, rpc);
+  expect(rpc).toHaveBeenCalledWith(expect.objectContaining({ p_outcome: "not_done" }));
+  expect(receipt.outcome).toBe("not_done");
+  const mismatch = vi.fn().mockResolvedValue({ ...row, outcome: "done" });
+  await expect(
+    submitJourneySelfReport(context, { ...input, outcome: "not_done" }, mismatch),
+  ).rejects.toThrow("Unconfirmed self-report");
+  await expect(
+    submitJourneySelfReport(
+      context,
+      input,
+      vi.fn().mockResolvedValue({ ...row, outcome: "not_done" }),
+    ),
+  ).rejects.toThrow("Unconfirmed self-report");
+  await expect(
+    submitJourneySelfReport(context, { ...input, outcome: "unknown" }, vi.fn()),
+  ).rejects.toMatchObject({ status: 400 });
+});

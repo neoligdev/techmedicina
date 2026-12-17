@@ -34,6 +34,8 @@ export const journeySelfReportInputSchema = z
     goalId: z.string().uuid(),
     sourceEventId: z.string().uuid(),
     occurredAt: z.string().datetime(),
+    /** "Realizei" (padrão) ou "Não realizei". "Não informado" = não enviar nada. */
+    outcome: z.enum(["done", "not_done"]).optional(),
   })
   .strict();
 
@@ -49,6 +51,7 @@ export const journeyEventSchema = z
     actorUserId: z.string().uuid(),
     occurredAt: z.string().datetime(),
     receivedAt: z.string().datetime(),
+    outcome: z.enum(["done", "not_done"]).optional(),
   })
   .strict();
 

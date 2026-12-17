@@ -200,7 +200,11 @@ function RecordsPanel({ clinicId, patientId, getAccessToken, fetcher }: Props) {
                 <ul className="space-y-2">
                   {history.events.map((e) => (
                     <li key={e.id} className="rounded-xl border border-border bg-card/60 p-3">
-                      <p>Atividade registrada</p>
+                      <p>
+                        {e.outcome === "not_done"
+                          ? "Você informou que não realizou"
+                          : "Atividade registrada"}
+                      </p>
                       <time dateTime={e.occurredAt} className="text-sm text-muted-foreground">
                         {new Date(e.occurredAt).toLocaleString("pt-BR")}
                       </time>

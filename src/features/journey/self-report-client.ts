@@ -11,6 +11,7 @@ const responseSchema = z
         goalId: z.string().uuid(),
         sourceEventId: z.string().uuid(),
         occurredAt: z.string().datetime(),
+        outcome: z.enum(["done", "not_done"]).optional(),
       })
       .strict(),
   })
@@ -51,7 +52,8 @@ export function createJourneySelfReportClient(
         receipt.patientId !== scope.patientId ||
         receipt.goalId !== input.goalId ||
         receipt.sourceEventId !== input.sourceEventId ||
-        Date.parse(receipt.occurredAt) !== Date.parse(input.occurredAt)
+        Date.parse(receipt.occurredAt) !== Date.parse(input.occurredAt) ||
+        (receipt.outcome ?? "done") !== (input.outcome ?? "done")
       )
         throw new Error("Unexpected self-report receipt");
       return receipt;

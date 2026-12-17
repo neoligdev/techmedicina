@@ -23,6 +23,7 @@ type JourneyRpcName =
   | "tm_get_journey_goal_for_doctor"
   | "tm_pause_journey_goal"
   | "tm_submit_journey_self_report_for_clinic"
+  | "tm_submit_journey_self_report_outcome_for_clinic"
   | "tm_create_journey_goal_draft";
 import { selfReportAccessSchema } from "@/features/journey/self-report-access-client";
 

@@ -15,6 +15,8 @@ export async function submitJourneySelfReport(
     p_goal_id: string;
     p_source_event_id: string;
     p_occurred_at: string;
+    /** Só enviado para "Não realizei" (RPC 053); sem ele vale o RPC 012 ("Realizei"). */
+    p_outcome?: "not_done";
   }) => Promise<unknown>,
 ) {
   const links = context.identity.links.filter(
@@ -31,12 +33,14 @@ export async function submitJourneySelfReport(
     throw new AuthError("Participation denied", 403);
   const input = journeySelfReportInputSchema.safeParse(value);
   if (!input.success) throw new AuthError("Invalid event input", 400);
+  const outcome = input.data.outcome ?? "done";
   const saved = parsePersistedJourneyEvent(
     await rpc({
       p_clinic_id: context.currentClinicId,
       p_goal_id: input.data.goalId,
       p_source_event_id: input.data.sourceEventId,
       p_occurred_at: input.data.occurredAt,
+      ...(outcome === "not_done" ? { p_outcome: outcome } : {}),
     }),
   );
   const event = saved.event;
@@ -46,7 +50,8 @@ export async function submitJourneySelfReport(
     event.actorUserId !== context.identity.userId ||
     event.goalId !== input.data.goalId ||
     event.sourceEventId !== input.data.sourceEventId ||
-    Date.parse(event.occurredAt) !== Date.parse(input.data.occurredAt)
+    Date.parse(event.occurredAt) !== Date.parse(input.data.occurredAt) ||
+    (event.outcome ?? "done") !== outcome
   )
     throw new Error("Unconfirmed self-report");
   // Minimal acknowledgement; internal actor and policy versions are not browser DTOs.
@@ -57,5 +62,6 @@ export async function submitJourneySelfReport(
     goalId: event.goalId,
     sourceEventId: event.sourceEventId,
     occurredAt: event.occurredAt,
+    outcome,
   };
 }

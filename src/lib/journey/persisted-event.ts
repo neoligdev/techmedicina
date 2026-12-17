@@ -14,6 +14,8 @@ const storedEventSchema = z
     actor_user_id: z.string().uuid(),
     occurred_at: z.string().datetime({ offset: true }),
     received_at: z.string().datetime({ offset: true }),
+    // 053 (local): ausente no Cloud atual, onde todo evento equivale a "Realizei".
+    outcome: z.enum(["done", "not_done"]).optional(),
   })
   .strict()
   .refine((row) => Date.parse(row.occurred_at) <= Date.parse(row.received_at), {
@@ -36,6 +38,7 @@ export function parsePersistedJourneyEvent(value: unknown) {
       actorUserId: row.actor_user_id,
       occurredAt: new Date(row.occurred_at).toISOString(),
       receivedAt: new Date(row.received_at).toISOString(),
+      outcome: row.outcome ?? "done",
     }),
   };
 }

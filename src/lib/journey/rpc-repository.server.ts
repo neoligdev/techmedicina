@@ -13,6 +13,7 @@ type RpcName =
   | "tm_get_journey_goal_for_doctor"
   | "tm_pause_journey_goal"
   | "tm_submit_journey_self_report_for_clinic"
+  | "tm_submit_journey_self_report_outcome_for_clinic"
   | "tm_create_journey_goal_draft";
 /** Inject only a transport bound to the Auth-verified request bearer, retaining RLS.
  * Use beneath the goal/preference service guards; this adapter does not grant access.
@@ -68,7 +69,13 @@ export function createJourneyRpcRepository(
     pause: async (_context, args) => call("tm_pause_journey_goal", args),
   };
   const selfReportRpc: Parameters<typeof submitJourneySelfReport>[2] = (args) =>
-    call("tm_submit_journey_self_report_for_clinic", args);
+    // "Não realizei" exige a 053; "Realizei" segue no RPC já presente no Cloud.
+    call(
+      args.p_outcome
+        ? "tm_submit_journey_self_report_outcome_for_clinic"
+        : "tm_submit_journey_self_report_for_clinic",
+      args,
+    );
   const goalDraftRpc: Parameters<typeof createJourneyGoalDraft>[2] = (args) =>
     call("tm_create_journey_goal_draft", args);
   return { preferenceRpc, repository, selfReportRpc, goalDraftRpc };
