@@ -1,6 +1,6 @@
 # Status Temporário do Projeto
 
-Atualizado em 16/12/2026. Gerado a partir do catálogo; verde descreve somente o escopo entregue.
+Atualizado em 17/12/2026. Gerado a partir do catálogo; verde descreve somente o escopo entregue.
 
 ## 1 - Processo e estado das decisões 🔵
 
@@ -2881,3 +2881,10 @@ Atualizado em 16/12/2026. Gerado a partir do catálogo; verde descreve somente o
 - **Autores**: Claude Code
 - **Entregue**: Nova migração local 052 (não aplicada no Cloud): versões imutáveis de política (pesos das 8 missões, opções de ausência e divisão, justificativa e situação clínica), criação/ativação/listagem só por Super ADM ativo com motivo, ativação atômica que aposenta a vigente, auditoria append-only e leitura da vigente só pelo servidor. Contrato journeyPolicyFromRecord valida o retorno. Decisão e incompatibilidades em docs/DECISAO_JORNADA_V1_0_20261216.md e nota no PRD. 5 testes PGlite.
 - **Próximo Passo**: Tela do Super ADM para criar e ativar versões; ativar jornada-v1.0 após aplicação autorizada de 014+050+052.
+
+## CLOUD-LOTES-ABC-20261217 - Cloud: lotes A (014+050), B (045+051) e C (052) aplicados atomicamente e verificados 🟢
+
+- **Status**: 🟢 Concluído no escopo descrito
+- **Autores**: Claude Code
+- **Entregue**: Autorização de 17/12/2026. Simulação PGlite fiel ao Cloud (impressão digital idêntica), pacotes atômicos com pré e pós-condições, reversões testadas e backup lógico. Aplicados em transação única cada; impressões digitais de funções e permissões idênticas às esperadas; sondas sintéticas desfeitas validaram hidratação existente, escudos só pelo servidor, isolamento entre clínicas, teto de 5.000 mL e políticas só pelo Super ADM. Nenhum dado criado. Registro em docs/CLOUD_LOTES_A_B_C_APLICACAO_20261217.md.
+- **Próximo Passo**: Homologação com contas sintéticas depende do plano White Label (043 e cadeia de domínio). Ativação da jornada-v1.0 é ato do Super ADM.

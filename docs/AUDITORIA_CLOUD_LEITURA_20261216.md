@@ -63,3 +63,9 @@ Não há nenhum vínculo clínico; nenhum fluxo de paciente ou médico pode oper
 ## Limites
 
 Metadados não comprovam comportamento: não houve teste de sessão real, JWT, gateway ou isolamento entre clínicas. A presença de um objeto não garante que seu corpo seja idêntico ao arquivo do repositório; comparar `pg_get_functiondef` com os arquivos exigiria uma rodada adicional de leitura.
+
+## Atualização 17/12/2026
+
+Aplicadas com autorização específica: 014 + 050 (lote A), 045 + 051 (lote B) e 052 (lote C). Detalhes,
+verificações e impressões digitais em `docs/CLOUD_LOTES_A_B_C_APLICACAO_20261217.md`. Continuam ausentes:
+015–033, 036–040, 043 e 046–049.

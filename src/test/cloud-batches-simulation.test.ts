@@ -81,6 +81,7 @@ describe("Lotes remotos A/B/C — simulação na ordem do Cloud", () => {
       ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO anon,authenticated,service_role;
       ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT,INSERT ON TABLES TO sandbox_exec;
       ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT USAGE,SELECT,UPDATE ON SEQUENCES TO anon,authenticated,service_role;
+      ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT,USAGE ON SEQUENCES TO sandbox_exec;
       ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO anon,authenticated,service_role;
     `);
     for (const file of CLOUD_APPLIED)
@@ -145,8 +146,25 @@ describe("Lotes remotos A/B/C — simulação na ordem do Cloud", () => {
     expect(await fingerprint()).toEqual(before);
   });
 
+  const probe = async (id: string) => {
+    const error = await db.exec(await batch(`sonda-lote-${id}`)).then(
+      () => null,
+      (e: Error) => e.message,
+    );
+    expect(error).toMatch(/^PROBE_RESULT fail=\{\} ok=/);
+    return error;
+  };
+
   it("aplica o lote A, passa nas pós-condições e recusa reaplicação sem mudar nada", async () => {
     await db.exec(await batch("lote-a"));
+    const beforeProbe = await fingerprint();
+    expect(await probe("a")).toContain("escudo_servidor_gravado");
+    // A sonda não deixa nada gravado.
+    expect(await fingerprint()).toEqual(beforeProbe);
+    expect(
+      (await db.query<{ n: number }>("SELECT count(*)::int AS n FROM public.tm_clinics")).rows[0]!
+        .n,
+    ).toBe(1);
     const after = await fingerprint();
     expect(after.resources).toContain("hydration_records");
     expect(after.resources).toContain("journey_shields");
@@ -157,6 +175,7 @@ describe("Lotes remotos A/B/C — simulação na ordem do Cloud", () => {
   it("lote B aplica com o teto ativo e a hidratação existente segue funcionando", async () => {
     await expect(db.exec(await batch("lote-c-reversao"))).rejects.toThrow();
     await db.exec(await batch("lote-b"));
+    expect(await probe("b")).toContain("meta_acima_do_teto_negada");
     // Grants de hidratação concedidos depois do lote A continuam válidos.
     for (const action of ["read", "create", "write"])
       await db.query(
@@ -199,6 +218,7 @@ describe("Lotes remotos A/B/C — simulação na ordem do Cloud", () => {
 
   it("aplica o lote C; só Super ADM cria versão; nada é ativado automaticamente", async () => {
     await db.exec(await batch("lote-c"));
+    expect(await probe("c")).toContain("politica_rascunho_super_adm");
     await db.exec("BEGIN");
     await as("authenticated", superAdmin);
     const created = await db.query<{ r: { state: string } }>(

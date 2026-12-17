@@ -5,7 +5,15 @@
       "050_shield_transition_hardening.sql": "984641b80cb3d798dfd276839e3430ff0500cba926a9d8117ef075d1af428373"
     },
     "apply": "266580cd2b6368598c5659999fadd082a2d7c28886107b09c0f2d034052832bc",
-    "rollback": "611d950fb7ba8f9d616d6d010ab352f3bd83304e1f65da5937b019d0fa4c7cbd"
+    "rollback": "611d950fb7ba8f9d616d6d010ab352f3bd83304e1f65da5937b019d0fa4c7cbd",
+    "cloudAfter": {
+      "functions": "a663eef911108ac9b0279b790ca716e5",
+      "relations": "064541b380024647d87e12388a1915c1",
+      "functionCount": 31,
+      "appliedAt": "2026-12-17",
+      "verified": "fingerprint idêntico à simulação; sonda sem falhas"
+    },
+    "probe": "433ca8865bef39811a0626d3a535c111bf7f15632c6931ef1212cba59bb457e0"
   },
   "b": {
     "sources": {
@@ -13,13 +21,29 @@
       "051_hydration_goal_cap.sql": "74d078344e660247ebbf5f17c32b6bfeafa6b9819141114cabfc656deb75cf0d"
     },
     "apply": "1f9c01ed053773d25ac2a59387433ffc08e6a47f2aa80e88e943e4a74e6a59c3",
-    "rollback": "35e398cd7ae5a382f5227d25136bba5e1f5d478ac532a8eafc8e9885d509ad1f"
+    "rollback": "35e398cd7ae5a382f5227d25136bba5e1f5d478ac532a8eafc8e9885d509ad1f",
+    "cloudAfter": {
+      "functions": "d461ef3c558b46c1379e19aeeaa9fffc",
+      "relations": "12fadccc8be04dfdcc2d97091fb23d72",
+      "functionCount": 34,
+      "appliedAt": "2026-12-17",
+      "verified": "fingerprint idêntico à simulação; sonda sem falhas"
+    },
+    "probe": "025257e55af8806837b5fe72c44dd50edd9f4bd9820f4699c49e0b208f333097"
   },
   "c": {
     "sources": {
       "052_journey_scoring_policies.sql": "3f1ac9b364b70f38ec58974b685e03db64194b7b3c4d00c43f2b3518ca1d2ef7"
     },
     "apply": "fb98af316e013a4181baa0dd6e88650d4962e3ce3c2e73d0f7581271cbe9ead7",
-    "rollback": "665bfb9ece438cd66116779945a7aead7fac38a3b3b4a6ce4cc74b7bf323c53d"
+    "rollback": "665bfb9ece438cd66116779945a7aead7fac38a3b3b4a6ce4cc74b7bf323c53d",
+    "cloudAfter": {
+      "functions": "bfbbda4aed4ff569dab5001512e6ee33",
+      "relations": "ea1ddeb818fbb9cca02a6b520be7ba32",
+      "functionCount": 43,
+      "appliedAt": "2026-12-17",
+      "verified": "fingerprint idêntico à simulação; sonda sem falhas"
+    },
+    "probe": "afb48d33816370faf8fa0a4975f0e799160ab16a961f692fadd587ae7053b530"
   }
 }
