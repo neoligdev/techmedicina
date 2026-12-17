@@ -1,5 +1,5 @@
 // Ambiente de teste White Label: estado simulado do Cloud (base + lotes A/B/C) com os lotes D–H aplicados
-// exatamente como foram enviados e a migração local 055. Somente dados sintéticos.
+// exatamente como foram enviados e as migrações locais 055 e 056. Somente dados sintéticos.
 import type { PGlite } from "@electric-sql/pglite";
 import { readFile } from "node:fs/promises";
 import {
@@ -15,7 +15,7 @@ export const CLINIC = "22222222-2222-4222-8222-222222222222";
 export const OTHER_CLINIC = "44444444-4444-4444-8444-444444444444";
 export const PROJECT = "33333333-3333-4333-8333-333333333333";
 
-export async function whiteLabelDb(options: { with055?: boolean } = {}) {
+export async function whiteLabelDb(options: { with055?: boolean; with056?: boolean } = {}) {
   // @ts-expect-error módulo .mjs de script, sem tipos
   const { cloudStateDb } = await import("../../scripts/build-cloud-batches-dh.mjs");
   const db = (await cloudStateDb()) as PGlite;
@@ -30,6 +30,14 @@ export async function whiteLabelDb(options: { with055?: boolean } = {}) {
     await db.exec(
       await readFile(
         new URL("../../database/migrations/055_routing_key_lifecycle.sql", import.meta.url),
+        "utf8",
+      ),
+    );
+  // 056: vinculação permanente do domínio ativo (independe da validade da prova inicial e da chave).
+  if (options.with055 !== false && options.with056 !== false)
+    await db.exec(
+      await readFile(
+        new URL("../../database/migrations/056_permanent_domain_binding.sql", import.meta.url),
         "utf8",
       ),
     );

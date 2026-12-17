@@ -950,7 +950,8 @@ it("resolves only the patient's own active host with current activation proofs, 
   await user(uid);
   expect(await lookupPatientHost()).toBeNull();
 });
-it("rejects patient-host resolution after key revocation or activation expiry", async () => {
+// Estado do Cloud ANTES da 056 (vinculação permanente). A regra nova é testada em domain-lifecycle-endpoints.
+it("pre-056 state: patient-host resolution stops after key revocation or activation expiry", async () => {
   const { uid } = await activatePatientHost();
   await user(uid);
   expect(await lookupPatientHost()).not.toBeNull();
@@ -963,7 +964,7 @@ it("rejects patient-host resolution after key revocation or activation expiry", 
   await user(uid);
   expect(await lookupPatientHost()).toBeNull();
 });
-it("refuses incomplete active flags, inactive patient/clinic, expired proofs and anonymous enumeration", async () => {
+it("pre-056 state: refuses incomplete active flags, inactive patient/clinic, expired proofs and anonymous enumeration", async () => {
   const { uid, pid } = await activatePatientHost();
   await user(uid, "anon");
   await expect(lookupPatientHost()).rejects.toMatchObject({ code: "42501" });

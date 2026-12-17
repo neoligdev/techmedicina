@@ -46,7 +46,9 @@ export const BATCHES = {
 
 // Lotes construídos sobre outro estado que não o do lote anterior: J (055) parte do Cloud atual (após H),
 // independente de I. Se I for aplicado antes de J, J precisa ser regenerado (a guarda prévia aborta).
-export const DETACHED_BATCHES = { j: { after: "h", numbers: ["055"], privateFunctions: true } };
+export const DETACHED_BATCHES = {
+  j: { after: "h", numbers: ["055", "056"], privateFunctions: true },
+};
 
 // A simulação roda Postgres 18 (PGlite) e o Cloud roda 17.11: restrições NOT NULL do catálogo (contype 'n',
 // novidade do 18) ficam fora; a obrigatoriedade das colunas já entra por attnotnull.

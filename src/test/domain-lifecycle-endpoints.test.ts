@@ -4,7 +4,7 @@
 // handler de /.well-known/plugpix-routing, que assina com a chave sintética do "cofre" de teste.
 import type { PGlite } from "@electric-sql/pglite";
 import { randomUUID } from "node:crypto";
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { AuthError } from "@/lib/auth/guards.server";
 import type { AuthenticatedIdentity } from "@/lib/auth/core";
 import { createDomainLifecycleService } from "@/lib/white-label/domain-lifecycle.server";
@@ -153,12 +153,15 @@ async function get(query: string) {
   const json = (await response.json()) as Record<string, unknown>;
   return { status: response.status, json, text: JSON.stringify(json) };
 }
-async function reserve(clinic = CLINIC) {
+async function reserve(
+  clinic = CLINIC,
+  environment: "clinic_portal" | "patient_pwa" = "clinic_portal",
+) {
   await as(db, "authenticated", OPERATOR);
   return (
     await db.query<{ r: { id: string; hostname: string; revision: number } }>(
-      "SELECT public.tm_reserve_domain($1,$2,'clinic_portal') AS r",
-      [clinic, `qa-${randomUUID().slice(0, 8)}.homologacao-plugpix.com.br`],
+      "SELECT public.tm_reserve_domain($1,$2,$3) AS r",
+      [clinic, `qa-${randomUUID().slice(0, 8)}.homologacao-plugpix.com.br`, environment],
     )
   ).rows[0]!.r;
 }
@@ -172,8 +175,8 @@ async function domainRow(id: string) {
   ).rows[0]!;
 }
 /** Leva um domínio sintético até o recibo de roteamento gravado. */
-async function throughRouting() {
-  const domain = await reserve();
+async function throughRouting(environment: "clinic_portal" | "patient_pwa" = "clinic_portal") {
+  const domain = await reserve(CLINIC, environment);
   const issued = await post({
     action: "issue_dns_challenge",
     domainId: domain.id,
@@ -202,7 +205,8 @@ beforeAll(async () => {
   db = await whiteLabelDb();
 }, 120000);
 afterAll(async () => db?.close());
-beforeEach(async () => {
+/** Projeto e chave sintéticos novos, cadastrados e ativados pela própria API. */
+async function freshKey() {
   clock = () => new Date();
   current = admin;
   project = randomUUID();
@@ -223,7 +227,8 @@ beforeEach(async () => {
   expect(
     (await post({ action: "activate_key", keyId: key.keyId, expectedRevision: 1 })).status,
   ).toBe(200);
-});
+}
+beforeEach(freshKey);
 
 describe("ciclo completo", () => {
   it("DNS → roteamento assinado → recibo; ativação bloqueada por padrão; prova não reaproveitável", async () => {
@@ -381,13 +386,13 @@ describe("ciclo completo", () => {
     ).toBe(409);
     const active = await get(`view=status&domainId=${domain.id}`);
     expect(active.json).toMatchObject({ stage: "active", nextAction: "none" });
-    // Concessão: válida até o fim da prova DNS (7 dias), depois "lease_expired" sem renovação disponível.
+    // Vinculação permanente (056): a validade da prova inicial é só histórico; passada, segue "active".
     const validUntil = Date.parse((active.json["activation"] as { validUntil: string }).validUntil);
     expect(validUntil).toBeGreaterThan(Date.now() + 6 * 86400000);
     clock = () => new Date(validUntil + 1000);
     expect((await get(`view=status&domainId=${domain.id}`)).json).toMatchObject({
-      stage: "lease_expired",
-      nextAction: "renewal_not_available",
+      stage: "active",
+      nextAction: "none",
     });
     await as(db, "owner");
     await db.query("SELECT set_config('request.jwt.claim.sub',$1,false)", [OPERATOR]);
@@ -630,4 +635,243 @@ describe("ingresso /.well-known/plugpix-routing", () => {
     env["TM_ROUTING_SIGNING_KEYS"] = JSON.stringify({});
     expect((await ingress(new Request(url))).status).toBe(503);
   });
+});
+
+describe("vinculação permanente do domínio ativo (056)", () => {
+  const DAY = 86400000;
+  async function setClinicActive(active: boolean, clinic = CLINIC) {
+    await as(db, "owner");
+    await db.query("SELECT set_config('request.jwt.claim.sub',$1,false)", [OPERATOR]);
+    await db.query("UPDATE public.tm_clinics SET is_active=$2 WHERE id=$1", [clinic, active]);
+  }
+  /** Domínio do PWA do paciente levado até "active" pelo fluxo normal (ativação liberada só no teste). */
+  async function activePatientDomain() {
+    const { domain, routingChallengeId } = await throughRouting("patient_pwa");
+    env["TM_DOMAIN_ACTIVATION_ENABLED"] = "true";
+    await setClinicActive(true);
+    const { revision } = await domainRow(domain.id);
+    const ok = await post({
+      action: "activate",
+      domainId: domain.id,
+      expectedRevision: revision,
+      challengeId: routingChallengeId,
+    });
+    expect(ok.status).toBe(200);
+    return { domain, validUntil: Date.parse(ok.json.result["validUntil"] as string) };
+  }
+  /** Paciente sintético com leitura de JORNADA e hidratação na clínica. */
+  async function patient(clinic = CLINIC, grants = true) {
+    const uid = randomUUID(),
+      pid = randomUUID(),
+      mid = randomUUID();
+    await as(db, "owner");
+    await db.query("SELECT set_config('request.jwt.claim.sub',$1,false)", [OPERATOR]);
+    await db.query(
+      "INSERT INTO public.tm_patients(id,clinic_id,user_id,is_active) VALUES($1,$2,$3,true)",
+      [pid, clinic, uid],
+    );
+    await db.query(
+      "INSERT INTO public.tm_memberships(id,clinic_id,user_id,role,is_active,patient_id) VALUES($1,$2,$3,'paciente',true,$4)",
+      [mid, clinic, uid, pid],
+    );
+    if (grants)
+      await db.query(
+        "INSERT INTO public.tm_membership_grants(membership_id,resource,action) VALUES($1,'journey_shields','read'),($1,'hydration_records','read')",
+        [mid],
+      );
+    return uid;
+  }
+  async function resolveAs(uid: string, hostname: string) {
+    await as(db, "authenticated", uid);
+    const row = (
+      await db.query<{ journey: unknown; hydration: unknown }>(
+        "SELECT public.tm_resolve_patient_journey_host($1) AS journey, public.tm_resolve_patient_hydration_host($1) AS hydration",
+        [hostname],
+      )
+    ).rows[0]!;
+    return row;
+  }
+  const expected = (hostname: string) => ({
+    hostname,
+    clinicId: CLINIC,
+    environment: "patient_pwa",
+    status: "active",
+  });
+  async function at<T>(instant: number, run: () => Promise<T>) {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(instant));
+    try {
+      return await run();
+    } finally {
+      vi.useRealTimers();
+    }
+  }
+
+  it("permanece operacional após 7, 30 e 365 dias, após a expiração da prova inicial e sem o TXT no DNS", async () => {
+    const start = Date.now();
+    const { domain, validUntil } = await activePatientDomain();
+    const uid = await patient();
+    try {
+      expect(await resolveAs(uid, domain.hostname)).toEqual({
+        journey: expected(domain.hostname),
+        hydration: expected(domain.hostname),
+      });
+      // A clínica não precisa manter o TXT de verificação depois da ativação.
+      zone.clear();
+      // A prova inicial vence por volta dos 7 dias (prazo do desafio DNS).
+      expect(validUntil).toBeLessThan(start + 7 * DAY + 60000);
+      for (const instant of [
+        validUntil + 1000, // prova inicial (DNS e roteamento) expirada
+        start + 7 * DAY,
+        start + 30 * DAY,
+        start + 365 * DAY,
+      ]) {
+        await at(instant, async () => {
+          expect(await resolveAs(uid, domain.hostname)).toEqual({
+            journey: expected(domain.hostname),
+            hydration: expected(domain.hostname),
+          });
+          clock = () => new Date();
+          current = admin;
+          expect((await get(`view=status&domainId=${domain.id}`)).json).toMatchObject({
+            stage: "active",
+            nextAction: "none",
+            domain: { status: "active" },
+          });
+        });
+      }
+      expect(await domainRow(domain.id)).toMatchObject({ status: "active" });
+    } finally {
+      await setClinicActive(false);
+    }
+  });
+
+  it("permanece operacional após rotação, revogação e expiração da chave usada na ativação", async () => {
+    const start = Date.now();
+    const oldKey = key;
+    const { domain } = await activePatientDomain();
+    const uid = await patient();
+    try {
+      // Rotação: nova chave cadastrada e ativada; a antiga é revogada (auditado).
+      const next = syntheticKey();
+      expect(
+        (
+          await post({
+            action: "register_key",
+            keyId: next.keyId,
+            publicKeyPem: next.publicPem,
+            notBefore: new Date(Date.now() - 60000).toISOString(),
+            notAfter: new Date(Date.now() + 400 * DAY - 120000).toISOString(),
+          })
+        ).status,
+      ).toBe(201);
+      expect(
+        (await post({ action: "activate_key", keyId: next.keyId, expectedRevision: 1 })).status,
+      ).toBe(200);
+      env["TM_ROUTING_ACTIVE_KEY_ID"] = next.keyId;
+      env["TM_ROUTING_SIGNING_KEYS"] = JSON.stringify({ [next.keyId]: next.privatePem });
+      expect(
+        (await post({ action: "revoke_key", keyId: oldKey.keyId, expectedRevision: 2 })).status,
+      ).toBe(200);
+      expect((await resolveAs(uid, domain.hostname)).journey).toEqual(expected(domain.hostname));
+
+      // A nova chave segue servindo novos domínios.
+      const other = await throughRouting("patient_pwa");
+      expect(other.routingChallengeId).toBeTruthy();
+
+      // Um ano depois a chave antiga, além de revogada, está fora da validade (30 dias).
+      await at(start + 365 * DAY, async () => {
+        expect(await resolveAs(uid, domain.hostname)).toEqual({
+          journey: expected(domain.hostname),
+          hydration: expected(domain.hostname),
+        });
+      });
+    } finally {
+      await setClinicActive(false);
+    }
+  });
+
+  it("preserva isolamento, permissões e proteção contra apropriação do domínio", async () => {
+    const { domain } = await activePatientDomain();
+    const own = await patient();
+    const foreign = await patient(OTHER_CLINIC);
+    const noGrant = await patient(CLINIC, false);
+    try {
+      await at(Date.now() + 365 * DAY, async () => {
+        expect((await resolveAs(own, domain.hostname)).journey).toEqual(expected(domain.hostname));
+        // Paciente de outra clínica, sem permissão, operador ou anônimo: nada.
+        expect(await resolveAs(foreign, domain.hostname)).toEqual({
+          journey: null,
+          hydration: null,
+        });
+        expect(await resolveAs(noGrant, domain.hostname)).toEqual({
+          journey: null,
+          hydration: null,
+        });
+        expect(await resolveAs(OPERATOR, domain.hostname)).toEqual({
+          journey: null,
+          hydration: null,
+        });
+        await as(db, "anon");
+        await expect(
+          db.query("SELECT public.tm_resolve_patient_journey_host($1)", [domain.hostname]),
+        ).rejects.toMatchObject({ code: "42501" });
+      });
+      // O auxiliar de verificação da cadeia é privado.
+      for (const role of ["authenticated", "anon"] as const) {
+        await as(db, role, own);
+        await expect(
+          db.query("SELECT public.tm_domain_binding_established($1)", [domain.id]),
+        ).rejects.toMatchObject({ code: "42501" });
+      }
+      // Outra clínica não consegue reservar o mesmo hostname.
+      await as(db, "authenticated", OPERATOR);
+      await expect(
+        db.query("SELECT public.tm_reserve_domain($1,$2,'patient_pwa')", [
+          OTHER_CLINIC,
+          domain.hostname,
+        ]),
+      ).rejects.toBeTruthy();
+      // Domínio da mesma clínica ainda não ativado não resolve.
+      const pending = await throughRouting("patient_pwa");
+      expect((await resolveAs(own, pending.domain.hostname)).journey).toBeNull();
+      // Clínica desativada (operação explícita e auditada): para de resolver, mesmo dentro do prazo.
+      await setClinicActive(false);
+      expect((await resolveAs(own, domain.hostname)).journey).toBeNull();
+      await setClinicActive(true);
+      // Sem a evidência de ativação da revisão atual, não resolve.
+      await as(db, "owner");
+      await db.query("UPDATE public.tm_clinic_domains SET revision=revision+1 WHERE id=$1", [
+        domain.id,
+      ]);
+      expect((await resolveAs(own, domain.hostname)).journey).toBeNull();
+      await as(db, "owner");
+      await db.query("UPDATE public.tm_clinic_domains SET revision=revision-1 WHERE id=$1", [
+        domain.id,
+      ]);
+      expect((await resolveAs(own, domain.hostname)).journey).toEqual(expected(domain.hostname));
+      await as(db, "owner");
+      await db.query("DELETE FROM public.tm_domain_activations WHERE domain_id=$1", [domain.id]);
+      expect((await resolveAs(own, domain.hostname)).journey).toBeNull();
+    } finally {
+      await setClinicActive(false);
+    }
+  });
+
+  it("antes da 056 (estado anterior), o mesmo domínio deixava de resolver depois de 7 dias", async () => {
+    const saved = db;
+    db = await whiteLabelDb({ with056: false });
+    try {
+      await freshKey();
+      const { domain } = await activePatientDomain();
+      const uid = await patient();
+      expect((await resolveAs(uid, domain.hostname)).journey).toEqual(expected(domain.hostname));
+      await at(Date.now() + 8 * DAY, async () => {
+        expect(await resolveAs(uid, domain.hostname)).toEqual({ journey: null, hydration: null });
+      });
+    } finally {
+      await db.close();
+      db = saved;
+    }
+  }, 120000);
 });

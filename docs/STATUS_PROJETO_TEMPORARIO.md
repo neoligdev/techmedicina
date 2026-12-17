@@ -2956,7 +2956,7 @@ Atualizado em 17/12/2026. Gerado a partir do catálogo; verde descreve somente o
 
 - **Status**: 🟢 Concluído no escopo descrito
 - **Autores**: Claude Code
-- **Entregue**: 055 local: cadastro e ativação de chaves só pelo Super ADM, com revisão esperada, validade ≤ 400 dias, até 2 chaves ativas, auditoria somente de inclusão (gatilhos contra UPDATE/DELETE/TRUNCATE), leitura de ingresso e do ciclo de vida sem tokens. Lote J gerado sobre o Cloud após H e verificado em PG 17.5 e 18.3 (22 verificações, reversão e reaplicação). 21 testes.
+- **Entregue**: 055 local: cadastro e ativação de chaves só pelo Super ADM, com revisão esperada, validade ≤ 400 dias, até 2 chaves ativas, auditoria somente de inclusão (gatilhos contra UPDATE/DELETE/TRUNCATE), leitura de ingresso e do ciclo de vida sem tokens. Lote J gerado sobre o Cloud após H e verificado em PG 17.5 e 18.3 (26 verificações com a 056, reversão e reaplicação). 21 testes.
 - **Próximo Passo**: Aplicar no Cloud só com autorização. Se o lote I for antes, regenerar J sobre I. Nenhuma chave de produção criada.
 
 ## WHITE-LABEL-DOMAIN-ENDPOINTS - White Label: endpoints do ciclo de domínio e painel de verificação 🟢
@@ -2964,7 +2964,7 @@ Atualizado em 17/12/2026. Gerado a partir do catálogo; verde descreve somente o
 - **Status**: 🟢 Concluído no escopo descrito
 - **Autores**: Claude Code
 - **Entregue**: /api/platform/domain-lifecycle (Super ADM): desafio e verificação DNS via DoH, desafio e verificação de roteamento com recibo, ativação (desligada por padrão), estado operacional e chaves. /.well-known/plugpix-routing assinado (Ed25519). Transporte privado com lista fixa de funções; chaveiro só no ambiente do servidor. Verificador Node. Painel "Verificação" na página de domínios. 9 testes ponta a ponta, 12 unitários e 5 de interface; build e carga em workerd aprovados.
-- **Próximo Passo**: Depende de 055 no Cloud, segredos e chave. Falta renovação da concessão de domínio ativo (nova migração) antes de ativar domínio real. Verificação HTTPS fixada só pelo verificador Node.
+- **Próximo Passo**: Depende do lote J (055 + 056) no Cloud, segredos e chave. Vinculação do domínio ativo é permanente (056). Verificação HTTPS fixada só pelo verificador Node. Critérios de suspensão e desvinculação auditada pendentes de decisão.
 
 ## PUBLICATION-PACKAGE-20261217 - Pacote de publicação coordenada develop → main 🟢
 
@@ -2986,3 +2986,10 @@ Atualizado em 17/12/2026. Gerado a partir do catálogo; verde descreve somente o
 - **Autores**: Claude Code
 - **Entregue**: docs/H59_SESSAO_TESTE_FISICO_1.md e arquivo único tools/h59-diagnostico/h59-diagnostico-arquivo-unico.html (resumo de serviços, anotações, exportação JSON). Teste com dispositivo simulado: nenhuma escrita.
 - **Próximo Passo**: Sessão física do proprietário e classificação A/B/C com base no relatório exportado.
+
+## DOMAIN-PERMANENT-BINDING-056 - White Label: vinculação permanente do domínio ativo (migração 056) 🟢
+
+- **Status**: 🟢 Concluído no escopo descrito
+- **Autores**: Claude Code
+- **Entregue**: Auditoria encontrou na 026 e na 043 (aplicadas no Cloud) cinco condições de prazo que faziam o domínio ativo parar de resolver em cerca de 7 dias ou na revogação da chave. A 056 local troca essas condições pela verificação da cadeia de evidências válida no instante da ativação, sem relógio atual. Etapa lease_expired removida do serviço e do painel. Testes: permanência após 7, 30 e 365 dias, expiração da prova inicial, TXT removido e rotação/revogação/expiração de chaves; isolamento, anti-apropriação e auxiliar privado preservados; comparação reproduz o defeito sem a 056. Lote J (055 + 056) verificado em PG 17 e 18.
+- **Próximo Passo**: Aplicar com o lote J mediante autorização. Decidir critérios de suspensão por incidente, procedimento de desvinculação auditada e monitoramento observacional.

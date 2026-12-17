@@ -1510,7 +1510,20 @@ Matriz JORNADA v1.0 **provisória, sem validação clínica**: Sono 20, Atividad
 
 - Endpoints do ciclo de domínio (somente Super ADM, `/api/platform/domain-lifecycle`): emissão e verificação do desafio DNS (DNS sobre HTTPS, dois resolvedores concordando), desafio de roteamento, verificação com recibo, ativação, estado operacional e chaves. Rota pública `/.well-known/plugpix-routing` assinada com Ed25519. Reaproveitam as bibliotecas existentes; isolamento por domínio, proteção contra reaproveitamento de provas, expiração, idempotência e auditoria cobertos por testes ponta a ponta. **Ativação de domínio desligada por padrão**; nenhum domínio real ativado.
 - Migração 055 (chaves de roteamento: cadastro e ativação auditados, rotação com até 2 chaves, auditoria imutável) implementada e verificada **localmente** (lote J); não aplicada no Cloud. Nenhuma chave de produção criada.
-- Lacuna obrigatória antes de ativar domínios reais: **renovação da concessão** de domínio ativo (nova migração). A verificação HTTPS fixada roda pelo verificador Node; o Cloudflare Workers não a suporta.
+- ~~Lacuna: renovação da concessão de domínio ativo~~ — substituída pela regra definitiva abaixo (vinculação permanente, 056). A verificação HTTPS fixada roda pelo verificador Node; o Cloudflare Workers não a suporta.
 - [Pacote de publicação coordenada](docs/PACOTE_PUBLICACAO_COORDENADA_20261217.md): conteúdo da develop, ordem com a 053 (I antes de J regenerado), segredos, reversão. Aguardando autorização; `main` intocada.
 - [Backup e recuperação](docs/BACKUP_RECUPERACAO_INVESTIGACAO_20261217.md): arquivamento contínuo de WAL ativo e sem falhas no Cloud, mas backup restaurável **não confirmado**; scripts de reversão não são backup.
 - Pulseira H59: [roteiro da primeira sessão física](docs/H59_SESSAO_TESTE_FISICO_1.md), somente leitura e sem o aplicativo do fabricante. Nenhuma métrica é presumida antes do teste.
+
+#### Regra definitiva: vinculação permanente do domínio White Label — 17/12/2026
+
+Substitui a interpretação anterior sobre renovação periódica.
+
+1. O desafio de titularidade DNS e a prova de roteamento da ativação inicial podem ter validade temporária; precisam estar vigentes **no momento da ativação**.
+2. Depois de verificado e ativado, o domínio permanece vinculado à clínica **por prazo indeterminado**. Não há renovação periódica da vinculação, nem repetição periódica da configuração DNS pela clínica.
+3. A expiração do desafio ou da prova inicial, a rotação, expiração ou revogação das chaves de roteamento e falhas temporárias de DNS **não desativam nem desvinculam** um domínio homologado.
+4. Monitoramento de DNS, disponibilidade e certificados é automático, apenas observacional e não altera a vinculação.
+5. Suspensão por incidente de segurança segue critérios objetivos, auditáveis e previamente definidos (a definir pelo proprietário). Alteração ou desvinculação exige autorização e auditoria.
+6. Registro externo do domínio e renovação do certificado TLS são responsabilidades distintas da vinculação dentro da Techmedicina.
+
+Implementação local: migração 056 (no lote J), testes de permanência após 7, 30 e 365 dias, após a expiração da prova inicial e após a rotação de chaves, com isolamento e anti-apropriação preservados. [Documento técnico](docs/REGRA_VINCULACAO_PERMANENTE_DOMINIOS_20261217.md). Não aplicada no Cloud.

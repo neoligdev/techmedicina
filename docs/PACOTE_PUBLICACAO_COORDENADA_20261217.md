@@ -1,6 +1,6 @@
 # Pacote de publicação coordenada — develop → main
 
-Data: 17/12/2026. Situação: **preparado. Nada foi publicado. A `main` segue intocada.** Aguarda autorização específica do proprietário para cada etapa.
+Data: 17/12/2026 (atualizado com a 056: vinculação permanente do domínio ativo). Situação: **preparado. Nada foi publicado. A `main` segue intocada.** Aguarda autorização específica do proprietário para cada etapa.
 
 Este pacote substitui a etapa 2 do [plano coordenado da 053](PLANO_PUBLICACAO_COORDENADA_053_20261217.md) e acrescenta o que entrou na develop depois dele.
 
@@ -8,16 +8,16 @@ Este pacote substitui a etapa 2 do [plano coordenado da 053](PLANO_PUBLICACAO_CO
 
 Na data, a develop está 22 commits à frente da `origin/main` (136 arquivos alterados).
 
-| Bloco                      | Commits principais                                    | Efeito no app publicado                                                                                                            | Depende do banco                                                          |
-| -------------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| JORNADA v1.0               | `1355708`, `e78c2cf`, `151858d`, `f1fda9a`, `97caf1c` | Motor JORNADA → ESCUDOS e processamento no servidor. Autorrelato Realizei / Não informado; "Não realizei" segue desligado na tela. | Funciona com e sem 053 (ver plano da 053, §2).                            |
-| Painel de pesos JORNADA    | `98f325b`, `7517ce1`                                  | Super ADM: versões, simulação, ativação explícita e auditoria. Nenhuma política foi ativada.                                       | 052 e 054 já estão no Cloud.                                              |
-| Hidratação                 | `e015af7`                                             | Teto de 5.000 mL na meta diária.                                                                                                   | 051 já está no Cloud.                                                     |
-| Endpoints White Label      | `e3f0025`                                             | `POST/GET /api/platform/domain-lifecycle` (somente Super ADM) e `GET /.well-known/plugpix-routing`.                                | Ver §3. Sem 055 e sem configuração, respondem 404/503 e não alteram nada. |
-| Painel do ciclo de domínio | `52b3a31`, `873ea36`                                  | Botão "Verificação" na página de domínios do Super ADM.                                                                            | Mesmo caso dos endpoints.                                                 |
-| Migração 055 e lote J      | `9370b02`                                             | Nenhum efeito no app; são só arquivos SQL locais.                                                                                  | Não aplicados.                                                            |
-| Pulseira H59               | `f90677d`, `03c0843`                                  | Nenhum efeito no app; ferramenta separada em `tools/h59-diagnostico`.                                                              | Nenhuma.                                                                  |
-| Documentos e lotes A–I     | demais                                                | Nenhum efeito no app.                                                                                                              | —                                                                         |
+| Bloco                        | Commits principais                                    | Efeito no app publicado                                                                                                            | Depende do banco                                                          |
+| ---------------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| JORNADA v1.0                 | `1355708`, `e78c2cf`, `151858d`, `f1fda9a`, `97caf1c` | Motor JORNADA → ESCUDOS e processamento no servidor. Autorrelato Realizei / Não informado; "Não realizei" segue desligado na tela. | Funciona com e sem 053 (ver plano da 053, §2).                            |
+| Painel de pesos JORNADA      | `98f325b`, `7517ce1`                                  | Super ADM: versões, simulação, ativação explícita e auditoria. Nenhuma política foi ativada.                                       | 052 e 054 já estão no Cloud.                                              |
+| Hidratação                   | `e015af7`                                             | Teto de 5.000 mL na meta diária.                                                                                                   | 051 já está no Cloud.                                                     |
+| Endpoints White Label        | `e3f0025`                                             | `POST/GET /api/platform/domain-lifecycle` (somente Super ADM) e `GET /.well-known/plugpix-routing`.                                | Ver §3. Sem 055 e sem configuração, respondem 404/503 e não alteram nada. |
+| Painel do ciclo de domínio   | `52b3a31`, `873ea36`                                  | Botão "Verificação" na página de domínios do Super ADM.                                                                            | Mesmo caso dos endpoints.                                                 |
+| Migrações 055 e 056 e lote J | `9370b02` e vinculação permanente                     | Nenhum efeito no app; são só arquivos SQL locais.                                                                                  | Não aplicados.                                                            |
+| Pulseira H59                 | `f90677d`, `03c0843`                                  | Nenhum efeito no app; ferramenta separada em `tools/h59-diagnostico`.                                                              | Nenhuma.                                                                  |
+| Documentos e lotes A–I       | demais                                                | Nenhum efeito no app.                                                                                                              | —                                                                         |
 
 ## 2. Compatibilidade verificada localmente (develop `873ea36`)
 
@@ -28,7 +28,7 @@ Na data, a develop está 22 commits à frente da `origin/main` (136 arquivos alt
 | Carga do worker em `workerd` (`wrangler dev`, banco falso) | Carrega. `/.well-known/plugpix-routing` → 503 (banco inalcançável); `/api/platform/domain-lifecycle` e `/api/platform/domains` → 401 sem sessão.                 |
 | develop + Cloud atual (A–H, sem 053, sem 055)              | JORNADA compatível (plano da 053). Endpoints White Label: rotas de chave e ciclo respondem erro controlado; o ingresso responde 404 sem `TM_ROUTING_PROJECT_ID`. |
 | develop + Cloud com 053 (lote I)                           | Simulado em PG 17 e 18.                                                                                                                                          |
-| develop + Cloud com 055 (lote J)                           | Simulado em PG 17 e 18; 9 testes ponta a ponta dos endpoints sobre a 055.                                                                                        |
+| develop + Cloud com 055 e 056 (lote J)                     | Simulado em PG 17 e 18; 13 testes ponta a ponta dos endpoints sobre 055 e 056, inclusive a vinculação permanente.                                                |
 
 Conclusão: **o código continua indo antes do banco**. A develop funciona com o banco atual, com I, com J e com os dois.
 
@@ -36,7 +36,7 @@ Conclusão: **o código continua indo antes do banco**. A develop funciona com o
 
 Nenhum destes itens existe hoje, e criar qualquer um deles exige autorização específica:
 
-1. **Lote J (055) aplicado no Cloud.**
+1. **Lote J (055 + 056) aplicado no Cloud.**
 2. **Segredos do servidor**, cadastrados no ambiente protegido da publicação e nunca no GitHub, no frontend ou nos logs:
 
    | Variável                       | Natureza     | Observação                                                                                                  |
@@ -63,7 +63,7 @@ Cada etapa só começa se a anterior passou, e cada uma exige autorização pró
    - `/api/platform/domain-lifecycle?view=keys` responde 401 sem sessão.
 4. Janela de observação: plano da 053, §3.4.
 5. **Lote I (053)**, como no plano da 053.
-6. **Lote J (055)**: a guarda compara a impressão digital do esquema inteiro, então I e J não comutam.
+6. **Lote J (055 + 056)**: a guarda compara a impressão digital do esquema inteiro, então I e J não comutam.
    - Hoje J está gerado sobre "Cloud após H".
    - Se I for aplicado antes, J **precisa ser regenerado** sobre "após I" (`node scripts/build-cloud-batches-dh.mjs`, com `j.after = "i"`) e verificado de novo em PG 17 e 18 antes de ir ao Cloud.
    - A guarda recusaria o J atual nesse cenário, sem alterar nada.
@@ -105,4 +105,4 @@ Rodada de 17/12/2026 sobre a develop (painel `873ea36` + documentos):
 4. Regenerar e aplicar o lote J.
 5. Gerar a chave de produção e cadastrar os segredos.
 6. Escolher um domínio de homologação (DNS real).
-7. Habilitar a ativação de domínios (`TM_DOMAIN_ACTIVATION_ENABLED`), o que só deve acontecer depois da migração de renovação de concessão (ver o [plano da primeira clínica](PLANO_PRIMEIRA_CLINICA_WHITE_LABEL_20261217.md)).
+7. Habilitar a ativação de domínios (`TM_DOMAIN_ACTIVATION_ENABLED`), depois do lote J (a 056 torna a vinculação permanente; ver a [regra de vinculação permanente](REGRA_VINCULACAO_PERMANENTE_DOMINIOS_20261217.md)) e da definição dos critérios de suspensão e do procedimento de desvinculação.

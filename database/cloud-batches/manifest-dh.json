@@ -141,10 +141,11 @@
   },
   "j": {
     "sources": {
-      "055_routing_key_lifecycle.sql": "6ccfdf05fc64c1225c0cf3f42c930aed80db63a5ab3cf2cfdfc2657ce86a3df4"
+      "055_routing_key_lifecycle.sql": "6ccfdf05fc64c1225c0cf3f42c930aed80db63a5ab3cf2cfdfc2657ce86a3df4",
+      "056_permanent_domain_binding.sql": "db3a5d5755a9f5dd4ec7852c455c391254f60d7744336acf9e6536bc222dca45"
     },
-    "apply": "99c278644a06e4f5bd0e9f4f57e1d6d08efb3bad9e87260c7a5099758400fbee",
-    "rollback": "803104039329551a667138a38c74311b6c764b55797e24a8e541367dca0140b4",
+    "apply": "c515221f3e62a863d3d7dcfae7d5bae2ad5d75cb526e9ccd12ba655f4976b2cb",
+    "rollback": "a8d06a35d5c8d4e47344d58fb8da7263df138e6447058e8f790768f35e5871ec",
     "expectedBefore": {
       "functions": "b0b3daa0a8a383ec0de46ba8ce472d17",
       "relations": "55696c454b2692ad771c321d1a2ecda5",
@@ -152,12 +153,12 @@
       "function_count": 62
     },
     "expectedAfter": {
-      "functions": "106fe4faa1a8eb3bf5a8ca640b5b5028",
+      "functions": "738ca75af2f73b91eb897faf519e540f",
       "relations": "55696c454b2692ad771c321d1a2ecda5",
       "structure": "e7c6e552e70439ae8e60eaa8c433ad21",
-      "function_count": 67
+      "function_count": 68
     },
     "builtOn": "h",
-    "probe": "9f9ec1b9f0935ff51af331fca16d41c2ffbd989ba3272119baaaaacbb334848e"
+    "probe": "bf883ceaa65a7fbb4da863ba8675ccfd4904734b574e93bd7a7c503986f7312b"
   }
 }

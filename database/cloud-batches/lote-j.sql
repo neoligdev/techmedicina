@@ -1,6 +1,7 @@
 -- LOTE J — gerado por scripts/build-cloud-batches-dh.mjs; não editar à mão.
 -- Executar como UMA única requisição (transação implícita): qualquer erro desfaz todo o lote.
 -- 055_routing_key_lifecycle.sql sha256 6ccfdf05fc64c1225c0cf3f42c930aed80db63a5ab3cf2cfdfc2657ce86a3df4
+-- 056_permanent_domain_binding.sql sha256 db3a5d5755a9f5dd4ec7852c455c391254f60d7744336acf9e6536bc222dca45
 SET LOCAL lock_timeout = '5s';
 SET LOCAL statement_timeout = '120s';
 DO $pre$
@@ -244,6 +245,109 @@ END;
 $$;
 REVOKE ALL ON FUNCTION public.tm_read_domain_lifecycle(uuid,uuid) FROM PUBLIC,anon,authenticated;
 
+-- ===== 056_permanent_domain_binding.sql
+-- LOCAL proposal 056: permanent White Label domain binding.
+--
+-- Rule (owner directive of 17/12/2026): once a domain is verified and activated, its binding to the
+-- clinic has no expiry inside Techmedicina. The DNS challenge, the DNS proof and the routing proof
+-- are temporary ADMISSION evidence: they must be current AT ACTIVATION (enforced by 017-021 and 025,
+-- unchanged), but their later expiry, the rotation/expiry/revocation of the routing key, or a DNS
+-- failure must not deactivate or stop resolving an active domain.
+--
+-- 026 and 043 required, at every lookup, current DNS challenge/proof, routing challenge, activation
+-- valid_until and an active, unexpired, unrevoked key. This migration replaces both lookups so that
+-- continuity depends only on: domain status 'active', the activation of the CURRENT revision, an
+-- active clinic, and an immutable evidence chain that was valid at the activation instant.
+--
+-- Unchanged: 025 still refuses activation with an expired proof; all challenge/proof mutations still
+-- require 'pending_verification', so the evidence of an active domain is frozen; hostname uniqueness,
+-- per-patient membership and grant checks, and the "own clinic only" result are preserved.
+-- tm_domain_activations.valid_until is kept, unchanged, as the historical expiry of the INITIAL routing proof
+-- (no COMMENT is added so that the generated rollback restores the catalog exactly).
+-- Suspension/unlinking are not automatic: they will be explicit, authorized and audited operations.
+
+-- Private helper: is this active domain's binding established (current revision, immutable chain
+-- valid at activation)? No clock check against "now" on purpose.
+CREATE FUNCTION public.tm_domain_binding_established(p_domain uuid)
+RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path='' AS $$
+ SELECT EXISTS(
+  SELECT 1
+  FROM public.tm_clinic_domains d
+  JOIN public.tm_domain_activations a ON a.domain_id=d.id AND a.activated_revision=d.revision
+  JOIN public.tm_domain_routing_challenges r ON r.id=a.challenge_id AND r.domain_id=d.id AND r.domain_revision=a.source_revision
+  JOIN public.tm_domain_routing_receipts saved ON saved.challenge_id=r.id
+  JOIN public.tm_domain_challenges c ON c.id=r.dns_challenge_id AND c.domain_id=d.id AND c.domain_revision=a.source_revision
+  JOIN public.tm_domain_dns_proofs p ON p.challenge_id=c.id AND p.domain_id=d.id AND p.domain_revision=a.source_revision
+  JOIN public.tm_domain_routing_keys k ON k.project_id=r.project_id AND k.key_id=r.key_id AND k.public_key_digest=r.public_key_digest
+  WHERE d.id=p_domain AND d.status='active'
+    -- Same domain, hostname, environment and clinic in the signed challenge (anti-appropriation).
+    AND r.challenge->>'hostname'=d.hostname AND r.challenge->>'environment'=d.environment
+    AND (r.challenge->>'clinicId')::uuid=d.clinic_id
+    AND p.proof_digest=r.challenge->>'dnsProofDigest'
+    -- Evidence was consumed through the normal flow and never superseded before activation.
+    AND r.revoked_at IS NULL AND r.consumed_at IS NOT NULL AND c.revoked_at IS NULL AND c.consumed_at IS NOT NULL
+    -- Evidence was current AT THE ACTIVATION INSTANT (fixed point in the past, not "now").
+    AND r.created_at<=a.activated_at AND r.expires_at>a.activated_at
+    AND c.created_at<=a.activated_at AND c.expires_at>a.activated_at
+    AND p.verified_at<=a.activated_at AND p.expires_at>a.activated_at
+    AND k.not_before<=r.created_at AND k.not_after>=r.expires_at
+ );
+$$;
+REVOKE ALL ON FUNCTION public.tm_domain_binding_established(uuid) FROM PUBLIC,anon,authenticated;
+
+CREATE OR REPLACE FUNCTION public.tm_resolve_patient_journey_host(p_hostname text)
+RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $$
+DECLARE result jsonb;
+BEGIN
+ IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Session required' USING ERRCODE='42501'; END IF;
+ IF p_hostname IS NULL OR char_length(p_hostname)>253 OR p_hostname<>lower(p_hostname)
+   OR p_hostname !~ '^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$' THEN
+  RAISE EXCEPTION 'Invalid hostname' USING ERRCODE='22023';
+ END IF;
+ SELECT jsonb_build_object('hostname',d.hostname,'clinicId',d.clinic_id,'environment',d.environment,'status',d.status) INTO result
+ FROM public.tm_clinic_domains d
+ JOIN public.tm_clinics clinic ON clinic.id=d.clinic_id AND clinic.is_active
+ WHERE d.hostname=p_hostname AND d.environment='patient_pwa' AND d.status='active'
+   AND public.tm_domain_binding_established(d.id)
+   AND (SELECT count(*) FROM public.tm_memberships m WHERE m.user_id=auth.uid() AND m.clinic_id=d.clinic_id AND m.is_active)=1
+   AND EXISTS(SELECT 1 FROM public.tm_memberships m
+     JOIN public.tm_patients patient ON patient.id=m.patient_id AND patient.clinic_id=m.clinic_id AND patient.user_id=m.user_id AND patient.is_active
+     JOIN public.tm_membership_grants g ON g.membership_id=m.id
+     WHERE m.clinic_id=d.clinic_id AND m.user_id=auth.uid() AND m.is_active AND m.role='paciente'
+       AND g.resource IN ('journey_goals','journey_events','journey_shields') AND g.action='read');
+ RETURN result;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.tm_resolve_patient_journey_host(text) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.tm_resolve_patient_journey_host(text) TO authenticated;
+
+CREATE OR REPLACE FUNCTION public.tm_resolve_patient_hydration_host(p_hostname text)
+RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $$
+DECLARE result jsonb;
+BEGIN
+ IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Session required' USING ERRCODE='42501'; END IF;
+ IF p_hostname IS NULL OR char_length(p_hostname)>253 OR p_hostname<>lower(p_hostname)
+   OR p_hostname !~ '^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$' THEN
+  RAISE EXCEPTION 'Invalid hostname' USING ERRCODE='22023';
+ END IF;
+ SELECT jsonb_build_object('hostname',d.hostname,'clinicId',d.clinic_id,'environment',d.environment,'status',d.status) INTO result
+ FROM public.tm_clinic_domains d
+ JOIN public.tm_clinics clinic ON clinic.id=d.clinic_id AND clinic.is_active
+ WHERE d.hostname=p_hostname AND d.environment='patient_pwa' AND d.status='active'
+   AND public.tm_domain_binding_established(d.id)
+   AND (SELECT count(*) FROM public.tm_memberships m WHERE m.user_id=auth.uid() AND m.clinic_id=d.clinic_id AND m.is_active)=1
+   AND EXISTS(SELECT 1 FROM public.tm_memberships m
+     JOIN public.tm_patients patient ON patient.id=m.patient_id AND patient.clinic_id=m.clinic_id AND patient.user_id=m.user_id AND patient.is_active
+     JOIN public.tm_membership_grants g ON g.membership_id=m.id
+     WHERE m.clinic_id=d.clinic_id AND m.user_id=auth.uid() AND m.is_active AND m.role='paciente'
+       AND g.resource='hydration_records' AND g.action='read');
+ RETURN result;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.tm_resolve_patient_hydration_host(text) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.tm_resolve_patient_hydration_host(text) TO authenticated;
+
+
 DO $post$
 BEGIN
   IF NOT ((SELECT functions FROM (SELECT
@@ -261,7 +365,7 @@ BEGIN
      FROM pg_trigger t JOIN pg_class c ON c.oid=t.tgrelid WHERE c.relnamespace='public'::regnamespace AND NOT t.tgisinternal),
   (SELECT string_agg(tablename||'.'||policyname||':'||cmd||':'||array_to_string(roles,',')||':'||coalesce(qual,'')||':'||coalesce(with_check,''),'|' ORDER BY tablename,policyname)
      FROM pg_policies WHERE schemaname='public'))) AS structure,
- (SELECT count(*) FROM pg_proc p WHERE p.pronamespace='public'::regnamespace)::int AS function_count) f)='106fe4faa1a8eb3bf5a8ca640b5b5028') THEN RAISE EXCEPTION 'LOTE ABORTADO: funcoes divergem do estado esperado'; END IF;
+ (SELECT count(*) FROM pg_proc p WHERE p.pronamespace='public'::regnamespace)::int AS function_count) f)='738ca75af2f73b91eb897faf519e540f') THEN RAISE EXCEPTION 'LOTE ABORTADO: funcoes divergem do estado esperado'; END IF;
   IF NOT ((SELECT relations FROM (SELECT
  (SELECT md5(string_agg(p.proname||':'||pg_get_function_identity_arguments(p.oid)||':'||md5(pg_get_functiondef(p.oid))||':'||coalesce(p.proacl::text,''),'|' ORDER BY p.proname, pg_get_function_identity_arguments(p.oid))) FROM pg_proc p WHERE p.pronamespace='public'::regnamespace) AS functions,
  (SELECT md5(string_agg(c.relname||':'||coalesce(c.relacl::text,''),'|' ORDER BY c.relname)) FROM pg_class c WHERE c.relnamespace='public'::regnamespace AND c.relkind IN ('r','S')) AS relations,
@@ -294,11 +398,13 @@ BEGIN
   (SELECT string_agg(tablename||'.'||policyname||':'||cmd||':'||array_to_string(roles,',')||':'||coalesce(qual,'')||':'||coalesce(with_check,''),'|' ORDER BY tablename,policyname)
      FROM pg_policies WHERE schemaname='public'))) AS structure,
  (SELECT count(*) FROM pg_proc p WHERE p.pronamespace='public'::regnamespace)::int AS function_count) f)='e7c6e552e70439ae8e60eaa8c433ad21') THEN RAISE EXCEPTION 'LOTE ABORTADO: estrutura diverge do estado esperado'; END IF;
+  IF NOT (NOT has_function_privilege('anon','public.tm_domain_binding_established(uuid)','EXECUTE')) THEN RAISE EXCEPTION 'LOTE ABORTADO: tm_domain_binding_established executavel por anon'; END IF;
   IF NOT (NOT has_function_privilege('anon','public.tm_read_domain_lifecycle(uuid, uuid)','EXECUTE')) THEN RAISE EXCEPTION 'LOTE ABORTADO: tm_read_domain_lifecycle executavel por anon'; END IF;
   IF NOT (NOT has_function_privilege('anon','public.tm_read_routing_ingress(text)','EXECUTE')) THEN RAISE EXCEPTION 'LOTE ABORTADO: tm_read_routing_ingress executavel por anon'; END IF;
   IF NOT (NOT has_function_privilege('anon','public.tm_activate_routing_key(uuid, uuid, text, integer)','EXECUTE')) THEN RAISE EXCEPTION 'LOTE ABORTADO: tm_activate_routing_key executavel por anon'; END IF;
   IF NOT (NOT has_function_privilege('anon','public.tm_register_routing_key(uuid, uuid, text, text, timestamp with time zone, timestamp with time zone)','EXECUTE')) THEN RAISE EXCEPTION 'LOTE ABORTADO: tm_register_routing_key executavel por anon'; END IF;
   IF NOT (NOT has_function_privilege('anon','public.tm_reject_domain_evidence_mutation()','EXECUTE')) THEN RAISE EXCEPTION 'LOTE ABORTADO: tm_reject_domain_evidence_mutation executavel por anon'; END IF;
+  IF NOT (NOT has_function_privilege('authenticated','public.tm_domain_binding_established(uuid)','EXECUTE')) THEN RAISE EXCEPTION 'LOTE ABORTADO: tm_domain_binding_established executavel por authenticated'; END IF;
   IF NOT (NOT has_function_privilege('authenticated','public.tm_read_domain_lifecycle(uuid, uuid)','EXECUTE')) THEN RAISE EXCEPTION 'LOTE ABORTADO: tm_read_domain_lifecycle executavel por authenticated'; END IF;
   IF NOT (NOT has_function_privilege('authenticated','public.tm_read_routing_ingress(text)','EXECUTE')) THEN RAISE EXCEPTION 'LOTE ABORTADO: tm_read_routing_ingress executavel por authenticated'; END IF;
   IF NOT (NOT has_function_privilege('authenticated','public.tm_activate_routing_key(uuid, uuid, text, integer)','EXECUTE')) THEN RAISE EXCEPTION 'LOTE ABORTADO: tm_activate_routing_key executavel por authenticated'; END IF;

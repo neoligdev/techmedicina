@@ -6,13 +6,7 @@ import { DomainDnsInstructions } from "./domain-dns-instructions";
 import type { ReservedDomain } from "./types";
 
 type Stage =
-  | "reserved"
-  | "awaiting_dns"
-  | "dns_verified"
-  | "awaiting_routing"
-  | "routing_verified"
-  | "active"
-  | "lease_expired";
+  "reserved" | "awaiting_dns" | "dns_verified" | "awaiting_routing" | "routing_verified" | "active";
 
 interface LifecycleStatus {
   stage: Stage;
@@ -49,7 +43,6 @@ const NEXT_LABEL: Record<string, string> = {
   activate: "Ativar o domínio",
   activation_disabled: "Ativação desabilitada nesta etapa da homologação",
   activate_clinic_first: "A clínica precisa estar ativa antes da ativação do domínio",
-  renewal_not_available: "Concessão expirada; renovação ainda não disponível",
   none: "Nenhuma ação pendente",
 };
 
@@ -208,9 +201,10 @@ export function DomainLifecyclePanel({ domain, token, fetcher = fetch }: Props) 
                 </li>
               ))}
             </ol>
-            {stage === "lease_expired" && (
-              <p className="text-xs text-amber-700">
-                A concessão do domínio expirou. A renovação ainda não está disponível.
+            {stage === "active" && (
+              <p className="text-xs text-emerald-700">
+                Domínio vinculado à clínica por prazo indeterminado. A expiração das provas iniciais
+                e a rotação de chaves não o desativam.
               </p>
             )}
             <p className="text-xs">
@@ -223,7 +217,9 @@ export function DomainLifecyclePanel({ domain, token, fetcher = fetch }: Props) 
               <dd>{fmt(status.dnsProof?.expiresAt)}</dd>
               <dt>Recibo de roteamento</dt>
               <dd>{fmt(status.routingReceipt?.recordedAt)}</dd>
-              <dt>Ativo até</dt>
+              <dt>Ativado em</dt>
+              <dd>{fmt(status.activation?.activatedAt)}</dd>
+              <dt>Prova inicial válida até (histórico)</dt>
               <dd>{fmt(status.activation?.validUntil)}</dd>
               <dt>Chave de roteamento</dt>
               <dd>

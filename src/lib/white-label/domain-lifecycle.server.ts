@@ -32,12 +32,12 @@ import {
 } from "./routing-keyring.server";
 
 /** Políticas revisadas no servidor; nunca vêm do navegador. */
-// ATENÇÃO (desenho já aplicado no Cloud, 025/026/043): o domínio ativo só resolve enquanto a prova DNS e o
-// desafio de roteamento estão vigentes — a ativação é uma CONCESSÃO com prazo. Não existe ainda renovação de
-// domínio ativo (tm_lock_routing_scope exige pending_verification). Por isso o desafio de roteamento vale até o
-// fim da prova DNS e a prova DNS dura 7 dias. Renovação é pendência obrigatória antes de produção.
+// Regra definitiva (17/12/2026): o desafio DNS e a prova de roteamento são evidências TEMPORÁRIAS de admissão,
+// exigidas vigentes no instante da ativação. Depois de ativado, o domínio fica vinculado à clínica sem prazo:
+// a expiração dessas provas, a rotação/expiração/revogação da chave de roteamento ou falhas de DNS não o
+// desativam (migração 056). Suspensão e desvinculação só por operação explícita, autorizada e auditada.
 export const LIFECYCLE_POLICY = {
-  dnsChallengeTtlMs: 7 * 86400_000, // prazo para criar o TXT; também limita a concessão do domínio ativo
+  dnsChallengeTtlMs: 7 * 86400_000, // prazo para criar o TXT e concluir a ativação; não limita o domínio ativo
   dnsTimeoutMs: 8000,
   routingTimeoutMs: 8000,
   routingMaxBytes: 16384,
@@ -135,22 +135,15 @@ const lifecycleSchema = z
 export type DomainLifecycle = z.infer<typeof lifecycleSchema>;
 
 export type LifecycleStage =
-  | "reserved"
-  | "awaiting_dns"
-  | "dns_verified"
-  | "awaiting_routing"
-  | "routing_verified"
-  | "active"
-  | "lease_expired";
+  "reserved" | "awaiting_dns" | "dns_verified" | "awaiting_routing" | "routing_verified" | "active";
 
 /** Etapa operacional calculada no servidor a partir do estado persistido e do relógio. */
 export function lifecycleStage(state: DomainLifecycle, now: Date): LifecycleStage {
   const t = now.getTime();
   const live = (from: string, until: string) => t >= Date.parse(from) && t < Date.parse(until);
-  if (state.domain.status === "active")
-    return state.activation && t < Date.parse(state.activation.validUntil)
-      ? "active"
-      : "lease_expired";
+  // Vinculação permanente (056): depois de ativado, o domínio segue ativo sem prazo. A validade da prova
+  // inicial (activation.validUntil) é só histórico e nunca rebaixa a etapa.
+  if (state.domain.status === "active") return "active";
   const rev = state.domain.revision;
   const receipt = state.routingReceipt;
   const routing = state.routingChallenge;
@@ -195,7 +188,6 @@ const NEXT_ACTION: Record<LifecycleStage, string> = {
   awaiting_routing: "verify_routing",
   routing_verified: "activate",
   active: "none",
-  lease_expired: "renewal_not_available",
 };
 
 export function createDomainLifecycleService<C extends LifecycleContext>(deps: LifecycleDeps<C>) {

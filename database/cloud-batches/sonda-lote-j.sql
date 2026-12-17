@@ -1,4 +1,4 @@
--- SONDA PÓS-LOTE J (055) — dados sintéticos; termina com erro proposital e nada é gravado.
+-- SONDA PÓS-LOTE J (055 + 056) — dados sintéticos; termina com erro proposital e nada é gravado.
 DO $probe$
 DECLARE
   op uuid := gen_random_uuid(); intruso uuid := gen_random_uuid(); ca uuid := gen_random_uuid();
@@ -104,6 +104,22 @@ BEGIN
   EXCEPTION WHEN invalid_parameter_value THEN ok := array_append(ok,'terceira_ativa_negada'); END;
   -- Nada foi ativado no domínio.
   IF (SELECT status FROM public.tm_clinic_domains WHERE id=(dom->>'id')::uuid) = 'pending_verification' THEN ok := array_append(ok,'dominio_continua_pendente'); ELSE fail := array_append(fail,'dominio_continua_pendente'); END IF;
+  -- 056: vinculação permanente. Auxiliar privado; resoluções sem condição de validade contra o relógio.
+  PERFORM set_config('role','none',true);
+  IF NOT has_function_privilege('authenticated','public.tm_domain_binding_established(uuid)','EXECUTE')
+    AND NOT has_function_privilege('anon','public.tm_domain_binding_established(uuid)','EXECUTE')
+  THEN ok := array_append(ok,'vinculo_auxiliar_privado'); ELSE fail := array_append(fail,'vinculo_auxiliar_privado'); END IF;
+  IF has_function_privilege('authenticated','public.tm_resolve_patient_journey_host(text)','EXECUTE')
+    AND has_function_privilege('authenticated','public.tm_resolve_patient_hydration_host(text)','EXECUTE')
+    AND NOT has_function_privilege('anon','public.tm_resolve_patient_journey_host(text)','EXECUTE')
+    AND NOT has_function_privilege('anon','public.tm_resolve_patient_hydration_host(text)','EXECUTE')
+  THEN ok := array_append(ok,'resolucoes_permissoes_preservadas'); ELSE fail := array_append(fail,'resolucoes_permissoes_preservadas'); END IF;
+  IF pg_get_functiondef('public.tm_resolve_patient_journey_host(text)'::regprocedure) !~ '(valid_until|expires_at|not_after)'
+    AND pg_get_functiondef('public.tm_resolve_patient_hydration_host(text)'::regprocedure) !~ '(valid_until|expires_at|not_after)'
+    AND pg_get_functiondef('public.tm_domain_binding_established(uuid)'::regprocedure) !~ '(clock_timestamp|now\(\))'
+  THEN ok := array_append(ok,'resolucao_sem_prazo'); ELSE fail := array_append(fail,'resolucao_sem_prazo'); END IF;
+  IF NOT public.tm_domain_binding_established((dom->>'id')::uuid)
+  THEN ok := array_append(ok,'pendente_sem_vinculo'); ELSE fail := array_append(fail,'pendente_sem_vinculo'); END IF;
   PERFORM set_config('role','none',true);
   RAISE EXCEPTION 'PROBE_RESULT fail=% ok=%', fail, ok;
 END

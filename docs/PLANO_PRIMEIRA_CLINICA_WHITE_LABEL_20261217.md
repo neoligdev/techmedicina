@@ -17,7 +17,7 @@ Dados **exclusivamente sintéticos** durante toda a homologação.
 
 > Atualização de 17/12/2026 (tarde): C1–C6 implementados e testados localmente (commits `9370b02`, `e3f0025`, `52b3a31`). Ver [pacote de publicação](PACOTE_PUBLICACAO_COORDENADA_20261217.md). Achados que mudam o plano:
 >
-> 1. **Concessão sem renovação.** O domínio ativo só resolve enquanto a prova DNS e o desafio de roteamento não expiram (prazo do desafio DNS: 7 dias). A 025 grava `valid_until` = validade do recibo, e não existe caminho para renovar um domínio já ativo (`tm_lock_routing_scope` exige `pending_verification`). **Antes de qualquer ativação real é preciso uma nova migração de renovação.** O estado aparece como `lease_expired` no painel.
+> 1. ~~Concessão sem renovação~~ **Corrigido (diretriz de 17/12/2026): a vinculação do domínio ativo é permanente.** A 056 tira da resolução todas as condições de prazo (prova DNS, desafio e prova de roteamento, `valid_until` da ativação, validade e situação da chave). As provas continuam temporárias, mas só para a ativação inicial. Ver [regra de vinculação permanente](REGRA_VINCULACAO_PERMANENTE_DOMINIOS_20261217.md).
 > 2. **A clínica precisa estar ativa** (`is_active`) para a ativação do domínio; clínicas novas começam inativas.
 > 3. **Cloudflare Workers** não faz a conexão HTTPS fixada no IP com leitura do certificado. A verificação de roteamento roda pelo verificador Node (`npx tsx scripts/white-label-verifier.ts verify-routing <domainId>`), em máquina do proprietário ou de CI, com os mesmos segredos.
 

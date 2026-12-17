@@ -4,12 +4,13 @@ Data: 17/12/2026. Situação: **proposta. Nenhuma chave foi gerada, inserida ou 
 
 > **Atualização de 17/12/2026 (tarde)** — aprovada conceitualmente (Ed25519) e implementada **localmente**. Nenhuma chave de produção foi gerada ou cadastrada.
 >
-> - Migração `055_routing_key_lifecycle.sql` e lote J (`lote-j.sql`, `99c27864…`; sonda com 22 verificações; reversão), verificados em PG 17.5 e 18.3. Não aplicados no Cloud.
+> - Migração `055_routing_key_lifecycle.sql` e lote J (055 + 056: `lote-j.sql`, `c515221f…`; sonda com 26 verificações; reversão), verificados em PG 17.5 e 18.3. Não aplicados no Cloud.
 > - Cadastro (`tm_register_routing_key`) e ativação (`tm_activate_routing_key`) só pelo Super ADM, com revisão esperada, idempotência, validade de até 400 dias, no máximo 2 chaves ativas (rotação com sobreposição), auditoria somente de inclusão (gatilhos impedem UPDATE, DELETE e TRUNCATE na auditoria e nos recibos). Revogação pela 029 já existente.
 > - Chaveiro no ambiente do servidor: `TM_ROUTING_SIGNING_KEYS` (segredo; JSON `{keyId: PEM PKCS8}`, até 2), `TM_ROUTING_ACTIVE_KEY_ID`, `TM_ROUTING_PROJECT_ID`. A chave só assina se estiver no chaveiro **e** cadastrada, ativa, não revogada, dentro da validade e com o mesmo resumo da pública. Divergência → 503.
 > - A API recusa qualquer texto com `PRIVATE` no campo da chave pública, sem ecoar o conteúdo. Respostas e auditoria mostram só identificador e resumo.
 > - Chave atual: `view=keys` lista o inventário e `describeKeyring` informa a chave ativa no servidor.
 > - Recuperação controlada: perda da privada → revogar a chave (auditado), cadastrar e ativar outra; domínios pendentes pedem novo desafio de roteamento. Não existe recuperação da privada pelo sistema, de propósito.
+> - **A chave só serve à ativação inicial.** Rotação, expiração ou revogação da chave não afetam domínios já ativos (056, vinculação permanente). Uma chave comprometida leva à revisão humana dos domínios ativados com ela, não à desativação automática.
 > - Verificação de roteamento: verificador Node (`scripts/white-label-verifier.ts`), porque o Workers não faz a conexão fixada.
 
 ## 1. Para que serve a chave
