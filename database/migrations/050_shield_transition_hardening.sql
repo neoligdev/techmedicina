@@ -19,6 +19,9 @@ CREATE FUNCTION public.tm_request_role() RETURNS text LANGUAGE sql STABLE SET se
   );
 $$;
 REVOKE ALL ON FUNCTION public.tm_request_role() FROM PUBLIC,anon,authenticated;
+-- No Cloud os privilégios padrão do schema public concedem EXECUTE a anon/authenticated em toda função nova;
+-- tm_shield_rank (criada pela 014) só é usada dentro de funções SECURITY DEFINER.
+REVOKE ALL ON FUNCTION public.tm_shield_rank(text) FROM PUBLIC,anon,authenticated;
 
 -- 3. Append-only audit of every accepted transition (no clinical content).
 CREATE TABLE public.tm_shield_transition_audit (

@@ -49,6 +49,8 @@ CREATE TABLE public.tm_journey_policy_audit (
 ALTER TABLE public.tm_journey_scoring_policies ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.tm_journey_policy_audit ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.tm_journey_scoring_policies, public.tm_journey_policy_audit FROM PUBLIC,anon,authenticated;
+-- Privilégios padrão do Cloud concedem uso de sequências novas a anon/authenticated; a identidade da auditoria é só do servidor.
+REVOKE ALL ON SEQUENCE public.tm_journey_policy_audit_id_seq FROM PUBLIC,anon,authenticated;
 
 CREATE FUNCTION public.tm_guard_journey_policy_change()
 RETURNS trigger LANGUAGE plpgsql SET search_path='' AS $$

@@ -1,0 +1,25 @@
+{
+  "a": {
+    "sources": {
+      "014_journey_shields.sql": "11df4f6b95cac05d3ab2eede2d361f4a314ea1b499fe1b7b7360f9144a91454c",
+      "050_shield_transition_hardening.sql": "984641b80cb3d798dfd276839e3430ff0500cba926a9d8117ef075d1af428373"
+    },
+    "apply": "266580cd2b6368598c5659999fadd082a2d7c28886107b09c0f2d034052832bc",
+    "rollback": "611d950fb7ba8f9d616d6d010ab352f3bd83304e1f65da5937b019d0fa4c7cbd"
+  },
+  "b": {
+    "sources": {
+      "045_own_hydration_preferences.sql": "48e9722d191423e48105a6a7788536b8d431cf7ebf2a38731cf352a528a40fe4",
+      "051_hydration_goal_cap.sql": "74d078344e660247ebbf5f17c32b6bfeafa6b9819141114cabfc656deb75cf0d"
+    },
+    "apply": "1f9c01ed053773d25ac2a59387433ffc08e6a47f2aa80e88e943e4a74e6a59c3",
+    "rollback": "35e398cd7ae5a382f5227d25136bba5e1f5d478ac532a8eafc8e9885d509ad1f"
+  },
+  "c": {
+    "sources": {
+      "052_journey_scoring_policies.sql": "3f1ac9b364b70f38ec58974b685e03db64194b7b3c4d00c43f2b3518ca1d2ef7"
+    },
+    "apply": "fb98af316e013a4181baa0dd6e88650d4962e3ce3c2e73d0f7581271cbe9ead7",
+    "rollback": "665bfb9ece438cd66116779945a7aead7fac38a3b3b4a6ce4cc74b7bf323c53d"
+  }
+}

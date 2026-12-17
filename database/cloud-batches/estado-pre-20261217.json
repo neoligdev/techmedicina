@@ -1,0 +1,26 @@
+{
+  "capturedAt": "2026-12-17",
+  "source": "Lovable Cloud, projeto 75200069-2ce5-40c9-a874-f12db50531be, somente leitura (catálogo)",
+  "postgres": "17.11",
+  "publicFunctionCount": 26,
+  "publicFunctionsFingerprint": "29cb187eb9af5df0095b5c0309280965",
+  "tm_membership_grants_resource_check": "CHECK ((resource = ANY (ARRAY['cadastro_clinica'::text, 'prontuario'::text, 'paciente'::text, 'agenda'::text, 'faturamento'::text, 'journey_goals'::text, 'journey_events'::text, 'journey_shields'::text, 'hydration_records'::text])))",
+  "tm_can_read_journey_patient": {
+    "md5": "d8d4afa33861ec0798df2a26c7bd3415",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+    "definition": "idêntica a database/migrations/008_journey_participation.sql (restaurada por lote-a-reversao.sql)"
+  },
+  "rowCounts": {
+    "tm_membership_grants": 0,
+    "tm_memberships": 0,
+    "tm_patients": 0,
+    "tm_hydration_records": 0
+  },
+  "defaultPrivilegesPublic": {
+    "tables": "anon, authenticated, service_role: ALL; sandbox_exec: SELECT, INSERT",
+    "sequences": "anon, authenticated, service_role: USAGE, SELECT, UPDATE",
+    "functions": "anon, authenticated, service_role: EXECUTE"
+  },
+  "transactionProbe": "vários comandos numa chamada de query_database compartilham o mesmo txid (transação implícita única)",
+  "platformBackup": "não verificável pelas ferramentas disponíveis; recuperação garantida por reversão testada, pois os lotes não alteram linhas existentes"
+}
