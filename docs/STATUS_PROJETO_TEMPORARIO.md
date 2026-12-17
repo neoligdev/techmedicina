@@ -2888,3 +2888,31 @@ Atualizado em 17/12/2026. Gerado a partir do catálogo; verde descreve somente o
 - **Autores**: Claude Code
 - **Entregue**: Autorização de 17/12/2026. Simulação PGlite fiel ao Cloud (impressão digital idêntica), pacotes atômicos com pré e pós-condições, reversões testadas e backup lógico. Aplicados em transação única cada; impressões digitais de funções e permissões idênticas às esperadas; sondas sintéticas desfeitas validaram hidratação existente, escudos só pelo servidor, isolamento entre clínicas, teto de 5.000 mL e políticas só pelo Super ADM. Nenhum dado criado. Registro em docs/CLOUD_LOTES_A_B_C_APLICACAO_20261217.md.
 - **Próximo Passo**: Homologação com contas sintéticas depende do plano White Label (043 e cadeia de domínio). Ativação da jornada-v1.0 é ato do Super ADM.
+
+## JOURNEY-DECLARED-OUTCOME-053 - JORNADA: Realizei / Não realizei / Não informado 🟢
+
+- **Status**: 🟢 Concluído no escopo descrito
+- **Autores**: Claude Code
+- **Entregue**: Motor distingue adesão confirmada, parcial, não adesão declarada, desconhecida, não aplicável e falha de sincronização. Migração local 053 (coluna outcome com padrão 'done' e RPC com escopo de clínica e idempotência), servidor, cliente, card simples (Realizei / Não realizei) e histórico. 'Não informado' nunca é gravado nem tratado como descumprimento.
+- **Próximo Passo**: Aplicar a 053 no Cloud (lote G do plano White Label) e ligar allowNotDone no card.
+
+## JOURNEY-SERVER-PROCESSING - JORNADA: processamento real no servidor a partir de registros persistidos 🟢
+
+- **Status**: 🟢 Concluído no escopo descrito
+- **Autores**: Claude Code
+- **Entregue**: Lê política ativa (052), participação, metas e eventos com identidade de serviço; recusa linhas fora do escopo; grava só pela RPC auditada da 050; idempotente no reprocessamento; conflito com histórico não reescreve. Testado sobre o estado do Cloud simulado (lotes A/B/C).
+- **Próximo Passo**: Disparo agendado (job) e homologação com clínica sintética; hidratação em mL ainda não entra no cálculo.
+
+## JOURNEY-POLICY-ADMIN-PANEL - Super ADM: painel Pesos da JORNADA 🟢
+
+- **Status**: 🟢 Concluído no escopo descrito
+- **Autores**: Claude Code
+- **Entregue**: Versão vigente e anteriores, situação clínica, total de pesos, criação como rascunho com soma 100 e justificativa, simulação de perfis sintéticos, ativação só com confirmação da versão e justificativa, auditoria (RPC local 054, opcional). Nenhuma ativação automática.
+- **Próximo Passo**: Aplicar a 054 (lote H) e homologar com o Super ADM.
+
+## WHITE-LABEL-HOMOLOG-PLAN - Plano de homologação White Label (primeira clínica sintética) 🟢
+
+- **Status**: 🟢 Concluído no escopo descrito
+- **Autores**: Claude Code
+- **Entregue**: Plano em docs/PLANO_HOMOLOGACAO_WHITE_LABEL_20261217.md: lotes D–H (cadeia de domínio 017–026, 043, 027–029, 053, 054), DNS, TLS, segredos, autenticação, cadastro sintético e testes de isolamento entre duas clínicas.
+- **Próximo Passo**: Aguardando aprovação do proprietário e decisões da seção 9 do plano.

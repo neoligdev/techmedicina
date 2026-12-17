@@ -22,7 +22,7 @@ Situação: implementação **local** (develop). Nada foi aplicado ao Cloud.
 | Ponto | Situação anterior | Incompatibilidade | Tratamento |
 | --- | --- | --- | --- |
 | Pesos | PRD §11.4 dá pesos de exemplo **não vinculantes**; motor tem `DEFAULT_JOURNEY_WEIGHTS` (v0.11.3) | Valores diferentes da matriz v1.0 | v1.0 criada como política **separada e opcional** (`jornada-v1.0`); v0.11.3 preservada, nada substituído em silêncio |
-| Categorias | Motor tem 8 missões; matriz tem 7 categorias | "Outros compromissos de saúde" não existe no motor | 5 pontos repartidos em check-in 2,5 e protocolo 2,5. **Decisão de implementação a confirmar pelo proprietário** |
+| Categorias | Motor tem 8 missões; matriz tem 7 categorias | "Outros compromissos de saúde" não existe no motor | 5 pontos repartidos em check-in 2,5 e protocolo 2,5. **Aprovado pelo proprietário em 17/12/2026**. Sem protocolo vinculado, o peso sai do denominador e o paciente ainda alcança 100 (teste) |
 | Várias metas da mesma categoria | Motor somava o peso da categoria por meta | Duas metas de alimentação valiam 40 | Opção `splitKindWeight`: peso da categoria dividido entre as metas aplicáveis do dia |
 | Dia sem registros | Meta aplicável sem registro contava 0 | Dia sem dados virava zero e podia regredir escudo | Opção `absenceAsNoData`: dia com metas aplicáveis e nenhum registro = não avaliável (`no_records`) |
 | Ausência seletiva | — | Registrar só o que foi cumprido elevaria a nota | Em dia **com** algum registro, meta aplicável sem registro conta como não cumprida |
@@ -36,7 +36,9 @@ Situação: implementação **local** (develop). Nada foi aplicado ao Cloud.
 | --- | --- |
 | Meta cumprida | `completionRatio` 1 |
 | Parcialmente cumprida | `completionRatio` entre 0 e 1 (metas com alvo numérico) |
-| Comprovadamente não cumprida | **Não representável ainda**: o modelo de autorrelato só tem registros positivos. Requer registro explícito de "não realizei" (decisão de produto pendente) |
+| Não adesão declarada | "Não realizei" (`outcome: not_done`, migração local 053): dia avaliado, meta com 0, `adherence: declared_not_done`. Não é descumprimento comprovado |
+| Adesão confirmada | "Realizei" (`outcome: done`, padrão): `adherence: confirmed` |
+| Adesão desconhecida | "Não informado" = ausência de evento; nunca gravado. `adherence: unknown`, com o texto "não equivale a descumprimento". Em dia com outros registros, pesa no denominador para não inflar a nota |
 | Não aplicável | meta `not_applicable`/pausada, fora do denominador |
 | Ausência de dados | dia `not_evaluable` com `unavailableReason: "no_records"` |
 | Dados insuficientes | janela com 1–6 dias avaliáveis = provisório; 0 dias = `insufficient_data` (contrato D124) |
@@ -75,3 +77,19 @@ não mudaram; dias não avaliáveis não contam como baixos.
 5. Aplicação remota, em ordem: 014 + 050 juntas (a 014 sozinha remove `hydration_records` da restrição
    e quebra a 041 já aplicada), 045 + 051, 052 — cada uma com autorização específica.
 6. Tela do Super ADM para criar/ativar versões (contrato de banco pronto).
+
+## 7. Atualização de 17/12/2026 (autorização de continuidade)
+
+- Repartição check-in 2,5 / protocolo 2,5 aprovada; a matriz v1.0 segue **provisória**, versionada e
+  pendente de homologação clínica.
+- "Realizei / Não realizei / Não informado": motor, contrato, RPC local 053, servidor, card do paciente
+  (opção só com `allowNotDone`, desligada até a 053 estar no ambiente) e histórico. Estados de adesão
+  em `src/lib/journey/adherence.ts`: confirmada, parcial, não adesão declarada, desconhecida, não
+  aplicável e falha técnica de sincronização.
+- Hidratação: teto provisório de 5.000 mL mantido; registros acima continuam gravados sem pontuação
+  extra; exceções clínicas **não ativadas** (dependem de definição e validação clínica, profissional
+  autorizado, justificativa e auditoria).
+- Processamento real no servidor (`journey-processing.server.ts`): só com política ativa; a versão da
+  política fica no motivo do estado e do histórico.
+- Painel do Super ADM "Pesos da JORNADA": versões, total, simulação, justificativa, ativação explícita e
+  auditoria (RPC local 054). A `jornada-v1.0` **não** foi ativada.
