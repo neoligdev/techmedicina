@@ -15,18 +15,24 @@ Dados **exclusivamente sintéticos** durante toda a homologação.
 
 ## 2. O que ainda falta, exatamente
 
+> Atualização de 17/12/2026 (tarde): C1–C6 implementados e testados localmente (commits `9370b02`, `e3f0025`, `52b3a31`). Ver [pacote de publicação](PACOTE_PUBLICACAO_COORDENADA_20261217.md). Achados que mudam o plano:
+>
+> 1. **Concessão sem renovação.** O domínio ativo só resolve enquanto a prova DNS e o desafio de roteamento não expiram (prazo do desafio DNS: 7 dias). A 025 grava `valid_until` = validade do recibo, e não existe caminho para renovar um domínio já ativo (`tm_lock_routing_scope` exige `pending_verification`). **Antes de qualquer ativação real é preciso uma nova migração de renovação.** O estado aparece como `lease_expired` no painel.
+> 2. **A clínica precisa estar ativa** (`is_active`) para a ativação do domínio; clínicas novas começam inativas.
+> 3. **Cloudflare Workers** não faz a conexão HTTPS fixada no IP com leitura do certificado. A verificação de roteamento roda pelo verificador Node (`npx tsx scripts/white-label-verifier.ts verify-routing <domainId>`), em máquina do proprietário ou de CI, com os mesmos segredos.
+
 ### 2.1 Código (develop, sem custo)
 
-| #   | Item                                                                                                        | Situação                                                                         |
-| --- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| C1  | Endpoint do Super ADM para emitir o desafio DNS (017) e mostrar o registro TXT a criar                      | Biblioteca pronta; sem rota                                                      |
-| C2  | Trabalhador de observação DNS (018) com identidade de servidor                                              | Biblioteca pronta (`domain-dns-persistence.server.ts`); sem rota nem agendamento |
-| C3  | Assinador em `/.well-known/plugpix-routing`                                                                 | Biblioteca pronta; sem rota                                                      |
-| C4  | Emissão do desafio de roteamento, verificação HTTPS e gravação do recibo (020/021)                          | Biblioteca pronta; sem rota                                                      |
-| C5  | Ativação do domínio (025) pelo Super ADM                                                                    | Biblioteca pronta (`domain-activation.server.ts`); sem rota                      |
-| C6  | Leitura da chave de roteamento do cofre (`readKey`) e cadastro auditado (055)                               | Proposta em `PROPOSTA_CHAVES_ROTEAMENTO_20261217.md`                             |
-| C7  | Cadastro de clínica, médico, paciente, vínculo e permissões pela interface (ou script de servidor auditado) | Parcial; avaliar com o proprietário                                              |
-| C8  | Habilitar "Não realizei" na tela (após o lote I)                                                            | Pendente do plano da 053                                                         |
+| #   | Item                                                                                                        | Situação                                                                                                                   |
+| --- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| C1  | Endpoint do Super ADM para emitir o desafio DNS (017) e mostrar o registro TXT a criar                      | ✅ Feito (`issue_dns_challenge` em `/api/platform/domain-lifecycle` e painel "Verificação")                                |
+| C2  | Trabalhador de observação DNS (018) com identidade de servidor                                              | ✅ Feito sob demanda (`verify_dns`, DoH em dois resolvedores). Agendamento automático ainda não existe                     |
+| C3  | Assinador em `/.well-known/plugpix-routing`                                                                 | ✅ Feito (rota pública; 404 sem configuração)                                                                              |
+| C4  | Emissão do desafio de roteamento, verificação HTTPS e gravação do recibo (020/021)                          | ✅ Feito (`issue_routing_challenge`/`verify_routing`). A verificação HTTPS fixada roda no verificador Node, não no Workers |
+| C5  | Ativação do domínio (025) pelo Super ADM                                                                    | ✅ Feito, **bloqueado por padrão** (`TM_DOMAIN_ACTIVATION_ENABLED`)                                                        |
+| C6  | Leitura da chave de roteamento do cofre (`readKey`) e cadastro auditado (055)                               | ✅ Feito localmente (055, lote J, chaveiro no ambiente do servidor)                                                        |
+| C7  | Cadastro de clínica, médico, paciente, vínculo e permissões pela interface (ou script de servidor auditado) | Parcial; avaliar com o proprietário                                                                                        |
+| C8  | Habilitar "Não realizei" na tela (após o lote I)                                                            | Pendente do plano da 053                                                                                                   |
 
 ### 2.2 Banco (cada item com autorização própria)
 

@@ -1505,3 +1505,12 @@ Matriz JORNADA v1.0 **provisória, sem validação clínica**: Sono 20, Atividad
 - Chaves de roteamento: [proposta](docs/PROPOSTA_CHAVES_ROTEAMENTO_20261217.md) (Ed25519 gerada pelo proprietário, privada só no cofre do servidor, banco guarda apenas o resumo da pública, cadastro auditado pela futura 055). Nenhuma chave criada.
 - Primeira clínica de homologação: [plano definitivo](docs/PLANO_PRIMEIRA_CLINICA_WHITE_LABEL_20261217.md) com endpoints, segredos, DNS, TLS, permissões e contas sintéticas ainda necessários.
 - Pulseira H59: [auditoria e roteiro BLE](docs/PLANO_PULSEIRA_H59_BLE_20261217.md) e ferramenta local de diagnóstico somente leitura (`tools/h59-diagnostico`), apenas com serviços padrão do Bluetooth SIG. Compatibilidade continua não confirmada até o teste físico.
+
+#### Homologação White Label e integração H59 — 17/12/2026
+
+- Endpoints do ciclo de domínio (somente Super ADM, `/api/platform/domain-lifecycle`): emissão e verificação do desafio DNS (DNS sobre HTTPS, dois resolvedores concordando), desafio de roteamento, verificação com recibo, ativação, estado operacional e chaves. Rota pública `/.well-known/plugpix-routing` assinada com Ed25519. Reaproveitam as bibliotecas existentes; isolamento por domínio, proteção contra reaproveitamento de provas, expiração, idempotência e auditoria cobertos por testes ponta a ponta. **Ativação de domínio desligada por padrão**; nenhum domínio real ativado.
+- Migração 055 (chaves de roteamento: cadastro e ativação auditados, rotação com até 2 chaves, auditoria imutável) implementada e verificada **localmente** (lote J); não aplicada no Cloud. Nenhuma chave de produção criada.
+- Lacuna obrigatória antes de ativar domínios reais: **renovação da concessão** de domínio ativo (nova migração). A verificação HTTPS fixada roda pelo verificador Node; o Cloudflare Workers não a suporta.
+- [Pacote de publicação coordenada](docs/PACOTE_PUBLICACAO_COORDENADA_20261217.md): conteúdo da develop, ordem com a 053 (I antes de J regenerado), segredos, reversão. Aguardando autorização; `main` intocada.
+- [Backup e recuperação](docs/BACKUP_RECUPERACAO_INVESTIGACAO_20261217.md): arquivamento contínuo de WAL ativo e sem falhas no Cloud, mas backup restaurável **não confirmado**; scripts de reversão não são backup.
+- Pulseira H59: [roteiro da primeira sessão física](docs/H59_SESSAO_TESTE_FISICO_1.md), somente leitura e sem o aplicativo do fabricante. Nenhuma métrica é presumida antes do teste.

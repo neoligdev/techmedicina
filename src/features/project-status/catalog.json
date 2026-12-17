@@ -7,7 +7,10 @@
       "status": "progress",
       "done": "PRD preservado, matriz de requisitos e registros de continuidade criados.",
       "next": "Consolidar decisões abertas e manter este relatório a cada etapa.",
-      "authors": ["Antigravity", "Codex"],
+      "authors": [
+        "Antigravity",
+        "Codex"
+      ],
       "requirements": [
         "DEFINIDO: requisito expresso pelo usuário nesta conversa ou retomado do histórico disponível.",
         "RECOMENDADO: detalhamento proposto para avaliação do usuário.",
@@ -23,7 +26,12 @@
       "status": "progress",
       "done": "Quatro áreas demonstrativas e design preservados. Cloud multi-tenant com Auth, RLS, cadastro/auditoria e marca por UUID; Super ADM e salvar/recarregar marca QA homologados. Reservas White Label pendentes persistem no Cloud, com mensagem de duplicidade verificada. Paginação e contratos locais de host/rota/identidade testados. Domínio techmedicina.com.br e Registro.br informados pelo proprietário; sugestões de hosts implementadas sem ativação. Em 22/10/2026, o backend local avançou com prova assinada e proposta transacional 020 (D119/D120), integrados localmente em develop após autorização específica; sem ativação ou alteração da main.",
       "next": "Backend de roteamento D119/D120 integrado e validado localmente em develop. Homologar worker/chaves, SQL, ingresso, DNS/TLS e contexto SSR antes de ativar hosts; autorização específica para mudanças remotas. A demo unificada continua disponível.",
-      "authors": ["Lovable", "Antigravity", "Codex", "OpenCode"],
+      "authors": [
+        "Lovable",
+        "Antigravity",
+        "Codex",
+        "OpenCode"
+      ],
       "requirements": [
         "Plataforma por assinatura (SaaS), completa e robusta, com prioridade alta em segurança de dados. Hierarquia: Super ADM → CMDs/clínicas → pacientes. Dentro do ambiente da clínica haverá um módulo Médico com acesso profissional próprio.",
         "Super ADM utiliza PlugPix Techmedicina; cria e administra clínicas e habilita módulos.",
@@ -44,7 +52,11 @@
       "status": "progress",
       "done": "Prévia médica navegável e painel de indicadores demonstrativos compartilhado com o cliente.",
       "next": "Concluir identificação, prontuário, exames, agenda e comunicação com segurança real.",
-      "authors": ["Lovable", "Antigravity", "Codex"],
+      "authors": [
+        "Lovable",
+        "Antigravity",
+        "Codex"
+      ],
       "requirements": [
         "O módulo integra prontuário, dados de saúde, exames, agenda, consultas agendadas, chat, documentos e chamada de vídeo. O acesso clínico descrito é exclusivo do perfil médico identificado por seu registro no conselho profissional."
       ]
@@ -56,7 +68,12 @@
       "status": "progress",
       "done": "Auth getUser e identidade persistida com vínculos/grants e RLS implementados. Login real do Super ADM homologado, sem acesso clínico automático. Contrato local por host restringe clínica/papel e conta multivínculo; ainda sem integração ao SSR. Validação de registro médico produtiva não implementada.",
       "next": "Provisionar vínculos somente após verificar contas e aprovar concessões específicas; homologar médico/paciente e isolamento real entre clínicas, além da verificação profissional e contexto por domínio.",
-      "authors": ["Antigravity", "OpenCode", "Codex", "Lovable"],
+      "authors": [
+        "Antigravity",
+        "OpenCode",
+        "Codex",
+        "Lovable"
+      ],
       "requirements": [
         "DEFINIDO: associar o profissional à sua identidade e número de conselho; as evoluções exibem nome e CRM do autor.",
         "RECOMENDADO: cadastro de CRM e UF, validação da identidade e situação profissional antes da liberação, conta individual e autenticação com segundo fator. O CRM identifica o profissional; não funciona como senha ou prova suficiente de identidade.",
@@ -72,7 +89,10 @@
       "status": "progress",
       "done": "Núcleo local server-only de evolução cifrada, autoria e cronologia preservadas, SQL 048 append-only, complemento e auditoria privada preparados. Sem endpoint, KMS ou acesso clínico produtivo. Histórico paginado privado 049/serviço com validação de escopo antes de decifrar e reautorização posterior, testado com 102 evoluções fictícias. Fronteira HTTP local exige contexto profissional verificado, corpo estrito e confirmação por ID sem retry automático; não há rota ativada.",
       "next": "Integrar interface, Auth/host, cadastro profissional verificado e KMS/backup/rotação. 048–049 não aplicadas no Cloud; assinatura pendente. Não representa prontuário completo.",
-      "authors": ["OpenCode", "Codex"],
+      "authors": [
+        "OpenCode",
+        "Codex"
+      ],
       "requirements": [
         "Caixa de texto onde o médico escreve orientações e conclusões e salva um novo registro.",
         "Histórico cronológico com data, hora, nome do médico e CRM. RECOMENDADO: registrar também UF e identidade interna imutável do autor.",
@@ -91,7 +111,9 @@
       "status": "progress",
       "done": "Bioimpedância e pulseira com números fictícios, gráficos, histórico e tabelas na visão médica.",
       "next": "Integrar coleta real e IA validada; estados emocionais e análise clínica ainda pendentes.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": [
         "Ao abrir o paciente, o médico acessa junto ao prontuário:",
         "Indicadores efetivamente coletados pela pulseira e sincronizados ao sistema.",
@@ -161,7 +183,12 @@
       "status": "progress",
       "done": "Negação por padrão, Auth verificado, RLS nas fundações Cloud, escritas administrativas por RPC e auditoria, revisão de marca e validação de texturas implementados. Cadastro/marca/reserva QA testados com sessão real. Contratos locais de host/rota/identidade e criptografia AES-256-GCM unitária testados. Revisão de dependências registrada; isso não atesta segurança integral ou conformidade.",
       "next": "Concluir contexto de host no runtime, keystore/rotação/backup reais, recursos clínicos autorizados e auditados, retenção e validações de produção. Criptografia unitária não equivale a prontuário implantado.",
-      "authors": ["Antigravity", "OpenCode", "Codex", "Lovable"],
+      "authors": [
+        "Antigravity",
+        "OpenCode",
+        "Codex",
+        "Lovable"
+      ],
       "requirements": [
         "DEFINIDO: proteção de dados como prioridade, isolamento entre clínicas, autorização no servidor, prontuário criptografado e registros clínicos definitivos sem edição/exclusão.",
         "RECOMENDADO para detalhamento técnico futuro:",
@@ -182,7 +209,11 @@
       "status": "progress",
       "done": "Ainda não há implementação funcional validada; C009 (executor OpenCode) registrou apenas auditoria local. Compartilhamento isolado por clínica permanece sem camada real. C013 (Codex): migração aditiva de clínicas/vínculos/grants, RLS de leitura própria e resolvedor persistido com testes PostgreSQL em memória; aplicação C013 verificada no Cloud, sem E2E com conta real.",
       "next": "Falta implementar e validar compartilhamento dentro da mesma clínica, respeitando as decisões pendentes do PRD.",
-      "authors": ["OpenCode", "Codex", "Lovable"],
+      "authors": [
+        "OpenCode",
+        "Codex",
+        "Lovable"
+      ],
       "requirements": [
         "O usuário esclareceu que o compartilhamento se limita aos médicos da mesma clínica. O prontuário, seu histórico, os dados de saúde, as conversas com a IA Médica e os exames do paciente são acessíveis aos médicos cadastrados e com acesso ativo nessa clínica.",
         "O médico pode consultar o histórico produzido pelos demais médicos da mesma clínica, com preservação da autoria de cada registro.",
@@ -219,7 +250,9 @@
       "status": "progress",
       "done": "Ainda não há implementação funcional validada; critério 3 (texto clínico cifrado em repouso) iniciado parcialmente por C010 (executor OpenCode), com unidade de criptografia sem persistência. Demais critérios pendentes.",
       "next": "Falta implementar e validar critérios de aceite propostos para o módulo médico, respeitando as decisões pendentes do PRD.",
-      "authors": ["OpenCode"],
+      "authors": [
+        "OpenCode"
+      ],
       "requirements": [
         "1. Usuário sem perfil médico autorizado não lê prontuários, dados clínicos ou exames, mesmo tentando acessar diretamente a API ou endereço de arquivo.",
         "2. CRM informado sem validação de identidade/conta não libera acesso médico, conforme regra de verificação a definir.",
@@ -240,7 +273,11 @@
       "status": "progress",
       "done": "Aplicativo navegável, design responsivo, seis gráficos, histórico fictício e base PWA sem cache de saúde. C028 (Antigravity): novo visual resumido mobile-first com topo limpo, fontes ampliadas (28–32px), avisos compactos, protocolo, plano e score lado a lado, humor e sono interativos independentes com 5 emojis, água com ação rápida '+ Água', grade de 12 atalhos rigorosamente quadrados (1:1) em 3 colunas mobile com textura e vidro fosco translúcido, seção expansível 'Mais recursos' e rodapé fixo de 6 destinos com modais interativos e suporte a tema claro e escuro e bloqueio por inadimplência.",
       "next": "Integrar telemetria real dos dispositivos (pulseira/balança), serviços de telemedicina e sincronização em nuvem quando as APIs de produção forem liberadas.",
-      "authors": ["Lovable", "Antigravity", "Codex"],
+      "authors": [
+        "Lovable",
+        "Antigravity",
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -250,7 +287,9 @@
       "status": "progress",
       "done": "Painel do cliente com oito indicadores principais, tabelas, filtro e os mesmos dados demonstrativos vistos pelo médico.",
       "next": "Coleta/sincronização real, estado emocional e permissões do paciente ainda não implementados.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": [
         "Aplicativo da clínica, com a personalização descrita na seção 2. O paciente consulta todas as informações efetivamente coletadas e sincronizadas da pulseira, seus dados de saúde e gráficos, e informa seu estado emocional e como está se sentindo. Os dados ficam disponíveis aos médicos da mesma clínica conforme a seção 5.",
         "RECOMENDADO: apresentar origem, data/hora, unidades, período e última sincronização. Um período sem dados não representa resultado zero ou normal. Métricas da pulseira dependem de compatibilidade e validação do dispositivo; não presumir medições que ele não disponibilize com qualidade suficiente.",
@@ -288,7 +327,9 @@
       "status": "progress",
       "done": "Contratos locais de volume/ocorrência e projeção de snapshots por clínica/paciente. Histórico diário, sete dias, mês e ano com fuso explícito; gráfico reutilizável e tabela acessível distinguem ausência de registro e zero informado. Sem metas clínicas automáticas ou armazenamento de saúde no navegador. Núcleo de transições de servidor preparado: criar/corrigir/anular com recibos idempotentes e revisões preservadas, sem persistência ativada. Proposta SQL local 041 persiste registro e recibo/versionamento na mesma transação; nova permissão explícita de hidratação restrita ao próprio paciente ativo. Testes locais cobrem isolamento, revogação e rollback de falha no recibo. Listagem local por intervalo e cursor validado, com fronteira HTTP e cliente preparados, sem rota pública ativada. Runtime e rotas locais de contexto/leitura próprios conferem host White Label verificado e sessão única; grants de Jornada não autorizam hidratação. PWA local integrado ao contexto/leitura próprios: consulta explícita por período/fuso, todas as páginas antes do gráfico, descarte de consulta antiga e remoção ao sair da sessão. Fluxo local completo de registro, correção/anulação versionadas, recuperação de recibo e atualização explícita dos gráficos conectado ao PWA por Codex em 30/10/2026. Cloud: migrações 041, 042 e 044 aplicadas e ACL/RLS conferidas em 30/10, sem dados/grants clínicos. Meta diária informada pelo paciente e horários/fuso de lembretes implementados localmente no PWA, API e proposta SQL 045, sem ativar notificações. Avisos visuais locais na tela de hidratação usam horários confirmados e pausam durante edição/aba oculta, sem confundir fechamento do aviso com consumo. Controle de tentativa de envio e resultados incertos implementado como referência server-only local, sem runtime externo. Fila privada proposta em SQL 046 acrescenta unicidade durável por ocorrência e CAS, testados em PostgreSQL embarcado e conectados ao executor local.",
       "next": "Homologar 043/domínio, vínculos QA e preferências/045 após autorização; revisar 046, configurar privilégio/autorização de worker, inscrições/consentimento, canal e provedor antes de qualquer envio real. Observações da IA seguem pendentes.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": [
         "Meta diária de água.",
         "Lembretes configurados pelo cliente.",
@@ -415,7 +456,10 @@
       "status": "progress",
       "done": "Contratos/metas/eventos, preferências auditadas, suspensão e rascunhos possuem implementação local e fundação Cloud histórica 008–013. Motores JORNADA/Escudos e ledger 014 locais; biblioteca de artes ainda demonstrativa. Frontend Antigravity D122–D124 preservado. Codex conectou contexto próprio por host/sessão, galeria, metas, histórico paginado, participação e formulários de autorrelato suportados com reenvio idempotente. Regressão global D125 parte 6: 1.204 testes/136 arquivos. Isso não é homologação clínica real nem apuração automática de pontos.",
       "next": "Homologar migrações/White Label, contas e vínculos/grants com aprovações próprias. Concluir dados manuais estruturados, calendário/descanso, prescrições, apuração diária e integração clínica. VITALIDADE depende de validação formal; parte técnica não conclui requisito de produção. Status posterior à main em desenvolvimento até integração específica.",
-      "authors": ["Codex", "Antigravity"],
+      "authors": [
+        "Codex",
+        "Antigravity"
+      ],
       "requirements": [
         "Cruzar dados dos módulos, inclusive pulseira, saúde, exames, hidratação, medicamentos, estado emocional, alimentação, treino e hábitos.",
         "Gerar índices de saúde e qualidade de vida com pontuações (scores), jogos, dicas e recomendações de saúde.",
@@ -542,7 +586,11 @@
       "status": "progress",
       "done": "Lista/busca de clínicas e gráficos administrativos derivados dos cadastros fictícios.",
       "next": "Implementar gestão, vínculos, agenda e fechamento financeiro reais.",
-      "authors": ["Lovable", "Antigravity", "Codex"],
+      "authors": [
+        "Lovable",
+        "Antigravity",
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -552,7 +600,11 @@
       "status": "progress",
       "done": "Duas clínicas demonstrativas, busca, seleção e personalização por ID imutável; Super ADM conserva PlugPix. C014 (Codex): consulta real de clínicas no login do operador, API autenticada com papel persistido e RLS, campos administrativos validados e sem dados clínicos. C015 (Codex): migração de criação/edição com revisão otimista, auditoria atômica e API POST validadas localmente; C015 agora aplicada no Cloud. C016 (Codex): formulário real de criação/edição integrado ao login do operador, carregamento de revisão no servidor e testes de conflito/duplicação/logout; C015 aplicada no Cloud; E2E pendente. C018 (Codex/Lovable): C015 gerenciada idêntica ao SQL revisado, RLS remota ativa e escrita direta negada em clínicas/auditoria. Cadastro por e-mail/Google incorporado do Lovable; 230 testes locais aprovados. Primeira conta Auth verificada e Super ADM ativado após autorização específica do titular. C021: rede administrativa consultável por páginas de até 100, com cursor validado no servidor, revisão da lista após salvar e respostas após logout ignoradas; validação local.",
       "next": "Homologar login, cadastro, edição e auditoria reais com o primeiro Super ADM ativo. Seguir vínculos e isolamento entre clínicas; integrações, chaves e decisões do PRD continuam pendentes.",
-      "authors": ["Lovable", "Antigravity", "Codex"],
+      "authors": [
+        "Lovable",
+        "Antigravity",
+        "Codex"
+      ],
       "requirements": [
         "Super ADM visualiza todas as clínicas.",
         "Ao selecionar uma clínica, pode entrar no ambiente e ter a visão do ADM daquela clínica.",
@@ -610,7 +662,10 @@
       "status": "progress",
       "done": "Contagens demonstrativas de vidas habilitadas e distribuição por clínica; nenhum faturamento inventado.",
       "next": "Implementar fechamento mensal, cobrança por vida e registros financeiros persistentes.",
-      "authors": ["Lovable", "Codex"],
+      "authors": [
+        "Lovable",
+        "Codex"
+      ],
       "requirements": [
         "Uma vida representa uma pessoa.",
         "Super ADM acompanha quantas vidas a clínica possui.",
@@ -632,7 +687,10 @@
       "status": "progress",
       "done": "Catálogo local de rascunhos de telemedicina e pulseira com validação e tratamento de erro no navegador.",
       "next": "Implementar contratos, venda e ativação real; consolidar condições comerciais pendentes.",
-      "authors": ["Antigravity", "Codex"],
+      "authors": [
+        "Antigravity",
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -642,7 +700,9 @@
       "status": "progress",
       "done": "Contratos de dados, API administrativa e proposta SQL local 034 guardam rascunhos por clínica com revisões/snapshots. Valores e escolhas indefinidos permanecem null, sem cobrança, aceite ou benefícios. 10 testes SQL/HTTP, TypeScript/lint/build aprovados. Editor em Planos escolhe clínica do servidor, preserva valores não definidos e confirma recibos; descarte explícito e releitura após resposta incerta, sem storage local. Biblioteca paginada por clínica com busca literal, abertura protegida e atualização após recibo confirmado. Histórico comercial paginado e consulta somente leitura preservam condições antigas sem alterar a edição atual (etapa 4).",
       "next": "Definir aceite, condições comerciais finais, vigência/cobrança e homologar as propostas locais no Cloud mediante autorização específica.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": [
         "Super ADM cria o plano de uso da clínica, configurando:",
         "Valor do setup de implementação.",
@@ -661,7 +721,10 @@
       "status": "progress",
       "done": "CRUD local de rascunhos, sete opções de serviço, coparticipação e condições opcionais sem ativação comercial.",
       "next": "Consolidar Grupo32, carência/fidelidade e implementar venda e persistência no servidor.",
-      "authors": ["Antigravity", "Codex"],
+      "authors": [
+        "Antigravity",
+        "Codex"
+      ],
       "requirements": [
         "Super ADM cria planos-base de telemedicina 24h e agendada.",
         "Clínica aplica seu preço e vende os planos aos clientes.",
@@ -687,7 +750,10 @@
       "status": "progress",
       "done": "Rascunhos com preço de ativação/mensalidade e opções independentes de médico, IA e fidelidade.",
       "next": "Definir modalidades e condições pendentes e integrar plano comercial e dispositivo reais.",
-      "authors": ["Antigravity", "Codex"],
+      "authors": [
+        "Antigravity",
+        "Codex"
+      ],
       "requirements": [
         "Super ADM configura planos-base com:",
         "Preço-base de ativação.",
@@ -745,7 +811,9 @@
       "status": "progress",
       "done": "Ainda não há implementação funcional deste requisito validada. Codex implementou primeira base de rascunhos centrais: editor protegido, GET/PUT autenticados, proposta SQL local 030, revisão otimista e snapshots de conteúdo/ator. A prévia anterior foi preservada; nada publicado para clínicas/pacientes. 45 testes direcionados, TypeScript/lint/build aprovados. A etapa 2 acrescenta biblioteca navegável com busca literal por título, paginação e abertura no editor; salva atualiza a lista e alterações não salvas bloqueiam troca de artigo. API/SQL local 031 retornam só metadados. 23 testes direcionados e tipos/lint/build aprovados. Consulta protegida de versão exata disponível no backend local (etapa 3A). Painel histórico consulta revisão exata sem substituir a edição atual (etapa 3B). Lista paginada de versões permite selecionar títulos históricos com data e consulta somente leitura (etapa 3C).",
       "next": "Revisão editorial/clínica, mídias, seleção/publicação por clínica e PWA; homologação Cloud das propostas mediante autorização específica.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": [
         "Super ADM possui módulo Blog e disponibiliza conteúdos neutros, reutilizáveis por clínicas com marca própria.",
         "Conteúdo pode conter imagem e texto, vídeo ou áudio de podcast.",
@@ -1063,7 +1131,9 @@
       "status": "progress",
       "done": "Cadastro central em rascunho com modelo/fabricante/identificador/firmware/lote informados, API exclusiva de Super ADM e versões SQL locais. Salvar metadados não libera hardware, não movimenta estoque e não vincula pacientes. Biblioteca paginada permite buscar título/modelo/identificador declarado e abrir cadastro, sem liberação ou contagem de estoque físico. Consulta de revisão histórica dos metadados disponível localmente, somente leitura e sem substituir edição pendente.",
       "next": "037–040 locais: homologar mediante autorização específica Cloud. Documentação/autenticação de hardware, conferência física e estados de estoque/expedição/liberação continuam pendentes.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -1073,7 +1143,9 @@
       "status": "progress",
       "done": "Cadastro central em rascunho com modelo/fabricante/identificador/firmware/lote informados, API exclusiva de Super ADM e versões SQL locais. Salvar metadados não libera hardware, não movimenta estoque e não vincula pacientes. Biblioteca paginada permite buscar título/modelo/identificador declarado e abrir cadastro, sem liberação ou contagem de estoque físico. Consulta de revisão histórica dos metadados disponível localmente, somente leitura e sem substituir edição pendente.",
       "next": "037–040 locais: homologar mediante autorização específica Cloud. Documentação/autenticação de hardware, conferência física e estados de estoque/expedição/liberação continuam pendentes.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": [
         "Super ADM possui módulo Pulseira Inteligente para gerenciar o ciclo operacional dos dispositivos.",
         "Cadastra pulseiras novas e gerencia o estoque.",
@@ -1092,7 +1164,9 @@
       "status": "progress",
       "done": "Cadastro guarda versão de firmware como metadado declarado separado do UUID/identificador da unidade. Respostas exigem integrationAuthorized=false; não há liberação técnica, autenticação de hardware ou ingestão real. Consulta de revisão histórica dos metadados disponível localmente, somente leitura e sem substituir edição pendente.",
       "next": "037–040 locais: homologar mediante autorização específica Cloud. Documentação/autenticação de hardware, conferência física e estados de estoque/expedição/liberação continuam pendentes.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": [
         "DEFINIDO: liberação central pelo Super ADM, com cadastro/informações do firmware de cada pulseira. Pulseira não liberada não participa da integração do sistema.",
         "RECOMENDADO: separar versão do programa interno (firmware) e identificador da unidade. Versão de firmware identifica uma revisão de software e pode se repetir em várias unidades; não é, por si só, identificação individual nem prova de autenticidade.",
@@ -1197,7 +1271,9 @@
       "status": "progress",
       "done": "Interface de bioimpedância com medições fictícias compartilhada entre cliente e médico.",
       "next": "Escolher balança, validar protocolo, integrar medidas e implementar gestão operacional e acesso real.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -1207,7 +1283,9 @@
       "status": "progress",
       "done": "Oito medições fictícias, três gráficos de composição corporal, unidades, horários, filtro e tabelas.",
       "next": "Integrar uma balança homologada e apresentar somente métricas efetivamente suportadas.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": [
         "Incluir módulo Bioimpedância com integração a balança.",
         "Aplicativo apresenta todas as informações efetivamente coletadas e disponibilizadas pela integração da balança para aquele paciente.",
@@ -1226,7 +1304,9 @@
       "status": "progress",
       "done": "Médico e cliente consomem o mesmo componente e a mesma fonte estática de dados demonstrativos.",
       "next": "Implementar histórico persistente, autorização clínica, auditoria e IA; alcance administrativo clínico permanece pendente.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": [
         "DEFINIDO: dados da balança ficam no histórico de saúde do paciente no acesso Médico da mesma clínica, junto dos demais indicadores; interpretação contextual de “acesso pedido da clínica” conforme os módulos previamente descritos.",
         "DEFINIDO: Super ADM e ADM da clínica possuem gestão operacional dos equipamentos, com alcance global e local respectivamente, conforme seções 27.3 e 27.4.",
@@ -1354,7 +1434,9 @@
       "status": "progress",
       "done": "Simulador de rentabilidade (29.1) concluído em modo didático local.",
       "next": "Faltam fórmulas oficiais, custos homologados, persistência/exportação e uso produtivo. Finalizar as demais inovações.",
-      "authors": ["Antigravity"],
+      "authors": [
+        "Antigravity"
+      ],
       "requirements": [
         "Todas as recomendações apresentadas na resposta anterior foram aprovadas pelo usuário para inclusão no PRD. As funções abaixo passam a ser requisitos definidos; fórmulas, telas e políticas operacionais ainda precisam ser especificadas. A aprovação não resolve pendências anteriores nem comprova conformidade, compatibilidade ou validação clínica."
       ]
@@ -1366,7 +1448,9 @@
       "status": "progress",
       "done": "Simulador didático puro com validações e gráfico em barras proporcionais integrado à UI (C008).",
       "next": "Faltam fórmulas oficiais, custos homologados, persistência/exportação e uso produtivo.",
-      "authors": ["Antigravity"],
+      "authors": [
+        "Antigravity"
+      ],
       "requirements": [
         "Antes de liberar/ofertar um plano, simular vidas, dependentes, preços, custos médicos, IA, dispositivos e comissões. Mostrar resultados em diferentes cenários para identificar ofertas de baixo resultado financeiro.",
         "RECOMENDADO: cenários conservador/base/expansão, entradas rastreáveis, custos únicos versus recorrentes, receita bruta/líquida, resultado de contribuição e ponto de equilíbrio. Não rotular diferença entre preço-base e venda como lucro líquido sem considerar demais custos.",
@@ -1486,7 +1570,11 @@
       "status": "progress",
       "done": "Novo painel Meu dia e navegação móvel adaptada ao acompanhamento demonstrativo.",
       "next": "Integrar rotina real, preparação da consulta, linha do tempo, metas e privacidade.",
-      "authors": ["Lovable", "Antigravity", "Codex"],
+      "authors": [
+        "Lovable",
+        "Antigravity",
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -1496,7 +1584,9 @@
       "status": "progress",
       "done": "Meu dia apresenta composição corporal, atividade e descanso fictícios com acesso aos demais módulos.",
       "next": "Conectar agenda, medicamentos, hidratação e demais próximos passos reais do paciente.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": [
         "Tela reúne próximos lembretes, consulta, treino previsto e ações do acompanhamento em sequência simples, reduzindo navegação entre módulos. Exibe somente recursos/ações autorizados pelo plano e estado de acesso, respeitando bloqueio financeiro e protocolo ainda não liberado.",
         "PENDENTE: posição na navegação, ordenação/prioridades, personalização e interação com notificações."
@@ -1676,7 +1766,9 @@
       "status": "progress",
       "done": "Critério 1 resolvido apenas no escopo do cálculo didático em frontend.",
       "next": "Faltam fórmulas oficiais, custos homologados, persistência/exportação e uso produtivo. Demais critérios pendentes.",
-      "authors": ["Antigravity"],
+      "authors": [
+        "Antigravity"
+      ],
       "requirements": [
         "1. Simulador mostra premissas e cenários; repetir cálculo com mesmas entradas/versão produz resultado consistente e custos/receitas não são contados duas vezes.",
         "2. Central operacional mostra incidentes e atualização por clínica/integração sem expor conteúdo clínico indevidamente.",
@@ -1697,7 +1789,12 @@
       "status": "progress",
       "done": "PRD v0.11.3 e adendos preservados, com execução direta Codex e design existente mantido. Administração e marca QA têm homologações Cloud históricas; White Label mantém reservas pendentes e contratos locais, sem DNS/ativação. Jornada avançou localmente até preferências, suspensão auditada e autorrelatos idempotentes ligados ao host. Regressão da base anterior: 516 testes/62 arquivos; autorrelato posterior: 32 testes/7 arquivos e sequência SQL 008–012 aprovados. Esses resultados não concluem fluxos produtivos do PRD. Em 14/10, Codex recebeu autorização expressa para commit/push ao preview. Lote revisado: 567 testes em 71 arquivos e tipos/lint aprovados. Cloud 008–012 conferido; 013 e criação de rascunhos somente locais. Status atualizado em 22/10/2026 com entregas locais D119/D120, distinguindo validação unitária, integração e operação real. O proprietário autorizou commit e integração locais; D119/D120 integradas em develop, com 1.040 testes em 119 arquivos aprovados. Nenhum requisito produtivo foi concluído por esse registro; main/Cloud preservados.",
       "next": "Continuar auditoria e contexto White Label e recursos independentes. Hospedagem/DNS/TLS, contas QA clínicas, keystore, protocolo H59MAX/balança, fornecedores e condições comerciais/clínicas abertas exigem definição antes dos respectivos fluxos produtivos.",
-      "authors": ["Antigravity", "Codex", "OpenCode", "Lovable"],
+      "authors": [
+        "Antigravity",
+        "Codex",
+        "OpenCode",
+        "Lovable"
+      ],
       "requirements": [
         "As 13 inovações foram aprovadas para o escopo. Prioridade sugerida na resposta anterior, sem cronograma fechado: Meu dia; jornadas configuráveis/protocolos; resumo preparatório da consulta; central de funcionamento; simulador de rentabilidade. Demais funções permanecem incluídas, com sequência de implementação a definir.",
         "Novas prioridades de decisão: composição/validação dos protocolos, avaliação e registros, cobrança/adesão, alternativa para não apto, protocolo versus único plano ativo, critérios de aptidão/reavaliação e etapas do acompanhamento.",
@@ -1714,7 +1811,10 @@
       "status": "done",
       "done": "Base Super ADM, clínica, médico e cliente criada e navegável.",
       "next": "Módulos funcionais produtivos continuam nas pendências do PRD.",
-      "authors": ["Lovable", "Antigravity"],
+      "authors": [
+        "Lovable",
+        "Antigravity"
+      ],
       "requirements": []
     },
     {
@@ -1724,7 +1824,10 @@
       "status": "done",
       "done": "Nome, cores, tema, logomarca e favicon salvos por clínica; Super ADM preserva PlugPix.",
       "next": "Domínio, identidade de instalação e persistência real ainda pendentes no item2.",
-      "authors": ["Lovable", "Antigravity"],
+      "authors": [
+        "Lovable",
+        "Antigravity"
+      ],
       "requirements": []
     },
     {
@@ -1734,7 +1837,10 @@
       "status": "done",
       "done": "Cartões, campos, navegação e gráficos com tokens semânticos e tema claro preservado.",
       "next": "Manter o padrão nos próximos módulos.",
-      "authors": ["Lovable", "Codex"],
+      "authors": [
+        "Lovable",
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -1744,7 +1850,10 @@
       "status": "done",
       "done": "Salvar, recarregar, editar e excluir rascunhos locais de telemedicina/pulseira; validação e falhas cobertas.",
       "next": "Ativação, venda e cobrança real permanecem nos itens13 e20.",
-      "authors": ["Antigravity", "Codex"],
+      "authors": [
+        "Antigravity",
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -1754,7 +1863,9 @@
       "status": "done",
       "done": "Cliente e médico usam a mesma fonte de medições, seis gráficos e tabelas, com QA móvel e desktop.",
       "next": "Integração H59/H59MAX e balança real permanecem nos itens6,25 e27.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -1764,7 +1875,9 @@
       "status": "done",
       "done": "Manifest, ícone SVG, service worker e mensagem de desconexão implementados e testados unitariamente.",
       "next": "Homologar instalação em aparelhos e ícones por clínica; histórico clínico offline não implementado.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -1774,7 +1887,9 @@
       "status": "done",
       "done": "64 testes passaram; tipos e build válidos; lint sem erros e7avisos Fast Refresh.",
       "next": "Build remoto Lovable ainda apresenta aviso, apesar de recebimento/renderização do commit.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -1784,7 +1899,9 @@
       "status": "done",
       "done": "101 títulos do PRD organizados com requisitos, situações, executores, busca e filtros na rota /staus.",
       "next": "Atualizar em cada entrega; excluir página, botão e catálogo ao concluir o projeto.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -1794,7 +1911,9 @@
       "status": "done",
       "done": "Escopo limitado, três cenários/barras e campos explícitos.",
       "next": "Homologar visual, fórmulas/custos oficiais e persistência futura.",
-      "authors": ["Antigravity"],
+      "authors": [
+        "Antigravity"
+      ],
       "requirements": []
     },
     {
@@ -1804,7 +1923,9 @@
       "status": "done",
       "done": "Módulo AES-256-GCM server-only com WebCrypto nativa, envelope tipado v1, AAD (clínica/paciente/registro/tipo/kid) e KeyProvider injetado; 23 testes unitários em Node. Apenas escopo unitário.",
       "next": "Keystore real, guardas, persistência, auditoria, backup e rotação de produção permanecem pendentes; PRD 3.2/4/7 seguem parciais.",
-      "authors": ["OpenCode"],
+      "authors": [
+        "OpenCode"
+      ],
       "requirements": []
     },
     {
@@ -1814,7 +1935,9 @@
       "status": "done",
       "done": "Implementado adaptador server-only request-bound src/lib/auth/supabase-adapter.server.ts e testes isolados. getUser(token) aplicado sem trust no client.",
       "next": "Conectar autenticação real, E2E login, RLS e isolamento.",
-      "authors": ["Antigravity"],
+      "authors": [
+        "Antigravity"
+      ],
       "requirements": []
     },
     {
@@ -1824,7 +1947,11 @@
       "status": "done",
       "done": "Antigravity criou a base inicial. Codex corrigiu diretamente: login e restauração confirmados por HTTP200/JSON ok no servidor; revalidação do token renovado, proteção contra respostas atrasadas, logout local com tratamento de falhas, configurações ausentes contidas, UI sem permissões clínicas e API sem cache. 22 testes de login; suíte completa 137/137. Escopo de código e testes com mocks. Lovable estendeu o cadastro sem perfil adicional com confirmação de e-mail, Google habilitado, indicação de sessão validada por getUser e limpeza de consultas no logout. Tela verificada no navegador; suíte 230/230, incluindo quatro novos testes. Nenhuma conta ou permissão criada automaticamente.",
       "next": "Homologar confirmação por e-mail e OAuth com conta real; preservar vínculos e isolamento negados por padrão. Isso não conclui autenticação/isolamento clínico de produção.",
-      "authors": ["Antigravity", "Codex", "Lovable"],
+      "authors": [
+        "Antigravity",
+        "Codex",
+        "Lovable"
+      ],
       "requirements": []
     },
     {
@@ -1834,7 +1961,10 @@
       "status": "done",
       "done": "Codex concluiu e revisou o SQL (d70f8de), com suíte local 166/166. Lovable aplicou exatamente a revisão no Cloud existente e registrou migração/tipos gerenciados: cinco tabelas vazias com RLS, SELECT restrito, escrita de anon/authenticated negada, associação composta e RPC invoker com search_path vazio confirmados por consultas remotas. Sem contas ou vínculos criados.",
       "next": "Homologar login/JWT/gateway/RLS ponta a ponta com conta e vínculos reais; não atestado nesta aplicação. Provisionamento futuro deverá verificar existência/status da conta pelo Auth. C014: administração e auditoria com escrita autorizada no servidor.",
-      "authors": ["Codex", "Lovable"],
+      "authors": [
+        "Codex",
+        "Lovable"
+      ],
       "requirements": []
     },
     {
@@ -1844,7 +1974,9 @@
       "status": "done",
       "done": "Codex implementou API de leitura global exclusiva do operador persistido, cliente por requisição sujeito a RLS, resumo de acesso sem dados sensíveis e lista de clínicas reais no login. Banco vazio não gera registros demonstrativos. Homologação com operador real pendente.",
       "next": "Paginação adicionada em C021. Homologar gateway/listagem e cadastro com operador real; administração completa e vínculos permanecem em desenvolvimento.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -1854,7 +1986,10 @@
       "status": "done",
       "done": "Codex implementou SQL/API de criação e edição administrativas com ator verificado, auditoria atômica, revisão otimista e limites de payload. Testes locais aprovados; C015 aplicada no Cloud por Lovable; formulário C016 e consulta C017 implementados.",
       "next": "Primeiro Super ADM ativo por autorização específica. Homologar criação, edição, conflito e auditoria com login real; OAuth, paginação e demais requisitos produtivos permanecem pendentes.",
-      "authors": ["Codex", "Lovable"],
+      "authors": [
+        "Codex",
+        "Lovable"
+      ],
       "requirements": []
     },
     {
@@ -1864,7 +1999,10 @@
       "status": "done",
       "done": "Codex integrou criar/editar clínica ao login verificado, campos foscos e controles sem duplicação, leitura de revisão por ID protegido, respostas tardias invalidadas e conflitos sem sobrescrita. Código e testes locais; não homologado com conta real.",
       "next": "Primeiro Super ADM ativo por autorização específica. Homologar criação, edição, conflito e auditoria com login real; OAuth, paginação e demais requisitos produtivos permanecem pendentes.",
-      "authors": ["Codex", "Lovable"],
+      "authors": [
+        "Codex",
+        "Lovable"
+      ],
       "requirements": []
     },
     {
@@ -1874,7 +2012,10 @@
       "status": "done",
       "done": "Codex implementou API/painel da auditoria de cadastro exclusiva do Super ADM persistido. Consulta explícita com RLS, limite de 100 eventos, origem/ator/horário/campos alterados e sem textos ou valores clínicos. Testes locais; C015 aplicada no Cloud; E2E com conta real pendente.",
       "next": "Paginação administrativa implementada em C020. Homologação com sessão real e auditoria dos demais recursos permanecem pendentes.",
-      "authors": ["Codex", "Lovable"],
+      "authors": [
+        "Codex",
+        "Lovable"
+      ],
       "requirements": []
     },
     {
@@ -1884,7 +2025,10 @@
       "status": "done",
       "done": "Lovable aplicou C015 e regenerou tipos, adicionou cadastro e entrada por e-mail/Google. Codex incorporou commits, confirmou SQL equivalente e RLS remota, corrigiu formatação dos arquivos gerados e validou 230 testes, TypeScript, lint e build. Primeira conta Auth confirmada; Super ADM ativado após autorização específica do titular, sem permissões clínicas.",
       "next": "Primeiro Super ADM ativo por autorização específica. Homologar criação, edição, conflito e auditoria com login real; OAuth, paginação e demais requisitos produtivos permanecem pendentes.",
-      "authors": ["Codex", "Lovable"],
+      "authors": [
+        "Codex",
+        "Lovable"
+      ],
       "requirements": []
     },
     {
@@ -1894,7 +2038,9 @@
       "status": "done",
       "done": "Codex adicionou a imagem oficial fornecida pelo titular ao cabeçalho do Super ADM, com proporção preservada, tamanho responsivo, descrição acessível e link para início. Personalização das clínicas permanece independente.",
       "next": "Prosseguir homologação autenticada e demais requisitos do PRD.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -1904,7 +2050,9 @@
       "status": "done",
       "done": "Codex implementou consulta de eventos anteriores por cursor de horário/ID, páginas limitadas a 100, validação do cursor após autorização e antes da leitura, acesso via cliente sujeito a RLS e limpeza da página em acesso negado. Suíte local 232/232, TypeScript, build e lint sem erros. Não homologado com sessão real.",
       "next": "Homologar auditoria autenticada no Cloud com o titular e ampliar auditoria para os próximos recursos do PRD; sem acesso clínico automático.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -1914,7 +2062,9 @@
       "status": "done",
       "done": "Codex adicionou paginação do cadastro real de clínicas por horário/ID, consulta de páginas anteriores e retorno aos cadastros recentes. Servidor autoriza antes de validar cursor e consultar com RLS; lista é recarregada após gravação confirmada. 234 testes locais aprovados; homologação autenticada pendente.",
       "next": "Validar navegação e gravações com sessão real do primeiro Super ADM; seguir vínculos e recursos administrativos do PRD.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -1924,7 +2074,10 @@
       "status": "done",
       "done": "Codex unificou esbuild na versão corrigida 0.28.2 e atualizou somente dependências transitivas sinalizadas no lockfile: brace-expansion, js-yaml, nanoid, shell-quote e source-map-js. Instalação frozen do Bun e auditoria do lockfile sem alertas; 234 testes, TypeScript, build e lint sem erros. Não comprova segurança integral ou recuperação do preview remoto. R1: Codex incorporou por merge normal a regeneração Lovable 095f9d1 e limitou exceções de estilo aos dois arquivos gerados, mantendo verificações de correção e autorização.",
       "next": "C023 recuperou runtime do preview, com build 7a6e6cc informado succeeded/in_sync e formulário de login confirmado no navegador. Homologar login e operações com sessão real; dependências não comprovam segurança integral.",
-      "authors": ["Codex", "Lovable"],
+      "authors": [
+        "Codex",
+        "Lovable"
+      ],
       "requirements": []
     },
     {
@@ -1934,7 +2087,10 @@
       "status": "done",
       "done": "Codex reconectou Chrome, confirmou C022 R1 renderizada e diagnosticou falha de importação do cliente TanStack. Lovable reiniciou somente o runtime; informou build 7a6e6cc succeeded/in_sync, módulo HTTP 200 e hidratação após Refresh. Codex confirmou campos E-mail/Senha, Entrar habilitado e espera de sessão ausente. Sem alteração de banco, permissões ou publicação.",
       "next": "Titular entrar no preview para homologar JWT/gateway, criação/edição de clínica QA e auditoria; continuar persistência e vínculos do PRD.",
-      "authors": ["Codex", "Lovable"],
+      "authors": [
+        "Codex",
+        "Lovable"
+      ],
       "requirements": []
     },
     {
@@ -1944,7 +2100,9 @@
       "status": "done",
       "done": "Codex preparou tabela com RLS, gravação por RPC autorizada, revisão contra sobrescritas, validação de preferências e auditoria de campos. 243 testes, TypeScript, lint dos arquivos alterados e compilação aprovados. Nenhuma migração aplicada no Cloud nesta etapa.",
       "next": "Aplicar migração revisada pelo fluxo gerenciado, regenerar tipos e integrar API/formulário com sessão real. Personalização atual continua salva no navegador.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -1954,7 +2112,9 @@
       "status": "done",
       "done": "Codex verificou login real do primeiro Super ADM, criou uma clínica QA inativa, alterou seu nome e confirmou os dois eventos de auditoria com a conta autora correta no preview Lovable. Sem dados clínicos, contas ou concessões adicionais.",
       "next": "Integrar persistência de identidade visual; testar isolamento com contas e vínculos próprios antes de declarar autorização clínica homologada.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -1964,7 +2124,9 @@
       "status": "done",
       "done": "Codex aplicou a migração 003 diretamente no SQL Editor e verificou RLS, bloqueio de acesso anônimo e ausência de escrita direta. Implementou API GET/PUT com sessão validada, limites, autorização por clínica, revisão e DTOs estritos. Sem prompts ao Lovable; formulário ainda não conectado.",
       "next": "Conectar editor autenticado e homologar salvar/recarregar com a clínica QA. Regeneração gerenciada dos tipos ainda pendente; transporte PostgREST usa DTOs estritos sem alterar arquivos gerados.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -1974,7 +2136,9 @@
       "status": "done",
       "done": "Codex incorporou o adendo v0.11.1 ao PRD com catálogo comercial, públicos, Dr. IA proativo, score e diretrizes White Label preservando seções anteriores e IDs.",
       "next": "Implementação dos requisitos operacionais aprovados no adendo conforme autorização.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -1984,7 +2148,9 @@
       "status": "done",
       "done": "Antigravity implementou tela inicial resumida (PatientHome) com topo limpo, saudação grande (28–32px), avisos compactos, card de protocolo, plano e score lado a lado, humor e sono interativos independentes com 5 emojis, água com ação única '+ Água', grade de 12 atalhos rigorosamente quadrados (1:1) em três colunas mobile com textura e vidro fosco translúcido, seção expansível 'Mais recursos' e rodapé fixo de 6 destinos (Início, Telemedicina, Água, IA, Alimentação, Perfil) com suporte a tema claro e escuro e bloqueio por inadimplência. 273 testes aprovados.",
       "next": "Integrar telemetria real dos dispositivos (pulseira/balança), serviços de telemedicina e sincronização em nuvem quando as APIs de produção forem liberadas.",
-      "authors": ["Antigravity"],
+      "authors": [
+        "Antigravity"
+      ],
       "requirements": []
     },
     {
@@ -1994,7 +2160,9 @@
       "status": "done",
       "done": "Antigravity implementou seleção e envio de texturas de fundo para o app do paciente na personalização do ADM da clínica. Inclui catálogo padrão com 5 opções (4 texturas reais fornecidas: Luzes Bokeh, Brilho Esmeralda, Azul Meia-Noite, Vidro Água, e 5ª opção registrada como pendente de anexo sem dados fictícios), destaque de textura salva vs selecionada em edição, seção 'Minhas texturas' com upload de até 5MB (JPG/PNG/WebP, validando magic bytes, rejeitando SVG/executáveis), botões 'Salvar alterações' e 'Cancelar', simulação de smartphone com cards e vidro fosco no painel ADM, migração incremental 004_clinic_texture_branding.sql com suporte a textureId, textureUrl e customTextures no banco e isolamento rigoroso por clínica. 282 testes aprovados.",
       "next": "Auditoria C030 (Codex): armazenamento atual é local ao navegador. Migração 004 não foi homologada remotamente; validação SQL de texturas precisa ser reforçada e eventos de auditoria precisam aceitar os novos campos antes da implantação. Concluir persistência real e teste entre dispositivos.",
-      "authors": ["Antigravity"],
+      "authors": [
+        "Antigravity"
+      ],
       "requirements": []
     },
     {
@@ -2004,7 +2172,9 @@
       "status": "done",
       "done": "Codex corrigiu regra CSS da textura que sobrescrevia a posição fixa do menu, corrigiu papel inexistente em teste herdado e adicionou barras de conclusão integral e cobertura iniciada calculadas sem duplicar seções pais. Revisou limites reais da personalização e manteve autoria das entregas Antigravity.",
       "next": "Reforçar validação das texturas no servidor, contrato de auditoria e persistência Cloud; avançar White Label e demais dependências aprovadas do PRD.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2014,7 +2184,9 @@
       "status": "done",
       "done": "Codex acrescentou os campos de textura ao contrato e às descrições da auditoria, limitou nove campos e recusou duplicação. Quinze testes de auditoria aprovados. Preview Lovable confirmou barras de progresso C030 e menu fixed com base alinhada ao viewport; capturas registradas, sem Ask Lovable.",
       "next": "Reforçar SQL de validação das texturas, verificar implantação real e integrar persistência Cloud; não declarar upload remoto concluído.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2024,7 +2196,9 @@
       "status": "done",
       "done": "Antigravity reforçou a validação SQL em 004_clinic_texture_branding.sql (rejeição de SVG, checagem estrita de magic bytes PNG/JPEG/WebP até 5MB, validação de schema e chaves estritas de customTextures). Conectou o formulário PersonalizationPage à API /api/platform/branding com sessão Supabase, detecção de conflitos de concorrência (HTTP 409), botão de recarga da nuvem, persistência isolada por tenant UUID e fallback local para modo demonstrativo. Implementou o Gate WL-1 do plano incremental White Label (host-resolver.ts) com normalização estrita RFC 1123, confiança de proxy anti-spoofing, subdomínios reservados e matriz de rotas seguras por ambiente (Central, Gestão Clínica, Médico e PWA Paciente). 318 testes aprovados em 33 arquivos (100% de sucesso), tsc, eslint e build de produção exit 0.",
       "next": "C033 corrigiu tipos obrigatórios ausentes no SQL, restringiu caminhos de textura e separou dados Cloud da demo. WL-1 permanece contrato local; integração SSR, tabela de domínios, sessão por origem e DNS ainda pendentes.",
-      "authors": ["Antigravity"],
+      "authors": [
+        "Antigravity"
+      ],
       "requirements": []
     },
     {
@@ -2034,7 +2208,9 @@
       "status": "done",
       "done": "Codex revisou C032, preservou design e migrações anteriores, incorporou migração 005 e aplicou pelo SQL Editor. Cloud recusou objeto vazio e caminho arbitrário, manteve RPC anônima e escrita direta bloqueadas. Formulário valida retorno/ID, não grava marca real na demo e não cai em salvamento local quando a rede falha. 319 testes, tipos, lint da alteração e build aprovados.",
       "next": "Homologar salvar/recarregar com sessão real e múltiplas clínicas; integrar contexto White Label e identidade produtiva. Assinatura binária não comprova decodificação integral nem bucket de arquivos.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2044,7 +2220,9 @@
       "status": "done",
       "done": "Codex abriu a personalização da clínica QA inativa com sessão existente no preview Lovable, salvou nome visual e recebeu confirmação Cloud. Após Refresh, o formulário recuperou o mesmo nome. Evidência de ponta a ponta desse fluxo, sem modificar o design, conceder acesso ou publicar.",
       "next": "Homologar múltiplas clínicas, conflito de revisão e uploads personalizados reais; integrar identidade no contexto White Label. Não comprova distribuição da marca aos portais dos pacientes.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2054,7 +2232,9 @@
       "status": "done",
       "done": "Codex endureceu o contrato local WL-1: portas somente em dígitos, FQDN com porta normalizado, cabeçalhos duplicados/listas de proxy recusados e registro de domínio existente não sobrescreve clínica. Catálogo inicial duplicado falha explicitamente. Dezesseis testes passaram; tipos e lint aprovados. Layout, DNS e servidor produtivo preservados.",
       "next": "Construir catálogo persistido de domínios com unicidade e estados, depois integrar contexto confiável ao SSR/APIs. Contrato local não comprova isolamento multi-host de produção.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2064,7 +2244,9 @@
       "status": "done",
       "done": "Codex preparou migração aditiva 006 com hostname único, vínculo ao UUID da clínica, finalidade gestão/PWA, reserva pendente, RLS e auditoria. RPC exclusiva de operador ativo recusa colisões e não ativa hosts. Sete testes PostgreSQL aprovados. Sem alterações de design, DNS ou Cloud nesta etapa.",
       "next": "Criar contratos/API/UI de reserva, revisar posse e TLS antes de ativação; aplicar migração somente no fluxo validado e integrar contexto SSR. Domínios centrais e configuração de produção ainda pendentes.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2074,7 +2256,9 @@
       "status": "done",
       "done": "Codex preparou DTOs estritos e handlers GET/POST injetáveis de reservas, com autorização de Super ADM antes da leitura, hostname canônico, limite real de corpo, resposta sem cache e validação de clínica/destino retornados. Dez testes aprovados; não há endpoint operacional integrado nesta entrega.",
       "next": "Conectar transporte autenticado ao backend e rota, depois UI. Migração 006, DNS, prova de posse e ativação ainda pendentes.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2084,7 +2268,9 @@
       "status": "done",
       "done": "Codex ligou GET/POST /api/platform/domains ao transporte da sessão verificada, com chave pública, RLS/RPC, limite por consulta e indicação hasMore. Reutilização do transporte validada em 22 testes; tipos, lint e build aprovados. Código integrado; migração 006 ainda não aplicada no Cloud.",
       "next": "Aplicar e conferir 006 no Cloud, criar UI administrativa e homologar reserva. Paginação de resultados anteriores e ativação/posse/TLS ainda pendentes; não há domínio ativo.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2094,7 +2280,9 @@
       "status": "done",
       "done": "Codex integrou painel de reservas à administração com sessão verificada. Seleção de clínica/finalidade, lista de reservas pendentes, formulário e recarga, com bloqueio de envio sem consulta válida e recusa de retorno de outra clínica. Não transforma hostname em link ativo. 34 testes de painel/login e tipos/lint/build aprovados; CSS e assets preservados.",
       "next": "Aplicar migração 006, conferir RLS/RPC e homologar reserva no Cloud. Ativação, prova de posse, TLS, paginação completa e integração SSR continuam pendentes.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2104,7 +2292,9 @@
       "status": "done",
       "done": "Codex aplicou a migração 006 revisada no SQL Editor. RLS nas duas tabelas, inserção direta bloqueada e RPC anônima bloqueada. Conta Super ADM reservou hostname fictício da clínica QA; Refresh recuperou a reserva, com uma entrada de auditoria. Regressão completa: 346 testes aprovados. Design preservado.",
       "next": "Corrigir demora na resposta de duplicidade observada no preview e homologar erro. Prova de posse, TLS, ativação, paginação completa e integração SSR continuam pendentes.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2114,7 +2304,9 @@
       "status": "done",
       "done": "Codex limitou a espera de consulta e reserva a 20 segundos. Falha ou resultado de gravação incerto não anuncia sucesso e bloqueia reenvio até recarga. Teste simula ausência de resposta e confirma liberação da interface, recarga disponível e gravação bloqueada. Controles e design preservados.",
       "next": "Homologar no preview o comportamento da correção e investigar resposta de colisão. Posse, TLS, ativação, paginação e contexto SSR permanecem pendentes.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2124,7 +2316,9 @@
       "status": "done",
       "done": "Codex corrigiu o resolvedor local para negar caminhos desconhecidos, APIs não declaradas, prefixos semelhantes, codificação e caminhos ambíguos. Área exige segmento exato; status temporário permitido somente em central/demo. Dezoito testes de host/rotas aprovados. Sem ativação de hosts ou mudança no design.",
       "next": "Integrar contrato ao servidor após contexto de host/registro confiável; assets e APIs exigem políticas explícitas próprias. Não representa isolamento multi-host em produção já homologado.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2134,7 +2328,9 @@
       "status": "done",
       "done": "Codex implementou páginas de até cem reservas com cursor de hostname validado, filtro obrigatório da clínica e controles Próxima/Primeira página. Reserva confirmada recarrega a primeira página, preservando ordem do servidor. 24 testes de painel/handlers/transporte aprovados; tipos e build aprovados. Preview comprovou timeout C041 e recuperação por recarga.",
       "next": "Homologar paginação remota com massa QA apropriada e investigar demora do erro de duplicidade. Prova de posse, TLS, ativação e contexto SSR continuam pendentes; nenhum domínio foi ativado.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2144,7 +2340,9 @@
       "status": "done",
       "done": "Codex criou e aplicou migração aditiva 007, alterando somente o código SQL de colisão para 23505. Transporte mapeia esse código para HTTP 409 sem expor detalhes internos. Dezesseis testes SQL/transporte, tipos e build aprovados. Cloud confirmou novo código, uma reserva/uma auditoria e manutenção dos bloqueios de escrita direta e RPC anônima.",
       "next": "Após sincronização, homologar mensagem específica de duplicidade no preview. A causa da demora anterior não foi comprovada. Posse, TLS, ativação e contexto SSR continuam pendentes.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2154,7 +2352,9 @@
       "status": "done",
       "done": "Codex preparou contrato server-only que exige domínio ativo e sessão verificada, cruza clínica/papel com vínculo ativo e remove vínculos de outras clínicas e privilégio global em origem tenant. Central exige Super ADM sem importar vínculos clínicos. 43 testes de host/autorização aprovados. Preview confirmou mensagem específica de duplicidade da C044. Regressão completa aprovada: 38 arquivos e 363 testes.",
       "next": "Acoplar ao SSR/APIs somente com registro e ingresso de host confiáveis; contrato ainda não está integrado ao runtime. Posse, TLS e ativação de domínios continuam pendentes. Não há isolamento multi-host produtivo homologado.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2164,7 +2364,9 @@
       "status": "done",
       "done": "Codex documentou o domínio techmedicina.com.br e o provedor Registro.br informados pelo proprietário e implementou sugestão opcional de hostname para gestão/médico e PWA. Identificador canônico recusa nomes reservados; botão somente preenche e mantém domínio próprio livre, sem envio automático. Oito testes aprovados, tipos/build registrados. Design preservado pelos controles existentes.",
       "next": "Convenção é proposta, sem DNS/TLS/ativação. Validar hospedagem e ingresso; inspeção Domains bloqueada por falha de controle. Sugestão e paginação ainda exigem homologação visual da versão sincronizada.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2174,7 +2376,9 @@
       "status": "done",
       "done": "Codex atualizou os resumos atuais de arquitetura, identificação, segurança e prioridades para refletir as homologações já feitas e os limites que permanecem. Clarificou que o domínio foi informado/documentado, sem registro ou alteração externa pelo agente. Página local exibiu 46 entregas antes desta revisão, 101 itens e barras de progresso sem contabilizar etapas parciais como conclusão integral.",
       "next": "Continuar atualização por entrega e remover o relatório temporário somente ao concluir o PRD. Homologação visual da sugestão de hosts permanece pendente.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2184,7 +2388,9 @@
       "status": "done",
       "done": "Codex implementou GET /api/platform/domain-audit e painel por reserva, com Super ADM verificado, filtros de clínica/ID, DTOs estritos, consulta sem cache, autor/horário e paginação por cursor. Respostas de outra clínica/reserva são recusadas. Vinte testes, tipos e build aprovados. Sem migração ou novas permissões. Configurações Domains do Lovable inspecionadas em leitura.",
       "next": "Homologar auditoria com sessão real no preview. Configuração de domínio principal/redirecionamentos precisa ser revisada antes de conectar hosts; DNS, TLS, posse e integração SSR continuam pendentes.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2194,7 +2400,9 @@
       "status": "done",
       "done": "Codex incorporou seções 10 histórica e 11 vigente ao PRD, preservando todos os requisitos anteriores e 101 identificadores. Fonte e PRD anterior preservados; inventário, dependências, riscos, testes e rollback documentados. Sem alteração funcional nessa revisão.",
       "next": "Documento preservado; continuidade posterior avançou localmente por D50–D56. Metodologia, parâmetros e aplicação remota mantêm gates próprios.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2204,7 +2412,9 @@
       "status": "done",
       "done": "Codex implementou contratos locais e montagem de autorrelato com IDs/autor/versões da fonte confiável. Novos recursos de autorização exigem grants e vínculo ativo; paciente atua apenas no próprio contexto, médico verificado nas metas, ADM sem acesso clínico. Parser Cloud permanece sem grants novos. Testes locais registrados. Regressão completa: 397 testes em 43 arquivos aprovados; tipos, lint e compilação local aprovados.",
       "next": "VJE-1 mantém o escopo validado nesta entrega; persistência e integrações locais posteriores estão em D51–D56. Cloud, DNS, commit/push/deploy não liberados; prescrição/consentimento e cálculos continuam pendentes.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2214,7 +2424,9 @@
       "status": "done",
       "done": "Codex preparou migração 008 local com metas/preferências/ledger, vínculo composto, RLS, RPC restrita ao próprio paciente com grant e preferência habilitada, snapshots de versão e reenvio idempotente. Medicação/protocolo sem fluxo validado bloqueados. 38 testes direcionados aprovados, incluindo dois tenants. Nada aplicado no Cloud. Continuidade: contrato estrito de resposta com horários UTC e bloqueios clínicos alinhados entre SQL e montagem local. Tipos e lint direcionado aprovados; 30 testes adicionais de contratos, mapper e status aprovados. Regressão posterior da base concluída: 416 testes em 45 arquivos passaram; resultados mais recentes estão em D53.",
       "next": "D56 reforçou localmente a RPC com clínica explícita na transação e integrou autorrelato em testes. Faltam metas configuradas/revisadas, consentimentos/prescrições, concorrência e homologação reais. Sem pontos/Escudos/VITALIDADE e sem implantação remota.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2224,7 +2436,9 @@
       "status": "done",
       "done": "Codex implementou migração 009 local: paciente próprio habilita/pausa com revisão esperada, registro de ator e horário, bloqueio de sobrescrita e auditoria append-only. Revogar envio não impede desligar participação. Nove testes SQL passaram em banco isolado, incluindo isolamento e histórico preservado. Sem aplicação no Cloud. Mais 31 testes de contratos/mapper/status e lint passaram; TypeScript aprovado. Camada servidor local preparada: contexto de host/paciente verificado, argumentos mínimos e resposta estrita. Dez testes adicionais, tipos e lint aprovados. Leitura inicial desligada sem gravar e handlers HTTP locais GET/PUT preparados, com query/JSON/links ambíguos recusados, no-store e conflito 409. 31 testes SQL/repositório/HTTP, tipos e lint aprovados. Regressão anterior terminou: 416 testes/45 arquivos; adições HTTP verificadas separadamente.",
       "next": "Cartão e HTTP locais avançaram em D53; homologação produtiva e concorrência real continuam pendentes. Preferência não equivale a consentimento clínico ou pausa médica. Sem commit/push/deploy.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2234,7 +2448,9 @@
       "status": "done",
       "done": "Codex ligou o cartão fosco de participação ao transporte HTTP autenticado, com estado confirmado, recarga, conflito de revisão, sessão perdida e proteção contra respostas de outro paciente. Fluxo cliente/handler/RPC/SQL isolado testado; onze testes de integração e dois do cartão conectado passaram. Mantido o design atual. Tipos, lint da Jornada sem avisos e compilação local aprovados. Cartão ligado ao contrato HTTP em testes; rota/runtime real não ativados. Regressão final: 451 testes em 51 arquivos aprovados; status conferido no navegador local em 13/10/2026. Recuperação de rede: prazo de 20 segundos, cancelamento e recarga obrigatória após gravação incerta. Resposta perdida após commit testada, sem envio duplicado ou falso sucesso; 17 testes direcionados passaram.",
       "next": "Ativar no PWA real somente após contexto de host confiável, revisão/aplicação das migrações e conta/vínculo QA. Sem Cloud, DNS, commit/push/deploy ou cálculo de pontos/VITALIDADE.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2244,7 +2460,9 @@
       "status": "done",
       "done": "Codex preparou SQL 010, servidor/HTTP, transporte e cartão médico conectado localmente. Médico verificado com grants da clínica suspende meta existente com versão e auditoria; outros papéis/tenants recusados. UI exige confirmação e recarga após conflito ou resultado incerto, sem anunciar estado não validado. Histórico preservado. SQL testado separadamente; 40 testes locais de UI/cliente/handler/repositório e prazo compartilhado passaram, com tipos, lint e build aprovados. Consulta/recarga locais completadas: SQL 011 médico com clínica explícita, projeção mínima no servidor, GET/cliente autenticados e recarga padrão do cartão. Conflito→GET atual→nova confirmação testado; 23 testes direcionados, tipos/lint/build aprovados. Revisão local de consulta: cartão oculta suspensão por padrão e exige canPause explícito da composição autorizada; revogação fecha confirmação sem enviar. 14 testes direcionados aprovados.",
       "next": "Conectar runtime servidor ao registro confiável de hosts e à mesma sessão; revisão/aplicação remota das migrações e QA real dependem de autorização. Cartão não montado na demo; endpoints não ativados. Faltam criação/revisão de metas, consentimento/prescrição e pausa clínica protegida completa. Sem Cloud, DNS, commit/push/deploy ou novos cálculos.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2254,7 +2472,9 @@
       "status": "done",
       "done": "Codex compôs contratos existentes para exigir hostname/URL coerentes, registro canônico ativo e sessão verificada da mesma requisição. Contexto conserva somente a clínica do domínio, sem cargo global como atalho; médico verificado no portal e paciente no PWA. Host demo/pendente/suspenso ou spoofing negados. Seleção de clínica do navegador ignorada. 49 testes direcionados, tipos e lint aprovados; fontes simuladas, sem ativação real. Composição local dos handlers de participação, leitura e suspensão exige o resolvedor do ambiente correto antes de criar transporte com a mesma sessão verificada. 12 testes de composição/host passaram. Participação recusa método trocado antes de Auth/banco; 13 testes HTTP/fluxo passaram. Adaptador RPC local preparado para preferências e metas, com clínica explícita na leitura, resposta/associação estritas e classificação segura dos erros SQL; seis testes de adaptador/composição passaram. Compilação de produção local aprovada após composição e adaptador RPC (log vje2_build_atual.txt). Regressão completa posterior concluída: 516 testes/62 arquivos aprovados; não inclui migração 012 e servidor de autorrelato adicionados depois.",
       "next": "Conectar fonte persistida confiável de hosts ativos e transporte/session reais após gates de posse/TLS/proxy/hospedagem. Reservas atuais são somente pendentes; nenhum host ou endpoint foi ativado. Cloud, DNS, commit/push/deploy preservados.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2264,7 +2484,9 @@
       "status": "done",
       "done": "Codex preparou migração aditiva 012: RPC exige clínica do host, trava e verifica a meta antes de delegar às regras existentes. Chamada antiga sem clínica revogada para clientes. Teste PostgreSQL com mesma conta em dois tenants recusou gravação cross-host, manteve zero eventos no erro e um evento após reenvio idempotente correto. Somente banco isolado. Servidor local deriva clínica/paciente/autor do contexto, valida input mínimo e recibo da RPC e não expõe versões/ator internos. Adaptador oferece somente a RPC vinculada à clínica. Nove testes posteriores de servidor/SQL passaram. Fronteira POST local e composição patient_pwa preparadas: método/query/JSON/limite de 4KB/sessão validados, recibo mínimo sem cache e conflito sem confirmação falsa. Sete testes HTTP/composição passaram. Rotas públicas não montadas. Cliente local PWA com token renovado por chamada, prazo compartilhado de 20 segundos, POST relativo sem cache/cookies/redirect e recibo estrito. Reenvio conserva sourceEventId/horário originais. Treze testes de cliente/HTTP aprovados. Cartão local preserva Card/Button existentes: confirmação por recibo validado, reenvio do mesmo evento após falha e conflito bloqueado. Ação indisponível por padrão; autorização continua no servidor. Dez testes cartão/cliente aprovados. Fluxo cliente→host/sessão→HTTP→adaptador→SQL 012 testado em PostgreSQL isolado: perda da resposta após commit seguida de reenvio mantém exatamente um evento. Auth/registro simulados, sem backend remoto. Cartão conectado ao cliente preparado localmente. Revisão de segurança concluída em 32 testes/7 arquivos: pausa da participação e suspensão da meta negam replay pela RPC nova sem apagar histórico; resposta atrasada após troca de paciente não confirma a nova tela. Cobertura local com mocks Auth e PostgreSQL isolado. Sequência completa 008–012 validada em PostgreSQL isolado; lote revisado com hashes, preflight, riscos, validação e recuperação documental.",
       "next": "Lote aplicado e conferido em D60. Homologação clínica requer contas/vínculos/grants QA autorizados e hosts confiáveis; endpoints permanecem desmontados. Metas, consentimentos e parâmetros operacionais pendentes. Sem DNS/commit/push/deploy.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2274,7 +2496,9 @@
       "status": "done",
       "done": "Codex preservou o design e o valor fictício do card existente, acrescentando identificação demonstrativa e explicação no modal. Retirou alegações de adesão real/prescrição e bônus por aferição/sincronização. VITALIDADE numérica indisponível e JORNADA real não calculada; dez testes da tela aprovados. Conferência no navegador local confirmou rótulo, abertura/fechamento do modal, aviso e preservação visual; captura score_demo_local.png registrada.",
       "next": "Homologar responsividade em aparelhos e integrar metas/pontuação aprovadas somente após gates clínicos e operacionais. Sem índice real ou ativação remota nesta entrega.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2284,7 +2508,9 @@
       "status": "done",
       "done": "Codex adicionou ativação por Enter/Espaço aos seis cartões interativos, sem alterar layout. Teclas de controles internos e repetição não disparam ação do cartão pai; Espaço não rola a página durante ativação. Treze testes do PatientHome aprovados, incluindo score por teclado e botão de água sem navegação indevida. Navegador local confirmou Espaço abrindo score e Enter no botão de água abrindo somente modal, sem sair de /app. Rodapé medido fixed, base 884px igual ao viewport 884px; captura local preservada.",
       "next": "Homologar múltiplas larguras, aparelhos e demais controles. Medição atual somente no viewport local; fluxos produtivos e backend não ativados. Sem Cloud/DNS/GitHub.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2294,7 +2520,9 @@
       "status": "done",
       "done": "Codex corrigiu modais do paciente que ultrapassavam tela 320×568: largura/altura limitadas, margens e rolagem interna. Navegador mediu topo 16px, base 552px, largura 288px e overflow auto após correção. Visual preservado; viewport restaurado.",
       "next": "Homologar demais modais, teclado virtual e aparelhos reais. Lote SQL 008–012 agora autorizado pelo proprietário para preflight/aplicação Cloud; não inclui contas/grants/DNS/endpoints/GitHub.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2304,7 +2532,9 @@
       "status": "done",
       "done": "Após autorização específica do proprietário, Codex aplicou os cinco arquivos pelo SQL Editor, sem Ask Lovable. Catálogo remoto confirmou cinco tabelas vazias com RLS, escrita direta authenticated e SELECT anon bloqueados; sete funções com corpos equivalentes à fonte, search_path vazio e sem execução anon. RPC antiga sem clínica revogada para clientes. Pacientes/vínculos/grants continuam vazios.",
       "next": "Contas QA ainda não comprovadas no Auth; domínio do paciente mantido conforme confirmação do proprietário. Vínculos/grants exigem IDs e autorização específicos. Commit/push do código validado agora autorizado; sem ativação de hosts/endpoints ou aplicação de 013.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2314,7 +2544,9 @@
       "status": "done",
       "done": "Codex preparou SQL 013 local para propostas append-only separadas das metas vigentes, com clínica/paciente/autor/horário, RPC de médico verificado com read/create e reenvio idempotente. Paciente/ADM global negados; rascunho não ativa elegibilidade nem prescrição. Três testes PostgreSQL aprovados. Contrato, serviço e fronteira HTTP locais exigem médico/grants, corpo limitado, entrada estrita e recibo do mesmo tenant/paciente/autor/request. Doze testes servidor/SQL e quinze servidor/HTTP passaram em execuções separadas; tipos/lint do serviço aprovados. Revisão final separa create de write e recusa write como substituto de criação. Vinte testes de rascunhos e regressão completa 567 testes/71 arquivos aprovados; tipos/lint aprovados.",
       "next": "Conectar transporte/formulário e revisão profissional. Commit/push do lote validado agora autorizados; SQL 013 permanece local. Cadastro QA pendente, mantendo paciente no domínio confirmado pelo proprietário; sem concessões ou ativação clínica presumidas.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2324,7 +2556,9 @@
       "status": "done",
       "done": "Codex revisou o lote de Jornada, PRD/status e PWA preservando design/autorias. Regressão final 567 testes/71 arquivos e tipos/lint aprovados; sete avisos históricos de Fast Refresh. Staging explícito, sem incluir alterações alheias. Permissão create separada de write nos rascunhos.",
       "next": "Commit 6e5d9b1 enviado para main e recebido pelo Lovable. Preview /staus conferido com PRD v0.11.3, data 14/10/2026 e 62 entregas. Prosseguir com transporte/formulário de rascunhos e homologação clínica; Cloud 013 e vínculos clínicos ainda pendentes. Sem publicação de produção.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
@@ -2334,12 +2568,16 @@
       "status": "done",
       "done": "Codex implementou cliente HTTP local com sessão fresca, prazo limitado, recibo estrito por clínica/paciente/solicitação, rejeição de estado ativo e reenvio idempotente da mesma entrada após resposta perdida. Dez testes direcionados aprovados.",
       "next": "Implementar formulário e composição médica autorizada. Endpoint não montado e SQL 013 somente local; não há ativação de metas nem prescrição.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": []
     },
     {
       "requirements": [],
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "id": "D64",
       "done": "Codex implementou formulário com áreas não prescritivas e frequência sugerida, transporte autenticado e confirmação apenas por recibo validado. Bloqueia duplo envio, mantém proposta e identificador após incerteza, rejeita paciente divergente e ignora resposta após troca de contexto. Cinco testes de interação aprovados.",
       "parent": "8.10",
@@ -2350,7 +2588,9 @@
     {
       "done": "Codex conectou a fronteira HTTP ao resolvedor de host/sessão médica e ao adaptador RPC da mesma sessão. Clínica derivada no servidor, host PWA recusado antes da sessão, corpo sem tenant enviado pelo navegador e grants read/create exigidos. Dez testes de composição e adaptador aprovados.",
       "requirements": [],
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "next": "Homologar SQL 013 e fluxo médico em ambiente autorizado; composição segue não montada. Validar contas QA e vínculos específicos antes de acesso clínico.",
       "parent": "8.10",
       "status": "done",
@@ -2358,7 +2598,9 @@
       "id": "D65"
     },
     {
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Codex validou cliente, host, sessão, HTTP, adaptador RPC e PostgreSQL local: resposta perdida após commit seguida de reenvio mantém um único rascunho; revogação de create impede replay e preserva histórico. Cinco testes SQL/integração aprovados. Revisão 013 documenta dependências, RLS, privilégios e preflight.",
       "requirements": [],
@@ -2372,7 +2614,9 @@
       "parent": "8.10",
       "status": "done",
       "done": "Codex completou o ciclo local do formulário: iniciar outra proposta somente após recibo confirmado, gerar novo identificador e manter reenvio da solicitação original em caso de incerteza. Sete testes de interação aprovados. Regressão completa final: 589 testes em 74 arquivos; tipos e lint aprovados.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "id": "D67",
       "title": "Jornada: novas propostas após confirmação",
       "requirements": []
@@ -2380,7 +2624,9 @@
     {
       "parent": "8.10",
       "next": "Homologar contas QA e obter aprovação de vínculos específicos antes de ativar fluxo clínico. Endpoints e formulário ainda não montados; não houve DNS ou Publish. Esta entrega substitui a pendência de aplicação 013 nos registros anteriores.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "done": "Codex aplicou SQL 013 após autorização específica e preflight: objetos ausentes, cinco tabelas dependentes, Auth/guard e chave paciente prontos. Pós-verificação confirmou tabela vazia, RLS, política SELECT, escrita direta negada, anon sem leitura/execução, RPC SECURITY DEFINER com search_path vazio e corpo igual à fonte revisada. Vínculos/pacientes/grants permanecem zero.",
       "requirements": [],
       "id": "D68",
@@ -2390,7 +2636,9 @@
     {
       "parent": "8.10",
       "next": "Implementar o motor de Escudos e regressão controlada de 7 dias (VJE-5), biblioteca central de artes de Escudos (VJE-4) e tela PWA Meus Escudos (VJE-6). Metodologia e fórmula de VITALIDADE permanecem pendentes de validação regulatória/clínica.",
-      "authors": ["Antigravity"],
+      "authors": [
+        "Antigravity"
+      ],
       "done": "Antigravity implementou o motor determinístico da JORNADA (PRD v0.11.3 §11.4): normalização diária de 0 a 100 pontos baseada em metas elegíveis; suporte a clientes sem dispositivos alcançando 100 pontos; ausência de bônus automático por posse/sincronização de equipamentos; metas pausadas por médico ou sem prescrição retiradas do denominador; tratamento estrito de dia não avaliável (score null); de-duplicação idempotente por sourceEventId e anti-duplicação de eventos manual+dispositivo; isolamento multiempresa e multi-paciente. 15 novos testes unitários e de integração aprovados (605 testes no total).",
       "requirements": [],
       "id": "D69",
@@ -2400,7 +2648,9 @@
     {
       "parent": "8.10",
       "next": "Implementar a biblioteca central de artes de Escudos no Super ADM (VJE-4) e a tela PWA Meus Escudos (VJE-6). Metodologia e fórmula de VITALIDADE permanecem pendentes de validação regulatória/clínica.",
-      "authors": ["Antigravity"],
+      "authors": [
+        "Antigravity"
+      ],
       "done": "Antigravity implementou o motor determinístico de Escudos e regressão controlada (PRD v0.11.3 §11.5, VJE-5): classificação dos 5 Escudos (Origem 0–29, Ritmo 30–54, Avanço 55–74, Equilíbrio 75–89, Plenitude 90–100); média móvel dos últimos 7 dias avaliáveis sem preencher dias ausentes com zero e excluindo dias não avaliáveis (not_evaluable/pausas); tratamento de histórico insuficiente com estado provisório; promoção imediata ao alcançar média requerida; regra de tolerância que exige 3 avaliações consecutivas desfavoráveis antes da regressão (1 ou 2 dias ruins preservam o escudo ativo); histórico permanente inviolável (highestShieldEarned nunca regride); de-duplicação idempotente de eventos de conquista; isolamento estrito multiempresa e multi-paciente. 16 novos testes unitários e de integração aprovados (621 testes no total do projeto).",
       "requirements": [],
       "id": "D70",
@@ -2410,7 +2660,9 @@
     {
       "parent": "8.10",
       "next": "Aguardar autorização da coordenação para aplicação da migração 014 no Lovable Cloud. Implementar a biblioteca central de artes de Escudos no Super ADM (VJE-4) e a tela PWA Meus Escudos (VJE-6). Metodologia e fórmula de VITALIDADE permanecem pendentes de validação regulatória/clínica.",
-      "authors": ["Antigravity"],
+      "authors": [
+        "Antigravity"
+      ],
       "done": "Antigravity implementou a camada de persistência local, integridade histórica e migração 014 de Escudos (PRD v0.11.3 §11.5, VJE-5): migração local 014_journey_shields.sql com tabela de estado por cliente/clínica (tm_patient_shield_states), ledger permanente imutável de histórico de conquistas (tm_shield_history_events), políticas RLS isolando dados entre clínicas e clientes, RPC atômica tm_save_patient_shield_transition e consulta consolidada tm_get_patient_shield_overview. Correções no motor: identificadores determinísticos RFC 4122 v5 baseados em chave de idempotência e proteção para que o estado Origem provisório sem registros não polua o histórico permanente. Camada de serviço ShieldService e repositório com controle de concorrência e idempotência. 14 novos testes dedicados aprovados com PGlite e RLS (total de 635 testes aprovados no projeto). Migração 014 validada localmente; aplicação remota no Cloud permanece pendente.",
       "requirements": [],
       "id": "D71",
@@ -2420,7 +2672,9 @@
     {
       "parent": "8.10",
       "next": "Aguardar autorização da coordenação para aplicação da migração 014 no Lovable Cloud. Implementar a biblioteca central de artes de Escudos no Super ADM (VJE-4) e a tela PWA Meus Escudos (VJE-6). Metodologia e fórmula de VITALIDADE permanecem pendentes de validação regulatória/clínica.",
-      "authors": ["Antigravity"],
+      "authors": [
+        "Antigravity"
+      ],
       "done": "Antigravity auditou, corrigiu e consolidou a camada de persistência e segurança de Escudos (PRD v0.11.3 §11.5, Ciclo 004): 1) Proteção rigorosa contra fraudes de clientes na RPC tm_save_patient_shield_transition, barrando qualquer tentativa de usuários com papel de paciente forjarem pontuações, escudos ou histórico (apenas super_admin, service_role ou médicos verificados com grant específico de escrita); 2) Eliminação de race conditions na criação da primeira conquista e em atualizações simultâneas via pg_advisory_xact_lock por (clínica, paciente); 3) Proteção de integridade física no PostgreSQL garantindo que highest_shield_earned seja estritamente não-decrescente via tm_shield_rank; 4) Imutabilidade estrita do ledger histórico (tm_shield_history_events) com trigger tm_prevent_shield_history_mutation bloqueando UPDATE e DELETE; 5) Preparação de contratos enriquecidos para o PWA (PatientShieldOverview e ShieldProgressInfo) com cálculo de pontos restantes e percentual de avanço para o próximo escudo; 6) 13 novos testes automatizados de segurança e concorrência cobrindo todas as tentativas de fraude, violação multiempresa e integridade transacional (totalizando 648 testes aprovados no projeto, 78 arquivos). Migração 014 validada localmente; aplicação remota no Cloud, implantação funcional em produção e tela visual PWA permanecem pendentes.",
       "requirements": [],
       "id": "D72",
@@ -2430,7 +2684,9 @@
     {
       "parent": "8.10",
       "next": "Aguardar autorização da coordenação para aplicação da migração 014 no Lovable Cloud. Desenvolver a tela visual Meus Escudos no PWA (VJE-6). Conectar painel médico e concluir criação/revisão de metas. Metodologia e fórmula de VITALIDADE permanecem pendentes de validação regulatória/clínica.",
-      "authors": ["Antigravity"],
+      "authors": [
+        "Antigravity"
+      ],
       "done": "Antigravity implementou a Biblioteca Central de Artes dos 5 Escudos oficiais da JORNADA (PRD v0.11.3 §11.5 e §11.7, VJE-4, Ciclo 005): 1) Catálogo canônico com as 15 variações visuais exigidas (Origem, Ritmo, Avanço, Equilíbrio e Plenitude em variantes active, earned e locked) com cromia semântica oficial e metadados de acessibilidade; 2) Governança estrita PlugPix no Super ADM: clínicas White Label aplicam temas cromáticos apenas à sua interface, sem capacidade de alterar a identidade semântica, classificação, artes ou critérios de conquista dos Escudos; 3) Sanitizador SVG rigoroso com bloqueio de scripts (<script>, handlers on*), elementos ativos (<foreignObject>, <embed>, <object>), URIs perigosas (javascript:) e entidades XML externas (XXE), limite de 256 KB e cálculo de hash SHA-256; 4) Painel administrativo integrado no Super ADM (/super-admin/escudos) com visualização em grid/claro/escuro, upload/substituição de artes, versionamento semântico (SemVer) e auditoria completa com histórico e rollback de versões; 5) Camada de serviço ShieldArtService para leitura segura e desacoplada dos ativos publicados pelo futuro PWA; 6) 23 novos testes automatizados unitários, de segurança, sanitização, versionamento e RBAC (totalizando 671 testes aprovados no projeto, 79 arquivos, tsc, eslint e build 100% validados). Migração 014 validada localmente; aplicação remota no Cloud e tela Meus Escudos no PWA permanecem pendentes.",
       "requirements": [],
       "id": "D73",
@@ -2440,7 +2696,9 @@
     {
       "parent": "8.10",
       "next": "Aguardar autorização humana para execução do plano de commits e push ao GitHub. Aguardar autorização para aplicação das migrações no Lovable Cloud e aprovação das artes pelo proprietário. Implementar a tela visual Meus Escudos no PWA (VJE-6). Conectar painel médico e concluir criação/revisão de metas. Metodologia e fórmula de VITALIDADE permanecem pendentes de validação regulatória/clínica.",
-      "authors": ["Antigravity"],
+      "authors": [
+        "Antigravity"
+      ],
       "done": "Antigravity concluiu a consolidação técnica e auditoria de segurança (Ciclo 006, D74): 1) Inventário completo do Git separando 26 arquivos modificados e 141 itens untracked entre histórico de trabalho do Codex e entregas D69 a D73, sem exposição de credenciais/segredos; 2) Auditoria de integridade comprovando que todos os módulos de D69 (motor Jornada), D70 (motor Escudos), D71 (persistência local), D72 (segurança contra fraudes) e D73 (artes de Escudos) estão 100% íntegros e funcionais (81 testes dedicados aprovados); 3) Auditoria gráfica classificando formalmente todas as 15 variações de Escudos como propostas visuais aguardando aprovação humana da PlugPix (PRD §11.1, §11.5 e §11.7); 4) Auditoria de segurança constatando que a biblioteca administrativa opera com validação em memória/localStorage com sanitização rigorosa anti-XSS e hash SHA-256 no cliente, com persistência remota em Bucket de Storage e tabelas RLS Cloud mapeadas e prontas para conexão; 5) Elaboração do plano seguro de checkpoint particionado em commits lógicos para aprovação prévia; 6) 673 testes automatizados aprovados no projeto (79 arquivos), com TypeScript, ESLint e build de produção 100% validados.",
       "requirements": [],
       "id": "D74",
@@ -2448,7 +2706,9 @@
       "title": "Jornada: consolidação Git, auditoria da Biblioteca de Escudos e preparação PWA (Ciclo 006)"
     },
     {
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": [],
       "next": "Ampliar testes de histórico/regressão, conferir layout no navegador e conectar leitura autorizada. Migração 014 não aplicada. Checkpoint remoto preservado; main intacta e preview ainda precisa de decisão de sincronização.",
       "title": "PWA: tela inicial Meus Escudos",
@@ -2459,7 +2719,9 @@
     },
     {
       "done": "Codex ampliou Meus Escudos com progresso acessível para próximo nível, oculto em estado provisório, e reconhecimento de reconquista. Sete testes cobrem histórico após regressão, fuso America/Bahia, escopo divergente na raiz/estado/eventos e ausência de VITALIDADE inventada. TypeScript/lint aprovados. Rota vazia homologada no navegador local com rodapé presente.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "requirements": [],
       "next": "Conectar consulta autorizada e homologar cenários preenchidos/móveis. Artes aguardam aprovação; migração 014 local, sem acesso clínico concedido. Preview Lovable não confirmado para checkpoint.",
@@ -2474,7 +2736,9 @@
       "id": "D77",
       "next": "Revisar fronteira servidor antes de conectar ShieldService; contexto opcional local não comprova autorização. 014 ainda não aplicada no Cloud; revisão e autorização específicas pendentes. Preserve artes e motor como candidatos em homologação.",
       "requirements": [],
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "title": "Escudos: corrigido acesso clínico implícito do Super ADM"
     },
     {
@@ -2483,7 +2747,9 @@
       "requirements": [],
       "parent": "8.10",
       "next": "Conectar host/sessão e adaptador da RPC 014; função não montada. Mapper PostgreSQL e cliente PWA ainda pendentes. Guard genérico de autorização permanece fechado para novo recurso; sem grants ou dados reais criados.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "title": "Escudos: leitura própria protegida no servidor",
       "id": "D78"
     },
@@ -2492,7 +2758,9 @@
       "requirements": [],
       "parent": "8.10",
       "id": "D79",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "title": "Escudos: fronteira HTTP própria no PWA",
       "next": "Implementar mapper RPC e transporte browser; composição ainda não montada. 014 não aplicada no Cloud e homologação remota pendente; nenhuma permissão real concedida.",
       "status": "done"
@@ -2500,7 +2768,9 @@
     {
       "parent": "8.10",
       "status": "done",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "done": "Codex implementou cliente GET sem query de identidade, com bearer fresco, no-store/sem cookies, recusa de redirecionamento e prazo 20s incluindo sessão/rede/corpo. Valida raiz/estado/histórico por tenant e paciente. Composição PWA exibe carregamento/falha/retry, nega consulta por padrão e descarta respostas antigas após revogação/contexto. Oito testes cliente/UI aprovados; tipos/lint dos componentes aprovados.",
       "id": "D80",
       "next": "Conectar mapper SQL/RPC e ambiente autenticado antes de montar na rota. 014 permanece local. Dados reais e preview Lovable ainda não homologados para checkpoint; nenhuma permissão clínica criada.",
@@ -2515,11 +2785,15 @@
       "requirements": [],
       "next": "Testar integração completa com PostgreSQL 014 e fronteira HTTP/PWA. 014 ainda local e endpoints não montados; permissões e hosts reais pendentes de homologação.",
       "title": "Escudos: adaptador protegido da RPC de leitura",
-      "authors": ["Codex"]
+      "authors": [
+        "Codex"
+      ]
     },
     {
       "next": "Revisar 014 para homologação Cloud, consolidar regressão e conectar ambiente autenticado real. Auth/registro de domínio são simulados nos testes locais, não comprovação remota. Não há endpoint ativo nem concessões clínicas.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "parent": "8.10",
       "requirements": [],
       "title": "Escudos: integração completa de leitura PostgreSQL",
@@ -2531,7 +2805,9 @@
       "parent": "8.10",
       "requirements": [],
       "done": "Codex adicionou FOR SHARE de vínculo/grant médico à transição PostgreSQL local, mantendo autorização durante a transação. Teste comprova que revogar write recusa a gravação sem modificar histórico. Trinta testes segurança/persistência passaram. Revisão 014 documenta efeitos, dependências, riscos, preflight e pós-verificação.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "id": "D83",
       "next": "Aguardar autorização específica de 014 no Cloud. Continuar homologação local e regressão; não ativar cálculo/método clínico ou endpoints de gravação. main permanece intacta.",
       "title": "Escudos: bloqueios de autorização e revisão 014",
@@ -2542,7 +2818,9 @@
       "next": "Concluir revalidação e repetir regressão completa após correção do catálogo. 014 aguarda autorização; main intacta e checkpoint sem preview confirmado.",
       "done": "Codex restringiu médias/valores arredondados de Escudos a 0–100 no contrato e acrescentou rejeição de respostas RPC fora dos limites. Regressão ampla executou 712 testes: 711 passaram e revelou registro ausente app/escudos no catálogo de módulos; registro corrigido preservando menu e rota. Tipos/lint/build anteriores aprovados. Vinte testes direcionados de menu/tela/RPC aprovados após correção, sem alegar regressão integral aprovada.",
       "status": "done",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "title": "Escudos: limites de pontuação e integração do menu",
       "requirements": [],
       "id": "D84"
@@ -2550,7 +2828,9 @@
     {
       "status": "done",
       "requirements": [],
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "title": "Escudos: regressão consolidada e PWA móvel",
       "parent": "8.10",
       "next": "Homologar visualmente cenários preenchidos, aplicar 014 somente após aprovação e definir sincronização do preview preservando a orientação de main intacta. Testes locais não concluem requisitos produtivos do PRD. Atualização: lote até 538d794 integrado à main por autorização humana específica e preview /staus confirmado com 85 entregas. D86 permanece no checkpoint.",
@@ -2562,7 +2842,9 @@
       "done": "Codex corrigiu repositório local que gravava estado antes de validar o evento: ambos os contratos e escopos são conferidos antes de qualquer mutação. Evento inválido preserva snapshot/ledger e libera lock; estado/evento estrangeiro não contaminam a chave clínica/paciente. Dezessete testes de atomicidade/persistência aprovados; tipos/lint aprovados.",
       "title": "Escudos: atomicidade e escopo da persistência local",
       "status": "done",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "parent": "8.10",
       "id": "D86",
       "next": "014 e integração main permanecem aguardando decisões humanas; nenhuma alteração no Cloud nesta etapa."
@@ -2572,13 +2854,17 @@
       "requirements": [],
       "id": "D87",
       "next": "D86/D87 continuam no checkpoint; main contém lote autorizado até D85. 014 segue pendente de autorização. Restauração local não é backup Cloud produtivo nem substitui política de retenção do PRD.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "done": "Codex substituiu importação de snapshot sem validação por restauração atômica com contratos estritos, chaves clínicas coerentes, estado obrigatório para histórico, eventos únicos e idempotência íntegra. Snapshot inválido preserva dados anteriores; restauração recusa locks ativos. Vinte e quatro testes atomicidade/persistência passaram; dez testes direcionados finais aprovados após recusar chaves repetidas.",
       "status": "done",
       "title": "Escudos: restauração validada do histórico local"
     },
     {
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "done": "Codex protegeu idempotência local: evento existente com mesma identidade e conteúdo histórico alterado é recusado antes de modificar o estado. Horário técnico de reprocessamento não causa conflito; primeiro registro permanece preservado. Primeiro ensaio revelou esse detalhe no teste concorrente e foi corrigido; 41 testes finais de atomicidade/persistência/segurança passaram.",
       "next": "D86–D88 continuam apenas no checkpoint. Homologar leitura real após decisões Cloud/hosts/permissões; main segue no lote D85 autorizado. Nenhum cálculo clínico produtivo ativado.",
       "requirements": [],
@@ -2593,7 +2879,9 @@
       "requirements": [],
       "parent": "8.10",
       "id": "D89",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "done": "Codex adicionou link Meus Escudos no painel Mais recursos de cuidado, reutilizando classes e ícone existentes, sem alterar score demonstrativo. Quatorze testes da página inicial aprovados; navegação real no navegador local abriu /app/escudos pelo link e manteve rodapé. Tipos/lint aprovados.",
       "status": "done"
     },
@@ -2602,14 +2890,18 @@
       "requirements": [],
       "id": "D90",
       "done": "Codex adicionou CHECKs de pontuação 0–100 ao estado e histórico na migração 014 local, preservando NULL para ausência de cálculo. Testes de gravação autorizada com média/arredondamento fora do intervalo comprovam recusa e ausência de mutação parcial. Trinta e quatro testes segurança/persistência passaram.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "title": "Escudos: limites 0–100 também no PostgreSQL",
       "status": "done",
       "next": "014 permanece não aplicada no Cloud, aguardando autorização. Regras numéricas de nível/metodologia não alteradas. D86–D90 continuam no checkpoint; main no lote D85 autorizado."
     },
     {
       "title": "Identidade visual: distinguir paciente e médico da gestão",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "id": "D91",
       "requirements": [],
       "status": "done",
@@ -2623,13 +2915,17 @@
       "parent": "4",
       "title": "Escudos: política central de leitura por perfil",
       "id": "D92",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": [],
       "done": "Codex integrou journey_shields à política central para leitura própria do paciente ou médico verificado com grant e metadados de vínculo ativo do paciente na mesma clínica. Admin e cargo global isolado não ganham acesso. Ações create/write/delete/manage são negadas na interface, mesmo com grant apresentado. Cinquenta testes de autorização/host em cinco arquivos aprovados; tipos/lint válidos."
     },
     {
       "title": "Agenda: fundação local de disponibilidade médica",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "next": "Preparar persistência atômica e formulário, com revisão de políticas de agenda pendentes no PRD. Duração padrão, recorrência, cancelamento e quem agenda não foram inventados. Código somente local/checkpoint; sem SQL Cloud ou acesso clínico concedido.",
       "status": "done",
       "requirements": [],
@@ -2642,7 +2938,9 @@
       "done": "Codex preparou migração 015 somente local com intervalos explícitos, RLS própria, vínculo médico verificado, grants agenda read/write, bloqueios de vínculo/grant e advisory por médico/clínica. RPC append-only revalida permissão antes de replay, recusa conteúdo alterado/sobreposição e aceita adjacência. Quatro testes PostgreSQL locais aprovados; Super ADM e outra clínica negados.",
       "next": "Conectar serviço/HTTP/formulário e testar concorrência real em conexões independentes antes de operação. 015 não aplicada no Cloud. Disponibilidade não é consulta/reserva; políticas pendentes do PRD e conflito entre clínicas não foram decididos.",
       "title": "Agenda: persistência local de disponibilidade própria",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "id": "D94",
       "parent": "3.5"
@@ -2652,7 +2950,9 @@
       "done": "Codex conectou disponibilidade própria a serviço com grant médico e RPC atômica, composição de domínio clinic_portal/sessão da mesma requisição, POST JSON limitado e respostas privadas/no-store. Identidade não vem do corpo. Recibo valida clínica/médico/solicitação e instantes antes da confirmação; conflitos/negações SQL têm mensagens seguras. Dezessete testes de contratos/serviço/HTTP aprovados.",
       "next": "Integrar PostgreSQL local ponta a ponta, transporte/formulário e leitura da agenda. Endpoint não montado; 015 apenas local, sem reservas ou políticas pendentes inventadas. Cloud e integração pós-D85 continuam sob gates separados.",
       "requirements": [],
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "parent": "3.5",
       "id": "D95"
@@ -2660,7 +2960,9 @@
     {
       "status": "done",
       "parent": "3.5",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "done": "Codex implementou cliente com bearer fresco, prazo 20s e resposta estrita de clínica/médico/solicitação/intervalo, sem cache/cookies/redirecionamento. Integração cliente-host-sessão-HTTP-RPC-SQL local comprovou reenvio após resposta perdida sem duplicar horário. Vinte e dois testes de contratos/HTTP/SQL e seis do cliente aprovados; tipos/lint válidos.",
       "title": "Agenda: transporte autenticado e reenvio PostgreSQL",
       "next": "Implementar formulário e leitura paginada de disponibilidade, mantendo políticas pendentes explícitas. SQL 015 somente local; endpoint não montado e Auth/hosts simulados nos testes. D86–D96 apenas no checkpoint; main no lote D85 autorizado.",
@@ -2675,12 +2977,16 @@
       "title": "Agenda: formulário com fuso explícito e reenvio seguro",
       "done": "Codex criou formulário reutilizável de disponibilidade com fuso da clínica explícito, validação de datas e rejeição de horários inexistentes ou ambíguos. Reenvio conserva a mesma solicitação após resultado incerto; troca de médico descarta resposta tardia. Quatro testes aprovados, TypeScript e lint válidos.",
       "requirements": [],
-      "authors": ["Codex"]
+      "authors": [
+        "Codex"
+      ]
     },
     {
       "done": "Codex atualizou o teste de fallback e recuperação de logo para os textos acessíveis que identificam cada clínica, introduzidos na D91. Os onze testes de personalização passaram após a correção. Nenhum componente, identidade ou design foi alterado nesta etapa.",
       "requirements": [],
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "title": "Personalização: regressão de identificação acessível da clínica",
       "next": "Concluir regressão completa e compilação antes de registrar aprovação geral do checkpoint. Integração na main continua limitada à autorização D85.",
@@ -2689,7 +2995,9 @@
     },
     {
       "next": "Revisar sanitização completa e persistência remota antes de considerar biblioteca produtiva. Catálogo continua demonstrativo/local; não houve publicação de arte, Cloud, DNS ou integração pós-D85 na main.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "done": "Codex removeu node:crypto e Buffer do sanitizador, preservando hashes SHA-256 das 15 artes com biblioteca compatível com navegador e bun.lock. Prévia e cards exibem SVG como imagem isolada em vez de HTML inserido. Vinte e nove testes de artes/runtime/prévias aprovados, TypeScript válido. Navegador local confirmou artes e prévia carregadas, sem salvar substituição.",
       "status": "done",
       "requirements": [],
@@ -2703,7 +3011,9 @@
       "next": "Validar contrato completo do catálogo armazenado e limites de persistência, sem tratar armazenamento local como backend ou autorização real. Históricos legados sem conteúdo não podem ser restaurados. Main no lote D85; mudanças posteriores somente no checkpoint.",
       "requirements": [],
       "id": "D100",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Codex corrigiu rollback que antes restaurava apenas hash/versão mantendo SVG recente. Novos snapshots guardam arte completa; todos os arquivos são validados antes da troca. Histórico antigo sem arquivo ou com hash divergente é recusado sem alteração parcial. Cópias isoladas impedem mutação externa do fallback em memória. Trinta e um testes de artes/runtime/rollback aprovados."
     },
@@ -2713,7 +3023,9 @@
       "parent": "11",
       "done": "Codex substituiu aceitação de JSON por contagem de 15 entradas por contrato estrito de campos, chaves, identidade Escudo/variante, datas, estados e hashes das artes atuais. Histórico tem estrutura validada e mantém compatibilidade com registros legados sem arquivos. Dados inválidos usam fallback sem apagar conteúdo salvo. Trinta e sete testes de contrato/artes/runtime/rollback aprovados.",
       "title": "Escudos: validar catálogo local antes de carregar",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": [],
       "id": "D101"
     },
@@ -2725,10 +3037,14 @@
       "title": "Escudos: falhas de salvamento preservam catálogo e edição",
       "done": "Codex removeu sucesso falso em erros de quota ou acesso ao armazenamento. Edição, publicação demonstrativa, rollback e reset só atualizam a memória após gravação bem-sucedida; falhas retornam erro e preservam o catálogo anterior. Modal mantém SVG e prévia após falha e permite tentar novamente. Quarenta testes de armazenamento/contrato/artes/rollback e três de modal/prévias aprovados.",
       "id": "D102",
-      "authors": ["Codex"]
+      "authors": [
+        "Codex"
+      ]
     },
     {
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "next": "Consolidar regressão do checkpoint e continuar requisitos pendentes de persistência remota e upload. Não foi inventada política de incremento de versões. Biblioteca ainda demonstrativa; main permanece D85.",
       "done": "Codex normalizou espaços na versão publicada localmente, bloqueou reutilização de identificadores históricos mesmo após rollback e recusou números SemVer com zeros iniciais. Histórico legado duplicado continua legível, mas rollback ambíguo retorna erro sem escolher arbitrariamente um registro. Trinta e nove testes de versões/persistência/artes/rollback aprovados.",
       "parent": "11",
@@ -2738,7 +3054,9 @@
       "status": "done"
     },
     {
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "done": "Codex criou consulta por período explícito com paginação por início/ID e limite técnico de 50 itens. Escopo deriva da sessão de médico verificado com agenda/read; escrita isolada não concede leitura. Serviço valida propriedade, janela, ordem, duplicatas e limite do retorno antes de expor a página. Vinte e sete testes de leitura e regressão de contratos/HTTP aprovados.",
       "title": "Agenda: contrato de leitura própria paginada",
       "parent": "3.5",
@@ -2750,7 +3068,9 @@
     {
       "requirements": [],
       "parent": "3.5",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "next": "Preparar fronteira HTTP e interface da leitura usando sessão e executor da mesma identidade. SQL 015 somente local; teste usa PGlite e Auth simulado. Não comprova homologação Cloud ou concorrência real. Main permanece D85.",
       "title": "Agenda: paginação SQL própria sob RLS local",
       "status": "done",
@@ -2761,7 +3081,9 @@
       "done": "Codex criou fábrica GET de leitura com domínio clinic_portal e sessão da mesma requisição. Query permite apenas período/limite/cursor, recusa chaves duplicadas ou identidade injetada e responde private/no-store com erros seguros. Integração HTTP-host-sessão-SQL local confirmou página própria e retorno vazio após revogação no banco. Dezesseis testes HTTP/SQL e vinte de HTTP/serviço aprovados.",
       "next": "Implementar transporte de navegador e interface paginada, com invalidação na troca de clínica/médico. Endpoint ainda não montado; Auth/host simulados e SQL 015 apenas local. Sem Cloud ou integração pós-D85 na main.",
       "status": "done",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "parent": "3.5",
       "id": "D106",
       "title": "Agenda: leitura HTTP privada vinculada ao domínio",
@@ -2772,7 +3094,9 @@
       "parent": "3.5",
       "next": "Compor com sessão operacional e homologar no navegador após aprovação da ativação do backend/rotas. Componentes ainda não montados; sem simular agenda real, consultas, Cloud ou integração pós-D85 na main.",
       "done": "Codex implementou cliente GET com bearer fresco, prazo de 20s, sem cookies/cache/redirecionamento e validação estrita de escopo, ordem, período e cursor. Lista reutilizável consulta período no fuso explícito da clínica, carrega páginas e descarta resposta após troca de contexto/permissão. Cinco testes novos de cliente e componente aprovados.",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "requirements": [],
       "title": "Agenda: transporte e lista paginada de disponibilidade",
       "id": "D107"
@@ -2781,7 +3105,9 @@
       "id": "D108",
       "title": "Agenda: integração segura da rota operacional e workspace de disponibilidade",
       "parent": "3.5",
-      "authors": ["Antigravity"],
+      "authors": [
+        "Antigravity"
+      ],
       "status": "done",
       "done": "Antigravity integrou o workspace de disponibilidade médica (/medico/agenda) aos componentes de formulário (D97) e listagem paginada (D107), com identificação explícita do fuso da clínica (America/Bahia) e bloqueio preventivo de dados fictícios. Criou a rota de API /api/agenda/availability vinculada aos manipuladores de runtime seguros de escrita e leitura, com autenticação obrigatória, controle de perfil médico e cabeçalhos privados. Dezesseis novos testes automatizados de interface e runtime aprovados.",
       "next": "Homologar a aplicação remota da migração 015 no Cloud sob autorização específica e conectar endpoints às rotas de produção para transição de estado operacional.",
@@ -2791,7 +3117,9 @@
       "id": "D109",
       "title": "Agenda: homologação técnica, segurança multiclínica e fuso horário IANA",
       "parent": "3.5",
-      "authors": ["Antigravity"],
+      "authors": [
+        "Antigravity"
+      ],
       "status": "done",
       "done": "Antigravity homologou a segurança técnica da Agenda Médica, auditando autenticação no servidor, autorização por perfil médico verificado e isolamento estrito multi-tenant (bloqueio entre clínicas e sessão revogada). Refatorou o tratamento de fusos horários eliminando padrões fixos arbitrários e implementando validação estrita de identificadores IANA com bloqueio preventivo de cadastro/consulta para clínicas sem fuso configurado. Confirmou o arquivo canônico único da migração 015 em database/migrations/015_doctor_availability.sql (sem divergências). Estabeleceu barreira preventiva no runtime do servidor (503 Service Unavailable) enquanto a infraestrutura remota aguarda autorização humana no Cloud. Vinte testes de interface e integração aprovados e 838 testes na suíte global.",
       "next": "Aguardar autorização humana para aplicação da migração 015 via Lovable Cloud SQL Editor, seguida de testes ponta a ponta com banco real e liberação da flag operacional.",
@@ -2801,7 +3129,9 @@
       "id": "D110",
       "title": "Clínicas: persistência oficial do fuso horário IANA e resolução confiável no servidor",
       "parent": "3.5",
-      "authors": ["Antigravity"],
+      "authors": [
+        "Antigravity"
+      ],
       "status": "done",
       "done": "Antigravity implementou e revisou a migração aditiva 016_clinic_time_zone.sql estendendo tm_clinics com time_zone nullable, trigger de auditoria administrativa e atualização da RPC tm_save_clinic com controle de revisão e validação canônica de fusos IANA contra pg_catalog.pg_timezone_names. A RPC foi blindada para preservar o fuso existente em atualizações com valores nulos ou omitidos e rejeitar identificadores inexistentes (como America/CidadeInexistente), homologada com 13 testes PGlite. Integrou o campo de Fuso horário oficial com seleção assistida e validação em tempo real na interface administrativa do Super ADM. Desenvolveu o resolvedor server-only createReliableClinicResolver e o endpoint /api/agenda/clinic com leitura autenticada direta do banco vinculada ao domínio verificado, rejeitando parâmetros arbitrários do cliente e bloqueando agendamento para clínicas sem fuso cadastrado. Bateria completa de testes específicos e suíte global aprovados com 866 testes.",
       "next": "Aguardar autorização humana para aplicação das migrações 015 e 016 no Lovable Cloud SQL Editor, seguida de testes ponta a ponta e transição da flag operacional da agenda médica.",
@@ -2811,7 +3141,9 @@
       "id": "D112",
       "title": "Agenda Médica: correção da resolução White Label e integração a tm_clinic_domains",
       "parent": "3.5",
-      "authors": ["Antigravity"],
+      "authors": [
+        "Antigravity"
+      ],
       "status": "done",
       "done": "Antigravity corrigiu a incompatibilidade no runtime da Agenda Médica, substituindo a referência incorreta a tm_domain_reservations pelo objeto oficial tm_clinic_domains definido na migração 006. Centralizou os provedores padrão defaultLookupClinicDomain e defaultLookupClinicRecord em clinic-host-context.server.ts, eliminando duplicações de consultas de catálogo e garantindo consistência entre a agenda e a resolução de fuso da clínica. Criou a suíte de testes clinic-domain-resolution.test.ts cobrindo a verificação DDL via PGlite, recusa de domínios em pending_verification (status único do schema atual), rejeição de domínios desconhecidos, clínicas inativas, usuários de outros tenants e preservação da barreira 503 com 876 testes aprovados em 109 arquivos.",
       "next": "Elaborar e aprovar a migração de ativação de domínios (transição de pending_verification para active com validação DNS/TLS), seguida da homologação no Lovable Cloud das migrações 014, 015 e 016 e testes ponta a ponta para ativação da Agenda Médica.",
@@ -2821,14 +3153,18 @@
       "done": "Codex revisou e consolidou D112 do Antigravity em 93c45de, confirmou 876 testes/109 arquivos, lint/tipos/build e enviou D108–D112 ao checkpoint. Criou plano mestre cobrindo 101 identificadores e adendos. Inspeção SQL somente leitura confirmou ausência de objetos 014/015 e time_zone/assinatura 016; domínios restritos a pending_verification. Lovable confirmado na main, não no checkpoint.",
       "requirements": [],
       "id": "D113",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "parent": "34",
       "title": "Retomada Codex: consolidação D112, plano mestre e inspeção Cloud",
       "next": "Implementar ciclo seguro de posse/DNS/TLS e ativação autorizada, com migração local revisada. Resolver leitura mínima de domínio para médico e leitor padrão da agenda ainda 503. Cloud 014–016, DNS, concessões clínicas e integração na main continuam gates separados; PRD não concluído.",
       "status": "done"
     },
     {
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "done": "Codex implementou desafio aleatório de 256 bits ligado a domínio/clínica/ambiente/revisão e validade explícita. Verificador DNS server-only exige TXT exato, não combina registros separados, revalida expiração e limita espera com erros seguros. Recibo não ativa domínio nem inclui token bruto. Regressão completa aprovada: 886 testes em 110 arquivos.",
       "parent": "2",
       "id": "D114",
@@ -2842,7 +3178,9 @@
       "requirements": [],
       "next": "Homologar compatibilidade via preview após integração revisada na main; 016 continua pendente e nenhum backend foi alterado. Persistir desafios DNS e avançar TLS/ativação auditada. Aplicação remota de 014–016 e liberação de agenda continuam gates separados.",
       "parent": "12.1",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "done": "Codex protegeu consulta de lista/detalhe contra coluna time_zone ausente: somente erro PostgreSQL de coluna inexistente repete a leitura com campos básicos, mantendo autorização e filtros. Escrita omite p_time_zone apenas quando não solicitado; fuso explícito não é descartado nem repetido após falha. Recibo sem o fuso pedido não confirma sucesso. Testes cobrem contratos anterior e posterior à 016. Regressão aprovada: 896 testes em 111 arquivos.",
       "status": "done",
       "id": "D115"
@@ -2851,7 +3189,9 @@
       "id": "D116",
       "title": "White Label: persistência local de emissão e rotação auditadas de desafios",
       "parent": "2",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Codex criou a migração local 017 com desafios vinculados à reserva e revisão, rotação transacional, token único, auditoria sem token e acesso restrito. Revisão antiga, entrada inválida e falha de inserção não alteram o estado; nenhum domínio é ativado. Nove testes novos e regressão completa: 905 testes em 112 arquivos, TypeScript, lint direcionado e build aprovados. Integrado localmente em develop; Cloud e preview não alterados.",
       "next": "Implementar leitura e adaptador runtime do desafio corrente, persistência confiável da observação DNS, TLS/roteamento e ativação autorizada. Revisar/aprovar aplicação remota da 017; a emissão ainda não possui endpoint ou interface. Preservar main até integração aprovada.",
@@ -2861,7 +3201,9 @@
       "id": "D117",
       "title": "White Label: leitura corrente e prova DNS persistida com consumo transacional",
       "parent": "2",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Codex implementou a migração local 018 e orquestrador server-only: leitura do desafio corrente, verificação TXT e gravação privada com consumo único. Rotação, expiração ou revogação durante DNS impedem a gravação; recibos divergentes e provas do navegador são recusados. Provas não incluem token bruto nem ativam domínios. Regressão aprovada: 916 testes em 113 arquivos, TypeScript, lint direcionado e build. Integrado localmente em develop; sem aplicação remota.",
       "next": "Definir identidade mínima do verificador e transporte seguro antes de qualquer grant/endpoint Cloud; implementar consulta administrativa do recibo já consumido, TLS/roteamento e ativação autorizada. Migrações 017/018 continuam propostas locais, DNS real e concorrência Cloud não homologados. Preview depende de integração aprovada na main.",
@@ -2871,7 +3213,9 @@
       "id": "D118",
       "title": "White Label: consulta de recibos DNS e transporte HTTPS com IP público fixado",
       "parent": "2",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Codex implementou a proposta local 019 para consultar recibos DNS já consumidos, distinguindo histórico e validade sem repetir DNS. Adaptador usa bearer/RLS existente. Sonda server-only filtra endereços IPv4/IPv6, fixa IP público, preserva Host/SNI e valida certificado; limita espera/cabeçalhos/corpo e rejeita redirects e respostas incompletas. É observação de transporte, sem confirmação de projeto, endpoint público ou ativação. Validação: 981 testes em 116 arquivos, TypeScript, lint direcionado e build aprovados.",
       "next": "Implementar desafio de roteamento assinado e vinculado ao host confiável do ingresso antes de persistir prova TLS/roteamento ou ativar domínio. Homologar APIs de rede no executor Cloud aprovado; 017–019 continuam locais. main/preview exige integração aprovada; não aplicar SQL, grants ou DNS automaticamente.",
@@ -2881,7 +3225,9 @@
       "id": "D119",
       "title": "White Label: prova assinada de roteamento no backend local",
       "parent": "2",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Codex concluiu e revisou a prova server-only Ed25519 vinculada a projeto, domínio, clínica, ambiente, revisão, nonce, DNS e validade. Cobertura de adulteração, rotação e revogação. Backend consolidado no commit local d204197 e integrado localmente em develop, preservando o frontend existente. Validação do conjunto: 1.040 testes em 119 arquivos, TypeScript, lint direcionado e build aprovados. Main, GitHub e Cloud não alterados.",
       "next": "Homologar ingresso, registro de chaves e transporte Cloud após revisão/autorização própria. Prova de assinatura não ativa domínio. Qualquer push ou integração na main exige autorização separada; frontend mais recente do Antigravity permanece em sua branch.",
@@ -2891,7 +3237,9 @@
       "id": "D120",
       "title": "White Label: persistência privada e consumo único em PostgreSQL local",
       "parent": "2",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Codex implementou a proposta LOCAL 020, registry privado com digest da chave pública, desafios, recibos e auditoria. Escrita reconfere operador, domínio, revisão, DNS e chave sob locks; consumo único e rollback transacional. Adaptador server-only exige writer privado injetado e valida todo retorno. 45 testes direcionados, incluindo 18 de persistência PGlite. Integrado localmente em develop com D119: 1.040 testes/119 arquivos, tipos, lint e build aprovados. SQL não aplicado no Cloud.",
       "next": "Provisionar identidade mínima e chaves somente após revisão; leitura privada entregue localmente pela D121; auditar administração de chaves. Testes em conexão PGlite serializada não comprovam concorrência remota ou TLS real. Push, main, publicação e aplicação SQL continuam fora desta autorização local.",
@@ -2901,7 +3249,9 @@
       "id": "D121",
       "title": "White Label: leitura privada de desafios atuais e recibos históricos",
       "parent": "2",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Codex implementou a proposta LOCAL 021 e adaptadores server-only de leitura. Desafio retorna somente se domínio, DNS e chave continuam atuais/válidos; recibos preservam snapshot histórico com isCurrent/isValid. RPCs sem grants de browser e ator administrativo persistido obrigatório. Testes usam o RPC real em PGlite: 65 testes direcionados aprovados em três arquivos (20 novos), tipos e lint aprovados. Código integrado localmente em develop; SQL não aplicado no Cloud. Validação integrada: 69 testes direcionados em quatro arquivos, TypeScript, lint e build aprovados.",
       "next": "Auditar administração de chaves e definir identidade mínima/provedor do worker. Homologar runtime, ingresso e egress antes de ativação/SSR. Estes testes não são nova execução da regressão geral histórica 1.040/119 da D120. Sem push, main, DNS, publicação ou SQL remoto.",
@@ -2911,7 +3261,9 @@
       "id": "D122",
       "title": "PWA do Cliente: VITALIDADE, JORNADA, Escudos e Registros Diários de Hábitos",
       "parent": "8.10",
-      "authors": ["Antigravity"],
+      "authors": [
+        "Antigravity"
+      ],
       "status": "done",
       "done": "Antigravity implementou a experiência diária integrada no PWA do cliente: card VITALIDADE com os 5 pilares do PRD §11.3 (sem nota numérica fictícia, em homologação clínica e modal explicativo de metodologia); card JORNADA & Escudos com escudo ativo (Ritmo), média da janela móvel de 7 dias avaliáveis, progresso para o próximo nível e regra oficial de regressão preservando conquistas anteriores; registros diários de hábitos (alimentação consciente, atividade física com duração/intensidade e confirmação de medicamentos prescritos) com autorrelato explícito; painel transparente de dispositivos de saúde (pulseira inteligente, balança de bioimpedância e anel inteligente) com status honesto (não configurada / homologação BLE) e sem simulação de dados vitais falsos, garantindo 100% de elegibilidade na JORNADA para clientes sem hardware. Suíte de testes validada: 1.084 testes aprovados em 122 arquivos (6 novos testes dedicados), TypeScript, ESLint e build aprovados.",
       "next": "Conectar o fluxo de sincronização de dispositivos via Web Bluetooth quando o firmware homologado estiver disponível e integrar os autorrelatos diários com os endpoints do Codex para persistência transacional.",
@@ -2921,7 +3273,9 @@
       "id": "D123",
       "title": "PWA: galeria de Escudos e histórico demonstrativo",
       "parent": "8.10",
-      "authors": ["Antigravity"],
+      "authors": [
+        "Antigravity"
+      ],
       "status": "done",
       "done": "Galeria canônica com cinco níveis, destaque e detalhes, preservando histórico demonstrativo. Implementação anterior consolidada sem refazer o design.",
       "next": "Homologar histórico real e dados autorizados; galeria demo não prova persistência produtiva.",
@@ -2931,7 +3285,9 @@
       "id": "D124",
       "title": "PWA: preparação para dados reais e estados de Jornada",
       "parent": "8.10",
-      "authors": ["Antigravity"],
+      "authors": [
+        "Antigravity"
+      ],
       "status": "done",
       "done": "Preparação de consumo HTTP, estados de carregamento, insuficiência, provisório e erro; score fictício bloqueado em contas reais. Histórico Git preservado na consolidação.",
       "next": "Conectar contexto paciente/tenant derivado do servidor e persistência real; callbacks foram complementados pelo Codex durante consolidação.",
@@ -2941,7 +3297,9 @@
       "id": "D124-BACKEND",
       "title": "White Label: revogação privada auditada de chaves",
       "parent": "2",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Proposta local 022, revisão otimista, revogação/auditoria atômicas e recibos históricos preservados. Não reativa chave.",
       "next": "Aplicação Cloud e identidade mínima do worker exigem revisão/autorização próprias.",
@@ -2951,7 +3309,9 @@
       "id": "D125-AUTH",
       "title": "PWA: falha Auth não habilita demonstração",
       "parent": "3.1",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Estado Auth desconhecido mantém modo restrito. Consolidação também impede lookup antigo de sobrescrever login/logout posterior e retorno após desmontagem.",
       "next": "Homologar contas/hosts reais; distinto da D125 operacional de hábitos solicitada na retomada.",
@@ -2961,7 +3321,9 @@
       "id": "B023",
       "title": "Backend: consulta privada da auditoria de chaves",
       "parent": "2",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Proposta local 023: metadados de revogação com paginação estável, escopo projeto/chave e autorização persistida.",
       "next": "Sem endpoint/Cloud/grants; integrar ao futuro fluxo administrativo autorizado.",
@@ -2971,7 +3333,9 @@
       "id": "B024",
       "title": "Backend: inventário privado de metadados de chaves",
       "parent": "2",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Proposta local 024: inventário paginado por projeto, revisão/validade/revogação, sem material privado. Índice local para auditoria.",
       "next": "Snapshot não autoriza uso/reativação; provisionamento e worker continuam pendentes.",
@@ -2981,7 +3345,9 @@
       "id": "B025",
       "title": "Backend: ativação transacional local vinculada a provas",
       "parent": "2",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Proposta local 025: exige prova persistida atual, clínica ativa, chave válida, revisão esperada e auditoria atômica. Nenhum domínio real ativado.",
       "next": "Resolver runtime deve revalidar validade/estado; suspensão, retirada e Cloud não concluídos.",
@@ -2991,7 +3357,9 @@
       "id": "D126",
       "title": "Consolidação integral Codex e preservação do frontend",
       "parent": "1",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Históricos de ambos os agentes preservados por merges não destrutivos; handoff final incorporado e governança atualizada. Validação consolidada: 1.159 testes/128 arquivos, TypeScript, build e lint global sem erros (sete avisos).",
       "next": "D125 operacional em implementação: rotas/runtime, contexto paciente próprio, metas e persistência; main/preview e SQL remoto fora deste lote.",
@@ -3001,7 +3369,9 @@
       "id": "D125-CONTEXT",
       "title": "Jornada: contexto próprio de paciente — parte 1 local",
       "parent": "8.10",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Schema, cliente e handler composto derivam clinicId/patientId do host e vínculo verificados; não usam Auth userId como paciente nem aceitam tenant na query. Cinco testes novos; dez direcionados com fluxo SQL de autorrelato/handler de Escudos, TypeScript e lint aprovados.",
       "next": "D125 operacional permanece parcial: falta provedor runtime/lookup mínimo, rotas registradas, metas e integração real do frontend. Sem Cloud, grants ou domínio ativado.",
@@ -3011,7 +3381,9 @@
       "id": "D125-RUNTIME",
       "title": "Jornada: rotas same-bearer e galeria com contexto próprio — parte 2",
       "parent": "8.10",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "GET contexto/Escudos e POST autorrelato registrados, reutilizando Auth/RLS e handlers existentes. Proposta local 026 resolve somente host próprio com provas atuais. Galeria usa clinicId/patientId do servidor, sem ID Auth como paciente. Regressão consolidada: 1.175 testes/131 arquivos, TypeScript, lint direcionado e build aprovados; galeria e rodapé conferidos no navegador local.",
       "next": "D125 operacional permanece parcial: leitura própria de metas/eventos, formulários de hábitos e homologação Cloud. Migração 014 e cadeia White Label não aplicadas por este lote; sem grants, DNS, main ou Publish.",
@@ -3021,7 +3393,9 @@
       "id": "D125-HISTORY",
       "title": "Jornada: histórico próprio paginado de autorrelatos — parte 3",
       "parent": "8.10",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "GET /api/journey/self-reports, cliente e proposta local 027 recuperam eventos do próprio paciente com cursor validado no tenant. Teste SQL integrado confirma gravar, reenviar sem duplicar e reler; microssegundos/empates preservados. 49 testes direcionados aprovados, tipos/lint/build válidos. Não é nova execução da regressão global 1.175 da parte 2.",
       "next": "Concluir leitura de metas próprias elegíveis e UI real de registro/histórico; 027 não aplicada no Cloud. Preview autorizado permanece em 1ec288b, com 131 entregas; esta parte posterior exige nova integração aprovada na main.",
@@ -3031,7 +3405,9 @@
       "id": "D125-GOALS",
       "title": "Jornada: consulta própria de metas — parte 4",
       "parent": "8.10",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "GET /api/journey/own-goals, cliente estrito e proposta local 028 consultam somente metas do paciente vinculado ao host/sessão. Paginação limitada, grant de leitura e cursor próprios; estados clínicos não são tratados como autorização de escrita. 61 testes direcionados aprovados, TypeScript/lint/build válidos.",
       "next": "D125 segue parcial: integrar formulários reais e histórico, testar consentimento/troca de sessão e homologar Cloud. SQL 028 apenas local; main/preview permanecem em 1ec288b. Esta entrega está nas ramificações de desenvolvimento.",
@@ -3041,7 +3417,9 @@
       "id": "D125-RECORDS",
       "title": "Jornada: painel autenticado de metas e autorrelatos — parte 5",
       "parent": "8.10",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Painel somente de leitura montado em /app/escudos após contexto próprio verificado, com metas, histórico confirmado, paginação, vazio, retry e descarte de respostas de sessões anteriores. Preserva demo e componentes visuais. 27 testes de UI/Auth aprovados, tipos/lint/build válidos; demo conferida no navegador local.",
       "next": "Conectar formulários reais com participação/autorização e revalidar histórico após registro. Homologação Cloud pendente; evidência local demonstra preservação visual, não dados clínicos reais. Main/preview permanecem em 1ec288b; implementação em develop.",
@@ -3051,7 +3429,9 @@
       "id": "D125-HABITS",
       "title": "Jornada: participação auditada e formulários de autorrelato — parte 6",
       "parent": "8.10",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Rotas GET/PUT de participação e GET de disponibilidade conectadas ao mesmo bearer. Controle existente montado no paciente real; formulários exigem confirmação, meta elegível suportada, vigência e participação/grant revalidados. Reenvio mantém ID/horário e confirmações atualizam histórico sem corrida com paginação antiga. Regressão global: 1.204 testes/136 arquivos aprovados, build válido; a confirmação prematura de TypeScript foi corrigida e validada na parte 7, lint global sem erros e sete avisos históricos.",
       "next": "Homologar cadeia Cloud/host/vínculos com autorização própria; continuar dados estruturados, prescrições, calendário e apuração diária. Não há outbox após recarga nem cálculo VITALIDADE. 7c1551b não deve ser integrado isoladamente: utilizar lote corrigido posterior com autorização específica; main/preview continuam em 1ec288b; SQL remoto não aplicado.",
@@ -3061,7 +3441,9 @@
       "id": "D125-REVALIDATION",
       "title": "Jornada: disponibilidade automática e correção estrita de tipos — parte 7",
       "parent": "8.10",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Gravação da participação bloqueia novos envios e reconsulta disponibilidade ao terminar, inclusive em resposta incerta. Reenvio de autorrelato preserva ID/horário. Propriedades opcionais ausentes são omitidas, sem relaxar tsconfig. TypeScript confirmado com saída zero, lint direcionado/build aprovados e 17 testes direcionados em quatro arquivos. A regressão global 1.204/136 pertence à parte 6 anterior.",
       "next": "Homologação Cloud/host/grants e dados clínicos estruturados continuam pendentes. Pedido anterior de preview 7c1551b retirado após revisão de tipos; utilizar somente versão corrigida aprovada. Nenhuma alteração SQL remota, DNS, grants, main ou Publish.",
@@ -3071,7 +3453,9 @@
       "id": "D125-RECOVERY",
       "title": "Jornada: conferir envio incerto no histórico — parte 8",
       "parent": "8.10",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Formulário confere até 100 eventos recentes próprios sem repetir POST. Confirma somente fonte/meta/instante correspondentes, inclusive após pausa; ausência permanece inconclusiva. Mantém ID de reenvio e detecta conflito temporal sem truncar precisão. 20 testes direcionados/4 arquivos, TypeScript com saída zero, lint direcionado e build aprovados.",
       "next": "Sem outbox persistente após recarga nem busca exaustiva do ledger. Homologação real, dados estruturados, calendário/prescrição e apuração diária permanecem pendentes. Versão proposta para preview d823544 não inclui automaticamente esta parte posterior; sem SQL/grants/DNS/main/Publish.",
@@ -3081,7 +3465,9 @@
       "id": "D125-EXACT-RECOVERY",
       "title": "Jornada: recuperação pelo identificador exato — parte 9",
       "parent": "8.10",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "GET /api/journey/self-report-status e proposta local 029 recuperam o próprio evento pela chave única existente, sem limite da página recente. Host/sessão/grant de leitura revalidados, DTO mínimo e nenhum POST extra. SQL local confirma evento fora dos 100 recentes e recusa acesso revogado/anon; 61 testes direcionados, TypeScript/lint/build aprovados.",
       "next": "029 não aplicada no Cloud; cadeia de host, migrações e vínculos reais exigem autorização/homologação próprias. Continua sem outbox após recarga e sem pontuação/VITALIDADE. Esta parte substitui a limitação de 100 eventos da parte 8; main/preview continuam na versão autorizada anterior.",
@@ -3091,7 +3477,9 @@
       "id": "BLOG-DRAFTS",
       "title": "Blog central: rascunhos editoriais protegidos — etapa 1",
       "parent": "15",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Nova frente PRD §15: editor preserva demonstração/identidade e só confirma salvamento por recibo do servidor. SQL local 030 guarda revisão e versões/ator; somente Super ADM ativo usa RPCs, sem acesso direto às tabelas. Resposta incerta exige releitura; logout remove edição. 45 testes direcionados/8 arquivos, TypeScript/lint/build aprovados; navegador local e recusa anônima 401 conferidos.",
       "next": "030 não aplicada no Cloud. Falta biblioteca paginada, revisão editorial/clínica, mídias, seleção/publicação pela clínica e consumo no PWA. Rascunhos não são publicações; main/preview e infraestrutura não alterados.",
@@ -3101,7 +3489,9 @@
       "id": "BLOG-LIBRARY",
       "title": "Blog central: biblioteca navegável e busca de rascunhos — etapa 2",
       "parent": "15",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "GET protegido e proposta local 031 listam metadados paginados, com busca literal por título e operador ativo revalidado. Interface abre itens sem digitar UUID, atualiza após salvar e protege edições não salvas. Vazio/erro/retry e respostas antigas tratados; 23 testes direcionados/6 arquivos, TypeScript/lint/build aprovados e HTTP anônimo 401 conferido.",
       "next": "031 não aplicada remotamente neste lote. Versões/revisão editorial, mídias, seleção/publicação nas clínicas e PWA permanecem pendentes. Main/preview, grants, DNS e infraestrutura não alterados; PRD §15 permanece parcial.",
@@ -3111,7 +3501,9 @@
       "id": "BLOG-VERSION-READ",
       "title": "Blog central: consulta protegida de versão exata — etapa 3A",
       "parent": "15",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "API GET e proposta SQL local 032 consultam snapshot por rascunho/revisão, com operador ativo, resposta estrita e privada. Nenhuma restauração ou alteração do editor. 9 testes direcionados/2 arquivos, TypeScript, lint direcionado e build aprovados.",
       "next": "Listagem paginada e interface de histórico pendentes; 032 não aplicada no Cloud. Revisão editorial, mídias e publicação por clínica/PWA permanecem pendentes. Main e infraestrutura preservadas.",
@@ -3121,7 +3513,9 @@
       "id": "BLOG-HISTORY-PANEL",
       "title": "Blog central: painel histórico somente leitura — etapa 3B",
       "parent": "15",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Editor consulta revisão exata em painel separado e preserva edição não salva. Cliente valida sessão, escopo e prazo; mensagens distinguem falha e ausência; respostas antigas descartadas. 13 testes direcionados/3 arquivos, TypeScript, lint direcionado e build aprovados.",
       "next": "Listagem paginada de metadados históricos ainda pendente. Depende de 032 local; sem homologação Cloud ou alteração do preview. Revisão editorial, mídias e publicação por clínica/PWA não concluídas.",
@@ -3131,7 +3525,9 @@
       "id": "BLOG-HISTORY-LIST",
       "title": "Blog central: lista paginada de versões — etapa 3C",
       "parent": "15",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Lista sob demanda de títulos/datas históricos em ordem decrescente e cursor por revisão, abrindo consulta somente leitura. API/cliente validam rascunho, ordem e limite; SQL local 033 revalida operador ativo. Preserva edição não salva, inclusive ao consultar versão mais recente de outro editor. 27 testes direcionados/6 arquivos aprovados (SQL, HTTP, interface e status); TypeScript, lint e build aprovados.",
       "next": "033 permanece proposta local; falta homologação Cloud autorizada. Revisão editorial/clínica, mídias, seleção/publicação por clínica e PWA continuam pendentes; sem main, Publish ou infraestrutura.",
@@ -3141,7 +3537,9 @@
       "id": "CLINIC-CONTRACT-DRAFTS",
       "title": "Contrato da clínica: rascunhos protegidos e versionados — etapa 1",
       "parent": "13.1",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Contratos de dados, API administrativa e proposta SQL local 034 guardam rascunhos por clínica com revisões/snapshots. Valores e escolhas indefinidos permanecem null, sem cobrança, aceite ou benefícios. 10 testes SQL/HTTP, TypeScript/lint/build aprovados.",
       "next": "034 local apenas. Sem interface operacional neste lote, assinatura/aceite, fatura, ativação ou permissões clínicas. Cloud/main/infraestrutura preservados.",
@@ -3151,7 +3549,9 @@
       "id": "CLINIC-CONTRACT-EDITOR",
       "title": "Contrato da clínica: editor com seleção real e recuperação — etapa 2",
       "parent": "13.1",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Formulário integrado preserva catálogo/design e usa cadastro paginado do servidor. Conversão monetária exata, valores não definidos, proteção de edição e recuperação por leitura após PUT incerto. 9 testes novos de UI/clientes, TypeScript/lint/build aprovados.",
       "next": "Ainda depende de 034 local; biblioteca por clínica na sequência. Sem aceite, cobrança, benefícios, SQL remoto, main ou Publish.",
@@ -3161,7 +3561,9 @@
       "id": "CLINIC-CONTRACT-LIBRARY",
       "title": "Contrato da clínica: biblioteca paginada por tenant — etapa 3",
       "parent": "13.1",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "API e proposta SQL local 035 listam metadados por clínica, com busca literal e cursor validado no mesmo escopo. Interface abre itens sem UUID, protege edição e descarta respostas de outra clínica. Testes SQL/HTTP/UI, TypeScript e lint direcionado aprovados; build validado antes do commit. Navegador local confirma cartão protegido e APIs recusam acesso anônimo.",
       "next": "034–035 não aplicadas no Cloud. Histórico, aceite, decisões comerciais e cobrança seguem pendentes. Main/preview permanecem na versão anterior; sem infraestrutura ou permissões clínicas.",
@@ -3171,7 +3573,9 @@
       "id": "CLINIC-CONTRACT-HISTORY",
       "title": "Contrato da clínica: histórico imutável para consulta — etapa 4",
       "parent": "13.1",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Painel abre versões históricas por clínica/rascunho sem restaurar, cobrar ou substituir edição suja. Proposta local 036 e APIs revalidam operador ativo, escopo e cursores. 19 testes direcionados/4 arquivos, TypeScript/lint/build aprovados; HTTP anônimo 401 conferido. Regressão global da base anterior e71769f: 1.288 testes/154 arquivos aprovados.",
       "next": "036 local, fora do pedido 034–035. Histórico de rascunho não equivale a contrato aceito. Cloud, aceite, políticas finais, cobrança, main/preview e infraestrutura continuam pendentes dos respectivos escopos.",
@@ -3181,7 +3585,9 @@
       "id": "DEVICE-REGISTRATION-DRAFTS",
       "title": "Dispositivos: cadastro administrativo sem liberação de hardware — etapa 1",
       "parent": "25.1",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Formulário central e proposta SQL local 037 guardam metadados declarados/versionados com operador ativo. UUID e firmware não são autenticadores. DTO recusa integração liberada; preview textual escapado e recuperação de recibo incerto. 10 testes direcionados/3 arquivos, tipos/lint/build validados antes do commit.",
       "next": "037 não aplicada no Cloud, fora do pedido 034–035. Biblioteca, estoque físico, expedição, liberação/vínculos e H59 real permanecem pendentes. Sem main/Publish ou infraestrutura.",
@@ -3191,7 +3597,9 @@
       "id": "DEVICE-REGISTRATION-LIBRARY",
       "title": "Dispositivos: biblioteca de cadastros e busca literal — etapa 2",
       "parent": "25.1",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Biblioteca e proposta SQL local 038 listam metadados declarados, com busca literal/paginação e DTO que exige integração não liberada. Protege edição e atualiza após recibo. 20 testes direcionados/5 arquivos, tipos/lint/build aprovados. Navegador confirma cartão protegido; rodapé PWA permanece fixo após rolagem na janela desktop testada.",
       "next": "037–038 locais, fora da autorização solicitada 034–035 e da proposta de main 5b4ff09. Não conclui estoque físico, expedição, autenticação H59, vínculo ou telemetria. Nenhum SQL remoto/main/Publish/DNS/grant alterado.",
@@ -3201,7 +3609,9 @@
       "id": "CLOUD-CONTRACTS-034-035",
       "title": "Contratos: migrações 034–035 aplicadas e auditadas no Cloud",
       "parent": "13.1",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Aplicação autorizada dos arquivos revisados, com sucesso confirmado no SQL Editor. Duas tabelas com RLS e sem acesso direto anon/authenticated; três RPCs SECURITY DEFINER, search_path vazio e sem EXECUTE público/anônimo. Índice presente e ambas as tabelas vazias. Main integrada e enviada exatamente até 5b4ff09.",
       "next": "Homologar criação/edição com sessão real de Super ADM. Migração 036 e dispositivos 037–038 não aplicados. Envio Git confirmado não comprova build do preview. Sem aceite, cobrança ou permissões clínicas.",
@@ -3211,7 +3621,9 @@
       "id": "POLICIES-DIRECTORY-BEARER",
       "title": "Políticas comerciais: carregamento autenticado do cadastro de clínicas",
       "parent": "13.1",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Corrigida consulta sem bearer encontrada no preview. Usa token da sessão, no-store, sem cookies/redirecionamento e descarta respostas antigas. Sem sessão não chama o cadastro protegido. Preview 5b4ff09 confirmou /staus com 147 entregas e navegação hidratada; 20 testes de políticas aprovados antes do commit.",
       "next": "Não implementa persistência das políticas nem concede acesso: servidor continua exigindo Super ADM. Correção e status novo ficam em develop até autorização própria para main. Homologação autenticada real ainda pendente.",
@@ -3221,7 +3633,9 @@
       "id": "DEVICE-REGISTRATION-HISTORY",
       "title": "Dispositivos: consulta imutável dos metadados históricos — etapa 3",
       "parent": "25.1",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Consulta protegida por unidade/revisão, contrato estrito com integração não liberada e painel somente leitura preservando edição pendente. Proposta SQL local 039 revalida operador ativo; sem acesso direto a snapshots ou exposição de autor interno. Testes PostgreSQL/HTTP/UI executados; validação final registrada no documento da etapa. Regressão global da base 6fe31a8: 1.335 testes em 165 arquivos aprovados; lint global sem erros (7 avisos anteriores).",
       "next": "039 depende de 037 e permanece local, assim como 037–038. Não conclui inventário físico, expedição, autenticação H59, liberação, vínculo ou telemetria. Main preservada em 5b4ff09; sem SQL remoto, DNS, Publish ou grants.",
@@ -3231,7 +3645,9 @@
       "id": "DEVICE-REGISTRATION-VERSION-LIST",
       "title": "Dispositivos: lista paginada de revisões salvas — etapa 4",
       "parent": "25.1",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Lista sob demanda mostra título/data/revisão em páginas decrescentes de 10, com abertura somente leitura. Contratos/HTTP recusam cursor inválido, outra unidade, duplicação, ordem incorreta e dados extras; UI descarta resposta antiga e diferencia falha de histórico vazio. Proposta local 040 e testes PostgreSQL, API e interface.",
       "next": "040 depende de 037 e não foi aplicada no Cloud. Etapa posterior ao candidato de preview a705177; não incluída nessa autorização. Sem estoque físico, liberação, telemetria, restauração, SQL remoto, main ou Publish.",
@@ -3241,7 +3657,9 @@
       "id": "HYDRATION-HISTORY-FOUNDATION",
       "title": "Hidratação: contratos, histórico temporal e gráfico acessível — etapa 1",
       "parent": "8.3",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Projeção local recusa escopo divergente, UUID duplicado e soma fora da precisão inteira. Usa snapshots atuais, ignora anulados e ocorrências futuras; preserva desconhecido em vez de inventar consumo zero. 12 testes direcionados cobrem calendário/fuso/DST, correção e gráfico/tabela acessíveis.",
       "next": "Sem API, SQL remoto, persistência ou integração na tela do PWA. mL inteiro e janelas documentados como proposta técnica local; metas, lembretes e IA não implementados. Main preservada; não incluída no candidato a705177.",
@@ -3251,7 +3669,9 @@
       "id": "HYDRATION-MUTATION-CORE",
       "title": "Hidratação: transições idempotentes e correções versionadas — etapa 2",
       "parent": "8.3",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Contrato estrito e núcleo de referência exclusivo de servidor preservam snapshots e recibos por registro. Reenvio igual recupera recibo sem duplicar; conteúdo diferente no mesmo ID, revisão antiga e histórico inconsistente são recusados. Anulação não apaga versões nem permite reativação implícita. 21 testes direcionados de hidratação aprovados.",
       "next": "Ainda sem banco, API ou escrita real. Adaptador futuro deve resolver autorização e executar bloqueio/revisão/recibo/snapshot em transação atômica; função pura não resolve concorrência entre processos. Sem novos grants ou SQL remoto; main preservada.",
@@ -3261,7 +3681,9 @@
       "id": "HYDRATION-OWN-PERSISTENCE",
       "title": "Hidratação: autorização própria e persistência transacional local — etapa 3",
       "parent": "8.3",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Novo recurso hydration_records exige paciente proprietário ativo e grants explícitos. Proposta local 041 deriva paciente do Auth/vínculo, bloqueia UUID/revisão e grava registro/recibo juntos. Reenvio antigo não desfaz correção; anulação preserva histórico. PostgreSQL local verifica isolamento, revogação e rollback do registro se recibo falhar.",
       "next": "Sem contas/grants provisionados, SQL remoto ou API ativada. Host resolver da Jornada não é reutilizado como autorização de hidratação; adaptar contexto próprio e API na próxima etapa. Acesso médico ainda bloqueado nesta fase, exige implementação separada. Main/infraestrutura preservadas.",
@@ -3271,7 +3693,9 @@
       "id": "HYDRATION-OWN-HISTORY-LIST",
       "title": "Hidratação: leitura própria paginada por intervalo — etapa 4",
       "parent": "8.3",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Proposta local 042 e DTOs validam clínica/paciente, intervalo com fim exclusivo, ordem UUID e cursor. Fronteira HTTP recusa escopo enviado na URL e dados de outro proprietário; cliente usa bearer atual/no-store. Testes SQL incluem registros anulados, cursor fora do intervalo e outro paciente.",
       "next": "Frábrica de endpoint e cliente ainda sem rota/runtime de produção: implementar contexto de host próprio, tradução de erros e UI conectada. 041–042 locais, sem grants provisionados. Página parcial não equivale a histórico completo para gráficos. Main/Cloud preservados.",
@@ -3281,7 +3705,9 @@
       "id": "HYDRATION-HOST-RUNTIME",
       "title": "Hidratação: contexto White Label e runtime próprio — etapa 5",
       "parent": "8.3",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Proposta SQL local 043 verifica domínio/provas e grant hydration_records/read sem reutilizar grants de Jornada. Rotas locais GET de contexto/registros usam mesma sessão verificada nas RPCs, sem cache entre requisições. Testes integrados com provas locais reais conferem revogação de chave e paciente. HTTP localhost/preview negado.",
       "next": "043 depende da cadeia de domínios e 041; nenhum SQL remoto, grant, domínio, DNS ou main alterado. PWA ainda sem painel conectado. Revalidação por requisição não promete revogação atômica de domínio no meio da leitura.",
@@ -3291,7 +3717,9 @@
       "id": "HYDRATION-PWA-READ",
       "title": "Hidratação: painel de consulta no PWA sem totais parciais — etapa 6",
       "parent": "8.3",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Tela usa identidade/rodapé existentes e contexto do servidor, com escolha explícita de fuso e período. Carregador só entrega resultado após todas as páginas; erro intermediário não vira gráfico parcial. Dados são retirados no logout e respostas após desmontagem descartadas. Comparação temporal preserva ocorrências submilissegundo no corte. Regressão global e11b928: 1.399 testes/175 arquivos aprovados; tipos/build válidos e lint global sem erros (7 avisos anteriores).",
       "next": "Sem homologação Cloud nem escrita na tela. Localhost/preview mostram aviso protegido, sem dados reais ou Auth de paciente. SQL 041–043, permissões QA e domínio operacional dependem dos próprios escopos autorizados. Sem metas, lembretes, IA ou main neste lote.",
@@ -3301,7 +3729,9 @@
       "id": "HYDRATION-RECEIPT-CONTRACT",
       "title": "Hidratação: confirmação estrita de recibos — etapa 7",
       "parent": "8.3",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Contrato local valida escopo, solicitação original, conteúdo, revisão e instante completo do recibo. Mantém registro atual posterior sem regressão e rejeita ressurreição após anulação. Nove testes direcionados aprovados.",
       "next": "Implementar consulta protegida de recibo e escrita com recuperação explícita. Sem RPC nova, escrita na tela ou aplicação Cloud nesta etapa. Ausência de recibo significa confirmação pendente; não prova falha da escrita.",
@@ -3311,7 +3741,9 @@
       "id": "HYDRATION-RECEIPT-SQL",
       "title": "Hidratação: consulta isolada do recibo original — etapa 8",
       "parent": "8.3",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Proposta SQL local 044 consulta recibo por registro e solicitação, com guarda própria/read e snapshot único de recibo e registro atual. Teste de resposta perdida seguida de correção preserva recibo revisionado; outro paciente não vê registro/recibo. Suíte direcionada: 21 testes aprovados, incluindo negação a anon, Super ADM sem vínculo, outra clínica e grant revogado.",
       "next": "044 não aplicada no Cloud. Implementar endpoint autenticado e cliente de recuperação sem retry automático. Não há formulário de escrita, grant novo, DNS ou main nesta etapa. Contenção entre conexões reais permanece sem homologação.",
@@ -3321,7 +3753,9 @@
       "id": "HYDRATION-RECEIPT-ENDPOINT",
       "title": "Hidratação: endpoint e cliente de recuperação somente leitura — etapa 9",
       "parent": "8.3",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "GET local /api/hydration/receipt deriva clínica/paciente do host e identidade verificados, reutiliza o mesmo bearer e valida recibo/registro antes de responder. Cliente compara com comando original, sem retry ou armazenamento. Testes conferem escopo, parâmetros repetidos, resposta malformada, grant/host negados e ausência de sessão; compilação aprovada.",
       "next": "Migração 044 continua local. Sem homologação Cloud, endpoint operacional remoto ou formulário de escrita no PWA. Falhas de acesso/rede são erros, não ausência confirmada; correlação continua em memória. Conectar UI após escrita com confirmação explícita.",
@@ -3331,7 +3765,9 @@
       "id": "HYDRATION-WRITE-ENDPOINT",
       "title": "Hidratação: escrita protegida e resultado incerto — etapa 10",
       "parent": "8.3",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "POST local aceita comando estrito limitado a 4 KB, deriva escopo do host/sessão e exige read mais create ou write. Confere recibo e registro da RPC 041. Cliente envia uma vez, distingue conflito, rejeição e resultado incerto e não faz retry automático. Testes simulam resposta perdida após commit, permissões insuficientes, corpo excessivo e upstream inválido.",
       "next": "Formulário PWA ainda não conectado; próxima etapa mantém comando pendente em memória e consulta explícita do recibo. Sem aplicação Cloud, grants, DNS ou main. Migrações 041–044 dependem de autorização própria e homologação operacional.",
@@ -3341,7 +3777,9 @@
       "id": "HYDRATION-PWA-WRITE",
       "title": "Hidratação: registro, correção, anulação e recuperação no PWA — fluxo local",
       "parent": "8.3",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "PWA integra formulário com consumo e horário com fuso explícitos, correção com revisão e anulação confirmada. Envio único; resposta incerta mantém comando original e bloqueia novos registros até confirmação. Consulta de recibo não grava; repetição exige ação explícita e preserva IDs/payload. Gráficos anteriores são retirados após mudança até recarga manual. Testes de interface, API e PostgreSQL locais aprovados; design e rodapé preservados. Após autorização explícita, main 6a4936b enviada e preview conferido com 164 entregas. Cloud 041/042/044 aplicado, RLS e ACL verificados, zero registros/recibos/pacientes/vínculos/grants.",
       "next": "Persistência preparada no Cloud, mas fluxo real ainda não homologado: 043/cadeia de domínios e vínculos QA não ativados. Metas, lembretes e IA pendentes. O registro desta aplicação é posterior à candidata 6a4936b e aguarda próxima integração autorizada para aparecer no preview.",
@@ -3351,7 +3789,9 @@
       "id": "HYDRATION-PREFERENCES",
       "title": "Hidratação: meta informada e horários configuráveis no PWA — entrega local",
       "parent": "8.3",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Painel integrado permite informar/remover meta diária sem valor automático e escolher horários/fuso de lembretes. API deriva escopo do servidor; proposta local 045 persiste preferências com revisão e recibos idempotentes. Resposta incerta exige confirmação original, bloqueia novos comandos e não causa retry automático. Interface distingue preferências salvas de envio de notificações, que não foi habilitado. Regressão ampliada: 97 testes/13 arquivos aprovados; build e lint válidos. Token da tela fica vinculado à conta original, com bloqueio de envio após logout/troca de usuário.",
       "next": "045 não aplicada no Cloud; main/preview permanecem na candidata autorizada 6a4936b. Homologar preferências após autorização SQL, domínio e vínculos QA. Entrega real de notificações e observações de IA seguem pendentes; nenhuma meta foi prescrita automaticamente.",
@@ -3361,7 +3801,9 @@
       "id": "HYDRATION-FOREGROUND-REMINDERS",
       "title": "Hidratação: avisos visuais com a tela aberta — entrega local",
       "parent": "8.3",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Horário/fuso confirmado gera aviso visual genérico somente nesta tela aberta e visível. Uma chave por clínica/paciente/data/hora evita repetição na mesma montagem, inclusive após revisão das preferências e repetição de hora no DST. Edição, confirmação pendente, aba oculta e logout suspendem o aviso. Não registra consumo nem sugere volume; nenhuma permissão de navegador ou serviço foi ativado. Regressão ampliada: 104 testes/14 arquivos aprovados, com tipos/lint/build válidos. Teste integrado confirma que só preferências carregadas e confirmadas geram o aviso.",
       "next": "Sem entrega em segundo plano, push, SMS/e-mail, recibo de provedor ou deduplicação durável entre abas/reloads. Não recupera horários perdidos. Depende de preferências autorizadas e 045 ainda local para uso real. Main, SQL remoto, DNS/grants e infraestrutura permanecem fora desta entrega; observações de IA pendentes.",
@@ -3371,7 +3813,9 @@
       "id": "HYDRATION-DISPATCH-REFERENCE",
       "title": "Hidratação: controle de tentativa e resultado de entrega — referência local",
       "parent": "8.3",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Executor server-only com dependências injetadas exige reivindicação atômica e persistência antes do provedor, revalida preferências/consentimento/destino e recusa horários expirados. Resposta perdida fica incerta e não gera reenvio automático; aceitação do provedor nunca é apresentada como entrega comprovada. Quatorze testes locais cobrem corrida, revogação, escopo, crash e falhas de confirmação, com fila/provedor simulados. Regressão ampliada: 118 testes em 15 arquivos, tipos/lint/build aprovados.",
       "next": "Não há fila durável, planejador/cron, adaptador real de autorização, canal/provedor, credenciais, destino ou webhook de entrega configurados. Modelo de CAS dos testes não comprova contenção PostgreSQL real. Nenhum SQL, main, serviço ou infraestrutura ativado; opções de canal para segundo plano aguardam definição.",
@@ -3381,7 +3825,9 @@
       "id": "HYDRATION-PRIVATE-QUEUE",
       "title": "Hidratação: fila privada com unicidade e CAS em SQL — proposta local",
       "parent": "8.3",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Proposta SQL 046 cria fila privada, ocorrência única por clínica/paciente/data/hora, reivindicação e transições por revisão/tentativa, sem voltar estados terminais para fila. Adaptador server-only liga o executor ao SQL. Testes PostgreSQL embarcado verificam IDs diferentes no mesmo slot, DST, resultado incerto preservado entre instâncias e acesso negado inclusive a papel com permissões padrão herdadas. Regressão ampliada: 127 testes em 16 arquivos aprovados; SQL final revalidado em 9 testes, build e lint válidos.",
       "next": "046 não aplicada no Cloud e sem role/credencial de worker, planejador/cron ou provedor configurados. Testes em uma instância embarcada não comprovam concorrência entre conexões PostgreSQL reais nem recuperação de disco. Entrega de notificações, inscrições/consentimento atuais e homologação dependem de integrações/autorização próprias. Main e 045 continuam pendentes de autorização explícita.",
@@ -3391,7 +3837,9 @@
       "id": "HYDRATION-BATCH-PLANNER",
       "title": "Hidratação: planejador limitado e checkpoint por minuto — referência local",
       "parent": "8.3",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Planejador server-only valida toda a página antes de gravar, limita 100 candidatos, exige ordenação e cursor coerentes e considera só o minuto atual. Falha não devolve checkpoint avançado; repetição depende da unicidade da fila 046. Testes locais com dependências simuladas cobrem páginas inválidas, janela expirada, retorno estrangeiro e resposta perdida.",
       "next": "Fonte privada, adaptador de enqueue e testes integrados locais acrescentados na entrega HYDRATION-PLANNING-SQL. Aplicação remota, identidade/transporte operacional, cron, canal e consentimento seguem pendentes; não representa conclusão integral do requisito 8.3.",
@@ -3401,7 +3849,9 @@
       "id": "HYDRATION-PLANNING-SQL",
       "title": "Hidratação: fonte privada e planejamento integrado à fila — proposta local",
       "parent": "8.3",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Proposta 047 lista preferências elegíveis por cursor, com limite 100 e acesso restrito. Adaptador server-only conecta a seleção ao enqueue 046. Testes PostgreSQL embarcado percorrem 102 pacientes fictícios entre duas clínicas, repetem lotes sem duplicar ocorrências, simulam resposta perdida após commit e recusam revogação no intervalo. Função inacessível aos papéis de aplicação e a grants padrão herdados. Regressão ampliada: 142 testes em 17 arquivos, lint e build aprovados.",
       "next": "045–047 não aplicadas no Cloud. Sem identidade/transporte operacional do worker, scheduler, canal, consentimento/inscrição ou entrega real. Avaliar plano/índices e carga na homologação; testes locais não comprovam concorrência entre conexões remotas. Main/preview permanecem 6a4936b, aguardando autorização específica para nova candidata.",
@@ -3411,7 +3861,9 @@
       "id": "MEDICAL-EVOLUTIONS-CORE",
       "title": "Prontuário: evolução cifrada, autoria e imutabilidade — proposta local",
       "parent": "3.2",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Serviço e adaptador server-only com criptografia clínica existente; SQL 048 persiste apenas envelope, recusa UPDATE/DELETE e exige médico autorizado no mesmo tenant. Complemento cria novo registro; replay conserva original e conteúdo diferente conflita. Auditoria privada registra criação/leitura sem texto. Testes locais com conteúdo fictício e chave efêmera.",
       "next": "Histórico local acrescentado na entrega MEDICAL-EVOLUTION-HISTORY. Interface, contexto Auth/host e cadastro profissional/KMS/assinatura continuam pendentes; 048 não aplicada nem acesso clínico provisionado.",
@@ -3421,7 +3873,9 @@
       "id": "MEDICAL-EVOLUTION-HISTORY",
       "title": "Prontuário: histórico cifrado paginado e reautorizado — proposta local",
       "parent": "3.2",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "SQL 049 e serviço/adaptador privados com páginas limitadas, data/ID e auditoria de leitura sem texto. Validação integral de escopo/ordem/cursor antes da chave; mesma conta reautorizada antes da devolução. Testados 102 registros cifrados fictícios em 100 + 2, escopo alheio e troca de sessão bloqueados. Regressão ampliada: 192 testes/20 arquivos, tipos, lint e build aprovados.",
       "next": "Sem endpoint, interface ou KMS/cadastro profissional operacionais. 048–049 não aplicadas, sem grants clínicos. Assinatura, concorrência PostgreSQL remota, backup/rotação e homologação ponta a ponta ainda pendentes; requisito 3.2 permanece parcial.",
@@ -3431,7 +3885,9 @@
       "id": "MEDICAL-EVOLUTION-HTTP",
       "title": "Prontuário: fronteira HTTP protegida e confirmação por ID — factory local",
       "parent": "3.2",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Factory server-only de criação/leitura/histórico com contexto do servidor, médico verificado/grants, origem, corpo limitado, no-store e escopo do resultado. Erro após despacho fica incerto e preserva ID, sem retry. Teste integrado local liga HTTP, serviço, AES-GCM e SQL com dados fictícios. Regressão ampliada: 203 testes/21 arquivos, tipos, lint e build aprovados.",
       "next": "Cliente local acrescentado em MEDICAL-EVOLUTION-CLIENT. Workspace, resolvedor Auth/host/profissional, KMS, aplicação 048–049 e grants clínicos continuam pendentes; nenhuma rota produtiva ativada.",
@@ -3441,7 +3897,9 @@
       "id": "MEDICAL-EVOLUTION-CLIENT",
       "title": "Prontuário: cliente com prazo e confirmação do comando original — local",
       "parent": "3.2",
-      "authors": ["Codex"],
+      "authors": [
+        "Codex"
+      ],
       "status": "done",
       "done": "Cliente browser-safe vincula a sessão à conta original, envia um comando e preserva ID/conteúdo após resposta incerta. GET compara escopo/autoria/texto; 404 não confirma falha. Deadline inclui token/rede/corpo; fechamento aborta transportes e ignora respostas tardias. Integração local cliente/HTTP/criptografia/SQL confirma resposta perdida sem duplicar registro. Histórico por página validado. Regressão ampliada: 218 testes/22 arquivos, tipos, lint e build aprovados.",
       "next": "Workspace e contexto profissional/host/KMS reais ainda não integrados. Sem rota ativada, grants clínicos ou 048–049 no Cloud. Instância/comando em memória devem ser removidos ao trocar sessão/paciente; assinatura e homologação continuam pendentes.",
@@ -3451,7 +3909,9 @@
       "id": "JOURNEY-SHIELD-PROCESSOR",
       "title": "JORNADA → ESCUDOS: processador determinístico da janela de 7 dias — local",
       "parent": "8.10",
-      "authors": ["Claude Code"],
+      "authors": [
+        "Claude Code"
+      ],
       "status": "done",
       "done": "Módulo server-only processJourneyShieldWindow calcula as sete pontuações diárias com o motor existente a partir de metas/eventos persistidos e entrega a janela ao ShieldService. Exige política explícita com peso para todas as missões e versão de regras (nunca usa os pesos de exemplo do PRD §11.4), datas civis no fuso informado, recusa por inteiro entrada de outra clínica/paciente ou evento de meta desconhecida e não converte dias sem meta elegível em zero. 8 testes; suíte, tipos e build aprovados.",
       "next": "Sem rota, worker ou ativação. Depende de política de pesos aprovada, de identidade de servidor confiável para gravar (014 não aplicada; detecção de service_role da 014 usa GUC legado e deve ser revista), da decisão sobre dia com metas elegíveis e nenhum registro e da leitura dos eventos persistidos no servidor.",
@@ -3461,7 +3921,9 @@
       "id": "CLOUD-READ-AUDIT-20261216",
       "title": "Auditoria somente leitura do Cloud (migrações, RLS, RPCs, grants, domínios)",
       "parent": "8.10",
-      "authors": ["Claude Code"],
+      "authors": [
+        "Claude Code"
+      ],
       "status": "done",
       "done": "Consulta apenas a catálogos/metadados, sem conteúdo clínico e sem escrita. Aplicadas: 001–013, 034–035, 041, 042, 044. Ausentes: 014–033, 036–040, 043, 045–049. 19 tabelas com RLS, anon sem leitura, authenticated sem escrita direta, funções com search_path vazio. Divergência: a 014 recria a restrição de recursos sem hydration_records e quebraria a 041 se aplicada sozinha. Relatório em docs/AUDITORIA_CLOUD_LEITURA_20261216.md.",
       "next": "Decisão do proprietário sobre a ordem de aplicação remota (014 + 050 juntas, depois 015–033/043/045–049) com autorização específica.",
@@ -3471,7 +3933,9 @@
       "id": "SHIELD-TRANSITION-HARDENING-050",
       "title": "Migração 050: gravação de escudos só pelo motor oficial (correção local da 014)",
       "parent": "8.10",
-      "authors": ["Claude Code"],
+      "authors": [
+        "Claude Code"
+      ],
       "status": "done",
       "done": "Nova migração local 050 (não aplicada no Cloud): restaura hydration_records na restrição de recursos; gravação de escudos só por service_role sem usuário (lê request.jwt.claims e o GUC legado), médicos e pacientes negados mesmo com grant; validação de faixas, coerência média/dias/provisório, paciente ativo em clínica ativa, data não obsoleta, maior escudo não diminui, evento de histórico coerente, idempotência com detecção de conflito, sem escudo inicial sem avaliação válida; auditoria imutável (inclusive TRUNCATE) e permissões revistas. 14 testes PGlite.",
       "next": "Aplicar 014 e 050 juntas no Cloud somente com autorização específica; criar o worker de servidor que chama o processador.",
@@ -3481,7 +3945,9 @@
       "id": "JOURNEY-V1-POLICY",
       "title": "JORNADA v1.0: matriz de pesos provisória, ausência de dados e falha de sincronização",
       "parent": "8.10",
-      "authors": ["Claude Code"],
+      "authors": [
+        "Claude Code"
+      ],
       "status": "done",
       "done": "Política jornada-v1.0 (sono, atividade e alimentação 20; medicação 15; hidratação e emocional 10; outros compromissos 5 repartidos em check-in 2,5 e protocolo 2,5), opcional e versionada; regras v0.11.3 preservadas. Motor: peso da categoria dividido entre metas da mesma categoria; dia sem nenhum registro vira não avaliável (no_records) em vez de zero; meta aplicável sem registro em dia com registros conta como não cumprida (evita inflação por ausência seletiva); falha de sincronização informada fica fora da média; motivo do dia não avaliável exposto. Processador não grava escudo inicial sem avaliação válida. 16 testes.",
       "next": "Validação do proprietário/responsável clínico da matriz e da repartição de 'outros compromissos'; registro de não cumprimento comprovado; política gerida pelo Super ADM com auditoria.",
@@ -3491,7 +3957,9 @@
       "id": "HYDRATION-GOAL-CAP-051",
       "title": "Hidratação: teto técnico provisório de 5.000 mL na meta diária (migração 051)",
       "parent": "8.10",
-      "authors": ["Claude Code"],
+      "authors": [
+        "Claude Code"
+      ],
       "status": "done",
       "done": "Nova migração local 051 (045 preservada, não aplicada no Cloud) com gatilho que recusa meta diária acima de 5.000 mL (22023) em novas gravações; contrato e tela limitados a 5.000 com aviso de que não é recomendação médica e de respeitar restrição de líquidos. Consumo registrado não é truncado (teste com 6.000 mL) e o motor não dá bônus acima da meta (razão limitada a 1).",
       "next": "Exceções autorizadas por profissional e restrições clínicas de líquidos dependem de regra clínica aprovada; aplicar 045 e 051 juntas no Cloud somente com autorização.",
@@ -3501,7 +3969,9 @@
       "id": "JOURNEY-POLICY-ADMIN-052",
       "title": "JORNADA: políticas de pesos versionadas e auditadas pelo Super ADM (migração 052)",
       "parent": "8.10",
-      "authors": ["Claude Code"],
+      "authors": [
+        "Claude Code"
+      ],
       "status": "done",
       "done": "Nova migração local 052 (não aplicada no Cloud): versões imutáveis de política (pesos das 8 missões, opções de ausência e divisão, justificativa e situação clínica), criação/ativação/listagem só por Super ADM ativo com motivo, ativação atômica que aposenta a vigente, auditoria append-only e leitura da vigente só pelo servidor. Contrato journeyPolicyFromRecord valida o retorno. Decisão e incompatibilidades em docs/DECISAO_JORNADA_V1_0_20261216.md e nota no PRD. 5 testes PGlite.",
       "next": "Tela do Super ADM para criar e ativar versões; ativar jornada-v1.0 após aplicação autorizada de 014+050+052.",
@@ -3511,7 +3981,9 @@
       "id": "CLOUD-LOTES-ABC-20261217",
       "title": "Cloud: lotes A (014+050), B (045+051) e C (052) aplicados atomicamente e verificados",
       "parent": "8.10",
-      "authors": ["Claude Code"],
+      "authors": [
+        "Claude Code"
+      ],
       "status": "done",
       "done": "Autorização de 17/12/2026. Simulação PGlite fiel ao Cloud (impressão digital idêntica), pacotes atômicos com pré e pós-condições, reversões testadas e backup lógico. Aplicados em transação única cada; impressões digitais de funções e permissões idênticas às esperadas; sondas sintéticas desfeitas validaram hidratação existente, escudos só pelo servidor, isolamento entre clínicas, teto de 5.000 mL e políticas só pelo Super ADM. Nenhum dado criado. Registro em docs/CLOUD_LOTES_A_B_C_APLICACAO_20261217.md.",
       "next": "Homologação com contas sintéticas depende do plano White Label (043 e cadeia de domínio). Ativação da jornada-v1.0 é ato do Super ADM.",
@@ -3521,7 +3993,9 @@
       "id": "JOURNEY-DECLARED-OUTCOME-053",
       "title": "JORNADA: Realizei / Não realizei / Não informado",
       "parent": "8.10",
-      "authors": ["Claude Code"],
+      "authors": [
+        "Claude Code"
+      ],
       "status": "done",
       "done": "Motor distingue adesão confirmada, parcial, não adesão declarada, desconhecida, não aplicável e falha de sincronização. Migração local 053 (coluna outcome com padrão 'done' e RPC com escopo de clínica e idempotência), servidor, cliente, card simples (Realizei / Não realizei) e histórico. 'Não informado' nunca é gravado nem tratado como descumprimento.",
       "next": "Aplicar a 053 no Cloud (lote G do plano White Label) e ligar allowNotDone no card.",
@@ -3531,7 +4005,9 @@
       "id": "JOURNEY-SERVER-PROCESSING",
       "title": "JORNADA: processamento real no servidor a partir de registros persistidos",
       "parent": "8.10",
-      "authors": ["Claude Code"],
+      "authors": [
+        "Claude Code"
+      ],
       "status": "done",
       "done": "Lê política ativa (052), participação, metas e eventos com identidade de serviço; recusa linhas fora do escopo; grava só pela RPC auditada da 050; idempotente no reprocessamento; conflito com histórico não reescreve. Testado sobre o estado do Cloud simulado (lotes A/B/C).",
       "next": "Disparo agendado (job) e homologação com clínica sintética; hidratação em mL ainda não entra no cálculo.",
@@ -3541,7 +4017,9 @@
       "id": "JOURNEY-POLICY-ADMIN-PANEL",
       "title": "Super ADM: painel Pesos da JORNADA",
       "parent": "8.10",
-      "authors": ["Claude Code"],
+      "authors": [
+        "Claude Code"
+      ],
       "status": "done",
       "done": "Versão vigente e anteriores, situação clínica, total de pesos, criação como rascunho com soma 100 e justificativa, simulação de perfis sintéticos, ativação só com confirmação da versão e justificativa, auditoria (RPC local 054, opcional). Nenhuma ativação automática.",
       "next": "Aplicar a 054 (lote H) e homologar com o Super ADM.",
@@ -3551,7 +4029,9 @@
       "id": "WHITE-LABEL-HOMOLOG-PLAN",
       "title": "Plano de homologação White Label (primeira clínica sintética)",
       "parent": "8.10",
-      "authors": ["Claude Code"],
+      "authors": [
+        "Claude Code"
+      ],
       "status": "done",
       "done": "Plano em docs/PLANO_HOMOLOGACAO_WHITE_LABEL_20261217.md: lotes D–I (cadeia de domínio 017–026, 043, 027–029, 054; 053 em lote próprio I) preparados e simulados localmente (scripts/build-cloud-batches-dh.mjs, database/cloud-batches/lote-d..i, sondas e reversões testadas), DNS, TLS, segredos, autenticação, cadastro sintético e testes de isolamento entre duas clínicas.",
       "next": "Comparar as impressões digitais no Cloud (somente leitura) e pedir autorização específica para aplicar D–H; I só com a publicação da develop.",
@@ -3561,7 +4041,9 @@
       "id": "CLOUD-LOTES-DH-20261217",
       "title": "Cloud: lotes D–H aplicados e verificados",
       "parent": "8.10",
-      "authors": ["Claude Code"],
+      "authors": [
+        "Claude Code"
+      ],
       "status": "done",
       "done": "Lotes D (017–019), E (020–024), F (025, 026, 043), G (027–029) e H (054) aplicados um a um no Cloud (PostgreSQL 17.11), com impressões digitais exatas antes e depois, sondas sintéticas (10/17/24/30/35 verificações), RLS, ausência de acesso anônimo, linhas existentes preservadas e regressão de A–C (19 verificações). Simulação também em PostgreSQL 17.5. Registro em docs/CLOUD_LOTES_D_H_APLICACAO_20261217.md.",
       "next": "Lote I (053) somente com a publicação coordenada da develop.",
@@ -3571,7 +4053,9 @@
       "id": "LOT-I-PUBLICATION-PLAN",
       "title": "Plano de publicação coordenada da 053",
       "parent": "8.10",
-      "authors": ["Claude Code"],
+      "authors": [
+        "Claude Code"
+      ],
       "status": "done",
       "done": "Matriz de compatibilidade main/develop × 053, sequência código antes do banco, janela de observação, sonda de 44 verificações e reversão em docs/PLANO_PUBLICACAO_COORDENADA_053_20261217.md.",
       "next": "Autorização do proprietário para promover develop → main, publicar e aplicar o lote I.",
@@ -3581,7 +4065,9 @@
       "id": "ROUTING-KEYS-PROPOSAL",
       "title": "Proposta de chaves de roteamento White Label",
       "parent": "8.10",
-      "authors": ["Claude Code"],
+      "authors": [
+        "Claude Code"
+      ],
       "status": "done",
       "done": "Geração Ed25519 pelo proprietário, privada só no cofre do servidor, banco com apenas o resumo da pública, rotação com sobreposição, revogação e auditoria existentes e cadastro auditado proposto (055) em docs/PROPOSTA_CHAVES_ROTEAMENTO_20261217.md. Nenhuma chave criada.",
       "next": "Aprovação do cofre, da migração 055 e da política de rotação.",
@@ -3591,7 +4077,9 @@
       "id": "FIRST-CLINIC-PLAN",
       "title": "Plano definitivo da primeira clínica White Label",
       "parent": "8.10",
-      "authors": ["Claude Code"],
+      "authors": [
+        "Claude Code"
+      ],
       "status": "done",
       "done": "Lista exata de endpoints faltantes, segredos, domínio, DNS, TLS, permissões e contas sintéticas em docs/PLANO_PRIMEIRA_CLINICA_WHITE_LABEL_20261217.md.",
       "next": "Implementar os endpoints C1–C6 na develop e obter as decisões do proprietário.",
@@ -3601,10 +4089,72 @@
       "id": "H59-BLE-DIAGNOSTIC",
       "title": "Pulseira H59: auditoria BLE e ferramenta de diagnóstico",
       "parent": "25.2",
-      "authors": ["Claude Code"],
+      "authors": [
+        "Claude Code"
+      ],
       "status": "done",
       "done": "Auditoria (nenhum adaptador BLE existente), ferramenta local somente leitura em tools/h59-diagnostico com parsers dos serviços padrão do Bluetooth SIG e 15 testes, e roteiro de testes físicos em docs/PLANO_PULSEIRA_H59_BLE_20261217.md. Compatibilidade ainda não confirmada.",
       "next": "Teste físico com a pulseira (etapas 0–3) e classificação de viabilidade A/B/C.",
+      "requirements": []
+    },
+    {
+      "id": "ROUTING-KEYS-055-LOT-J",
+      "title": "White Label: migração 055 (chaves de roteamento) e lote J",
+      "parent": "8.10",
+      "authors": [
+        "Claude Code"
+      ],
+      "status": "done",
+      "done": "055 local: cadastro e ativação de chaves só pelo Super ADM, com revisão esperada, validade ≤ 400 dias, até 2 chaves ativas, auditoria somente de inclusão (gatilhos contra UPDATE/DELETE/TRUNCATE), leitura de ingresso e do ciclo de vida sem tokens. Lote J gerado sobre o Cloud após H e verificado em PG 17.5 e 18.3 (22 verificações, reversão e reaplicação). 21 testes.",
+      "next": "Aplicar no Cloud só com autorização. Se o lote I for antes, regenerar J sobre I. Nenhuma chave de produção criada.",
+      "requirements": []
+    },
+    {
+      "id": "WHITE-LABEL-DOMAIN-ENDPOINTS",
+      "title": "White Label: endpoints do ciclo de domínio e painel de verificação",
+      "parent": "8.10",
+      "authors": [
+        "Claude Code"
+      ],
+      "status": "done",
+      "done": "/api/platform/domain-lifecycle (Super ADM): desafio e verificação DNS via DoH, desafio e verificação de roteamento com recibo, ativação (desligada por padrão), estado operacional e chaves. /.well-known/plugpix-routing assinado (Ed25519). Transporte privado com lista fixa de funções; chaveiro só no ambiente do servidor. Verificador Node. Painel \"Verificação\" na página de domínios. 9 testes ponta a ponta, 12 unitários e 5 de interface; build e carga em workerd aprovados.",
+      "next": "Depende de 055 no Cloud, segredos e chave. Falta renovação da concessão de domínio ativo (nova migração) antes de ativar domínio real. Verificação HTTPS fixada só pelo verificador Node.",
+      "requirements": []
+    },
+    {
+      "id": "PUBLICATION-PACKAGE-20261217",
+      "title": "Pacote de publicação coordenada develop → main",
+      "parent": "8.10",
+      "authors": [
+        "Claude Code"
+      ],
+      "status": "done",
+      "done": "docs/PACOTE_PUBLICACAO_COORDENADA_20261217.md: conteúdo, compatibilidade com o banco atual, I e J, segredos, sequência com a 053 (I antes de J regenerado), reversão por etapa e verificações de recuperação.",
+      "next": "Aguarda autorização para promover a main, publicar pela Lovable e aplicar I e J.",
+      "requirements": []
+    },
+    {
+      "id": "BACKUP-RECOVERY-INVESTIGATION",
+      "title": "Backup e recuperação do Lovable Cloud: investigação",
+      "parent": "8.10",
+      "authors": [
+        "Claude Code"
+      ],
+      "status": "done",
+      "done": "docs/BACKUP_RECUPERACAO_INVESTIGACAO_20261217.md: distingue backup completo, exportação lógica, reversão estrutural e recuperação efetiva. Metadados mostram arquivamento de WAL ativo (540 segmentos, 0 falhas, intervalo de 120 s).",
+      "next": "Confirmar com a Lovable a existência, retenção e restauração do backup; exportação lógica antes de cada lote; teste de restauração em projeto descartável.",
+      "requirements": []
+    },
+    {
+      "id": "H59-PHYSICAL-SESSION-1",
+      "title": "Pulseira H59: roteiro da primeira sessão física",
+      "parent": "25.2",
+      "authors": [
+        "Claude Code"
+      ],
+      "status": "done",
+      "done": "docs/H59_SESSAO_TESTE_FISICO_1.md e arquivo único tools/h59-diagnostico/h59-diagnostico-arquivo-unico.html (resumo de serviços, anotações, exportação JSON). Teste com dispositivo simulado: nenhuma escrita.",
+      "next": "Sessão física do proprietário e classificação A/B/C com base no relatório exportado.",
       "requirements": []
     }
   ]

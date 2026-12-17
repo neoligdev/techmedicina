@@ -2951,3 +2951,38 @@ Atualizado em 17/12/2026. Gerado a partir do catálogo; verde descreve somente o
 - **Autores**: Claude Code
 - **Entregue**: Auditoria (nenhum adaptador BLE existente), ferramenta local somente leitura em tools/h59-diagnostico com parsers dos serviços padrão do Bluetooth SIG e 15 testes, e roteiro de testes físicos em docs/PLANO_PULSEIRA_H59_BLE_20261217.md. Compatibilidade ainda não confirmada.
 - **Próximo Passo**: Teste físico com a pulseira (etapas 0–3) e classificação de viabilidade A/B/C.
+
+## ROUTING-KEYS-055-LOT-J - White Label: migração 055 (chaves de roteamento) e lote J 🟢
+
+- **Status**: 🟢 Concluído no escopo descrito
+- **Autores**: Claude Code
+- **Entregue**: 055 local: cadastro e ativação de chaves só pelo Super ADM, com revisão esperada, validade ≤ 400 dias, até 2 chaves ativas, auditoria somente de inclusão (gatilhos contra UPDATE/DELETE/TRUNCATE), leitura de ingresso e do ciclo de vida sem tokens. Lote J gerado sobre o Cloud após H e verificado em PG 17.5 e 18.3 (22 verificações, reversão e reaplicação). 21 testes.
+- **Próximo Passo**: Aplicar no Cloud só com autorização. Se o lote I for antes, regenerar J sobre I. Nenhuma chave de produção criada.
+
+## WHITE-LABEL-DOMAIN-ENDPOINTS - White Label: endpoints do ciclo de domínio e painel de verificação 🟢
+
+- **Status**: 🟢 Concluído no escopo descrito
+- **Autores**: Claude Code
+- **Entregue**: /api/platform/domain-lifecycle (Super ADM): desafio e verificação DNS via DoH, desafio e verificação de roteamento com recibo, ativação (desligada por padrão), estado operacional e chaves. /.well-known/plugpix-routing assinado (Ed25519). Transporte privado com lista fixa de funções; chaveiro só no ambiente do servidor. Verificador Node. Painel "Verificação" na página de domínios. 9 testes ponta a ponta, 12 unitários e 5 de interface; build e carga em workerd aprovados.
+- **Próximo Passo**: Depende de 055 no Cloud, segredos e chave. Falta renovação da concessão de domínio ativo (nova migração) antes de ativar domínio real. Verificação HTTPS fixada só pelo verificador Node.
+
+## PUBLICATION-PACKAGE-20261217 - Pacote de publicação coordenada develop → main 🟢
+
+- **Status**: 🟢 Concluído no escopo descrito
+- **Autores**: Claude Code
+- **Entregue**: docs/PACOTE_PUBLICACAO_COORDENADA_20261217.md: conteúdo, compatibilidade com o banco atual, I e J, segredos, sequência com a 053 (I antes de J regenerado), reversão por etapa e verificações de recuperação.
+- **Próximo Passo**: Aguarda autorização para promover a main, publicar pela Lovable e aplicar I e J.
+
+## BACKUP-RECOVERY-INVESTIGATION - Backup e recuperação do Lovable Cloud: investigação 🟢
+
+- **Status**: 🟢 Concluído no escopo descrito
+- **Autores**: Claude Code
+- **Entregue**: docs/BACKUP_RECUPERACAO_INVESTIGACAO_20261217.md: distingue backup completo, exportação lógica, reversão estrutural e recuperação efetiva. Metadados mostram arquivamento de WAL ativo (540 segmentos, 0 falhas, intervalo de 120 s).
+- **Próximo Passo**: Confirmar com a Lovable a existência, retenção e restauração do backup; exportação lógica antes de cada lote; teste de restauração em projeto descartável.
+
+## H59-PHYSICAL-SESSION-1 - Pulseira H59: roteiro da primeira sessão física 🟢
+
+- **Status**: 🟢 Concluído no escopo descrito
+- **Autores**: Claude Code
+- **Entregue**: docs/H59_SESSAO_TESTE_FISICO_1.md e arquivo único tools/h59-diagnostico/h59-diagnostico-arquivo-unico.html (resumo de serviços, anotações, exportação JSON). Teste com dispositivo simulado: nenhuma escrita.
+- **Próximo Passo**: Sessão física do proprietário e classificação A/B/C com base no relatório exportado.
