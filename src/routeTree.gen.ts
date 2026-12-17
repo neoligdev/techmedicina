@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as StausRouteImport } from './routes/staus'
+import { Route as DotwellKnownPlugpixRoutingRouteImport } from './routes/[.]well-known/plugpix-routing'
 import { Route as ApiAccessCheckRouteImport } from './routes/api/access-check'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppSectionRouteImport } from './routes/app.$section'
@@ -53,6 +54,7 @@ import { Route as ApiPlatformDeviceRegistrationDraftsRouteImport } from './route
 import { Route as ApiPlatformDeviceRegistrationVersionRouteImport } from './routes/api/platform/device-registration-version'
 import { Route as ApiPlatformDeviceRegistrationVersionsRouteImport } from './routes/api/platform/device-registration-versions'
 import { Route as ApiPlatformDomainAuditRouteImport } from './routes/api/platform/domain-audit'
+import { Route as ApiPlatformDomainLifecycleRouteImport } from './routes/api/platform/domain-lifecycle'
 import { Route as ApiPlatformDomainsRouteImport } from './routes/api/platform/domains'
 import { Route as ApiPlatformJourneyPoliciesRouteImport } from './routes/api/platform/journey-policies'
 
@@ -71,6 +73,12 @@ const StausRoute = StausRouteImport.update({
   path: '/staus',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DotwellKnownPlugpixRoutingRoute =
+  DotwellKnownPlugpixRoutingRouteImport.update({
+    id: '/.well-known/plugpix-routing',
+    path: '/.well-known/plugpix-routing',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiAccessCheckRoute = ApiAccessCheckRouteImport.update({
   id: '/api/access-check',
   path: '/api/access-check',
@@ -288,6 +296,12 @@ const ApiPlatformDomainAuditRoute = ApiPlatformDomainAuditRouteImport.update({
   path: '/api/platform/domain-audit',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPlatformDomainLifecycleRoute =
+  ApiPlatformDomainLifecycleRouteImport.update({
+    id: '/api/platform/domain-lifecycle',
+    path: '/api/platform/domain-lifecycle',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPlatformDomainsRoute = ApiPlatformDomainsRouteImport.update({
   id: '/api/platform/domains',
   path: '/api/platform/domains',
@@ -304,6 +318,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/staus': typeof StausRoute
+  '/.well-known/plugpix-routing': typeof DotwellKnownPlugpixRoutingRoute
   '/api/access-check': typeof ApiAccessCheckRoute
   '/app/$section': typeof AppSectionRoute
   '/clinica/$section': typeof ClinicaSectionRoute
@@ -345,6 +360,7 @@ export interface FileRoutesByFullPath {
   '/api/platform/device-registration-version': typeof ApiPlatformDeviceRegistrationVersionRoute
   '/api/platform/device-registration-versions': typeof ApiPlatformDeviceRegistrationVersionsRoute
   '/api/platform/domain-audit': typeof ApiPlatformDomainAuditRoute
+  '/api/platform/domain-lifecycle': typeof ApiPlatformDomainLifecycleRoute
   '/api/platform/domains': typeof ApiPlatformDomainsRoute
   '/api/platform/journey-policies': typeof ApiPlatformJourneyPoliciesRoute
 }
@@ -352,6 +368,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/staus': typeof StausRoute
+  '/.well-known/plugpix-routing': typeof DotwellKnownPlugpixRoutingRoute
   '/api/access-check': typeof ApiAccessCheckRoute
   '/app/$section': typeof AppSectionRoute
   '/clinica/$section': typeof ClinicaSectionRoute
@@ -393,6 +410,7 @@ export interface FileRoutesByTo {
   '/api/platform/device-registration-version': typeof ApiPlatformDeviceRegistrationVersionRoute
   '/api/platform/device-registration-versions': typeof ApiPlatformDeviceRegistrationVersionsRoute
   '/api/platform/domain-audit': typeof ApiPlatformDomainAuditRoute
+  '/api/platform/domain-lifecycle': typeof ApiPlatformDomainLifecycleRoute
   '/api/platform/domains': typeof ApiPlatformDomainsRoute
   '/api/platform/journey-policies': typeof ApiPlatformJourneyPoliciesRoute
 }
@@ -401,6 +419,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/staus': typeof StausRoute
+  '/.well-known/plugpix-routing': typeof DotwellKnownPlugpixRoutingRoute
   '/api/access-check': typeof ApiAccessCheckRoute
   '/app/$section': typeof AppSectionRoute
   '/clinica/$section': typeof ClinicaSectionRoute
@@ -442,6 +461,7 @@ export interface FileRoutesById {
   '/api/platform/device-registration-version': typeof ApiPlatformDeviceRegistrationVersionRoute
   '/api/platform/device-registration-versions': typeof ApiPlatformDeviceRegistrationVersionsRoute
   '/api/platform/domain-audit': typeof ApiPlatformDomainAuditRoute
+  '/api/platform/domain-lifecycle': typeof ApiPlatformDomainLifecycleRoute
   '/api/platform/domains': typeof ApiPlatformDomainsRoute
   '/api/platform/journey-policies': typeof ApiPlatformJourneyPoliciesRoute
 }
@@ -451,6 +471,7 @@ export interface FileRouteTypes {
     | '/'
     | '/login'
     | '/staus'
+    | '/.well-known/plugpix-routing'
     | '/api/access-check'
     | '/app/$section'
     | '/clinica/$section'
@@ -492,6 +513,7 @@ export interface FileRouteTypes {
     | '/api/platform/device-registration-version'
     | '/api/platform/device-registration-versions'
     | '/api/platform/domain-audit'
+    | '/api/platform/domain-lifecycle'
     | '/api/platform/domains'
     | '/api/platform/journey-policies'
   fileRoutesByTo: FileRoutesByTo
@@ -499,6 +521,7 @@ export interface FileRouteTypes {
     | '/'
     | '/login'
     | '/staus'
+    | '/.well-known/plugpix-routing'
     | '/api/access-check'
     | '/app/$section'
     | '/clinica/$section'
@@ -540,6 +563,7 @@ export interface FileRouteTypes {
     | '/api/platform/device-registration-version'
     | '/api/platform/device-registration-versions'
     | '/api/platform/domain-audit'
+    | '/api/platform/domain-lifecycle'
     | '/api/platform/domains'
     | '/api/platform/journey-policies'
   id:
@@ -547,6 +571,7 @@ export interface FileRouteTypes {
     | '/'
     | '/login'
     | '/staus'
+    | '/.well-known/plugpix-routing'
     | '/api/access-check'
     | '/app/$section'
     | '/clinica/$section'
@@ -588,6 +613,7 @@ export interface FileRouteTypes {
     | '/api/platform/device-registration-version'
     | '/api/platform/device-registration-versions'
     | '/api/platform/domain-audit'
+    | '/api/platform/domain-lifecycle'
     | '/api/platform/domains'
     | '/api/platform/journey-policies'
   fileRoutesById: FileRoutesById
@@ -596,6 +622,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LoginRoute: typeof LoginRoute
   StausRoute: typeof StausRoute
+  DotwellKnownPlugpixRoutingRoute: typeof DotwellKnownPlugpixRoutingRoute
   ApiAccessCheckRoute: typeof ApiAccessCheckRoute
   AppSectionRoute: typeof AppSectionRoute
   ClinicaSectionRoute: typeof ClinicaSectionRoute
@@ -637,6 +664,7 @@ export interface RootRouteChildren {
   ApiPlatformDeviceRegistrationVersionRoute: typeof ApiPlatformDeviceRegistrationVersionRoute
   ApiPlatformDeviceRegistrationVersionsRoute: typeof ApiPlatformDeviceRegistrationVersionsRoute
   ApiPlatformDomainAuditRoute: typeof ApiPlatformDomainAuditRoute
+  ApiPlatformDomainLifecycleRoute: typeof ApiPlatformDomainLifecycleRoute
   ApiPlatformDomainsRoute: typeof ApiPlatformDomainsRoute
   ApiPlatformJourneyPoliciesRoute: typeof ApiPlatformJourneyPoliciesRoute
 }
@@ -662,6 +690,13 @@ declare module '@tanstack/react-router' {
       path: '/staus'
       fullPath: '/staus'
       preLoaderRoute: typeof StausRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.well-known/plugpix-routing': {
+      id: '/.well-known/plugpix-routing'
+      path: '/.well-known/plugpix-routing'
+      fullPath: '/.well-known/plugpix-routing'
+      preLoaderRoute: typeof DotwellKnownPlugpixRoutingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/access-check': {
@@ -951,6 +986,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPlatformDomainAuditRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/platform/domain-lifecycle': {
+      id: '/api/platform/domain-lifecycle'
+      path: '/api/platform/domain-lifecycle'
+      fullPath: '/api/platform/domain-lifecycle'
+      preLoaderRoute: typeof ApiPlatformDomainLifecycleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/platform/domains': {
       id: '/api/platform/domains'
       path: '/api/platform/domains'
@@ -972,6 +1014,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LoginRoute: LoginRoute,
   StausRoute: StausRoute,
+  DotwellKnownPlugpixRoutingRoute: DotwellKnownPlugpixRoutingRoute,
   ApiAccessCheckRoute: ApiAccessCheckRoute,
   AppSectionRoute: AppSectionRoute,
   ClinicaSectionRoute: ClinicaSectionRoute,
@@ -1018,6 +1061,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPlatformDeviceRegistrationVersionsRoute:
     ApiPlatformDeviceRegistrationVersionsRoute,
   ApiPlatformDomainAuditRoute: ApiPlatformDomainAuditRoute,
+  ApiPlatformDomainLifecycleRoute: ApiPlatformDomainLifecycleRoute,
   ApiPlatformDomainsRoute: ApiPlatformDomainsRoute,
   ApiPlatformJourneyPoliciesRoute: ApiPlatformJourneyPoliciesRoute,
 }
