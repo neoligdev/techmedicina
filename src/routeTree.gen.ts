@@ -54,6 +54,7 @@ import { Route as ApiPlatformDeviceRegistrationVersionRouteImport } from './rout
 import { Route as ApiPlatformDeviceRegistrationVersionsRouteImport } from './routes/api/platform/device-registration-versions'
 import { Route as ApiPlatformDomainAuditRouteImport } from './routes/api/platform/domain-audit'
 import { Route as ApiPlatformDomainsRouteImport } from './routes/api/platform/domains'
+import { Route as ApiPlatformJourneyPoliciesRouteImport } from './routes/api/platform/journey-policies'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -292,6 +293,12 @@ const ApiPlatformDomainsRoute = ApiPlatformDomainsRouteImport.update({
   path: '/api/platform/domains',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPlatformJourneyPoliciesRoute =
+  ApiPlatformJourneyPoliciesRouteImport.update({
+    id: '/api/platform/journey-policies',
+    path: '/api/platform/journey-policies',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -339,6 +346,7 @@ export interface FileRoutesByFullPath {
   '/api/platform/device-registration-versions': typeof ApiPlatformDeviceRegistrationVersionsRoute
   '/api/platform/domain-audit': typeof ApiPlatformDomainAuditRoute
   '/api/platform/domains': typeof ApiPlatformDomainsRoute
+  '/api/platform/journey-policies': typeof ApiPlatformJourneyPoliciesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -386,6 +394,7 @@ export interface FileRoutesByTo {
   '/api/platform/device-registration-versions': typeof ApiPlatformDeviceRegistrationVersionsRoute
   '/api/platform/domain-audit': typeof ApiPlatformDomainAuditRoute
   '/api/platform/domains': typeof ApiPlatformDomainsRoute
+  '/api/platform/journey-policies': typeof ApiPlatformJourneyPoliciesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -434,6 +443,7 @@ export interface FileRoutesById {
   '/api/platform/device-registration-versions': typeof ApiPlatformDeviceRegistrationVersionsRoute
   '/api/platform/domain-audit': typeof ApiPlatformDomainAuditRoute
   '/api/platform/domains': typeof ApiPlatformDomainsRoute
+  '/api/platform/journey-policies': typeof ApiPlatformJourneyPoliciesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -483,6 +493,7 @@ export interface FileRouteTypes {
     | '/api/platform/device-registration-versions'
     | '/api/platform/domain-audit'
     | '/api/platform/domains'
+    | '/api/platform/journey-policies'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -530,6 +541,7 @@ export interface FileRouteTypes {
     | '/api/platform/device-registration-versions'
     | '/api/platform/domain-audit'
     | '/api/platform/domains'
+    | '/api/platform/journey-policies'
   id:
     | '__root__'
     | '/'
@@ -577,6 +589,7 @@ export interface FileRouteTypes {
     | '/api/platform/device-registration-versions'
     | '/api/platform/domain-audit'
     | '/api/platform/domains'
+    | '/api/platform/journey-policies'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -625,6 +638,7 @@ export interface RootRouteChildren {
   ApiPlatformDeviceRegistrationVersionsRoute: typeof ApiPlatformDeviceRegistrationVersionsRoute
   ApiPlatformDomainAuditRoute: typeof ApiPlatformDomainAuditRoute
   ApiPlatformDomainsRoute: typeof ApiPlatformDomainsRoute
+  ApiPlatformJourneyPoliciesRoute: typeof ApiPlatformJourneyPoliciesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -944,6 +958,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPlatformDomainsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/platform/journey-policies': {
+      id: '/api/platform/journey-policies'
+      path: '/api/platform/journey-policies'
+      fullPath: '/api/platform/journey-policies'
+      preLoaderRoute: typeof ApiPlatformJourneyPoliciesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -998,6 +1019,7 @@ const rootRouteChildren: RootRouteChildren = {
     ApiPlatformDeviceRegistrationVersionsRoute,
   ApiPlatformDomainAuditRoute: ApiPlatformDomainAuditRoute,
   ApiPlatformDomainsRoute: ApiPlatformDomainsRoute,
+  ApiPlatformJourneyPoliciesRoute: ApiPlatformJourneyPoliciesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

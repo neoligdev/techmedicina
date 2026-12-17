@@ -17,6 +17,7 @@ export const navigation: Record<Area, NavigationItem[]> = {
     { slug: "dispositivos", label: "Dispositivos", icon: "devices" },
     { slug: "financeiro", label: "Financeiro", icon: "finance" },
     { slug: "escudos", label: "Biblioteca de Escudos", icon: "shield", group: "Jornada" },
+    { slug: "jornada-pesos", label: "Pesos da JORNADA", icon: "sparkles", group: "Jornada" },
     { slug: "simulador", label: "Simulador", icon: "sparkles", group: "Configurações" },
     { slug: "inovacoes", label: "Inovações", icon: "sparkles", group: "Configurações" },
     { slug: "privacidade", label: "Privacidade", icon: "shield", group: "Configurações" },

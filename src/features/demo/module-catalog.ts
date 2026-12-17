@@ -226,6 +226,19 @@ add(
   ["Visualização", "Sanitização de SVG", "Versionamento", "Publicação oficial"],
   "Gerenciar Escudos",
 );
+add(
+  "super-admin",
+  "jornada-pesos",
+  "Pesos da JORNADA",
+  "Jornada",
+  "sparkles",
+  "Versões imutáveis da matriz de pesos da JORNADA, com simulação, justificativa, ativação explícita e auditoria.",
+  "11.4",
+  "content",
+  ["Versão", "Situação clínica"],
+  ["jornada-v1.0 (provisória)"],
+  ["Criação", "Simulação", "Ativação explícita", "Auditoria"],
+);
 
 add(
   "clinica",

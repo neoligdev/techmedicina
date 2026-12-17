@@ -9,6 +9,7 @@ import { ShieldsLibraryPage } from "@/features/super-admin/shields";
 import { DeviceRegistrationWorkspace } from "@/features/devices/registration-workspace";
 import { BlogDraftWorkspace } from "@/features/blog/draft-workspace";
 import { DomainsPage } from "@/features/super-admin/domains";
+import { JourneyPoliciesPage } from "@/features/super-admin/journey-policies";
 
 export const Route = createFileRoute("/super-admin/$section")({
   loader: ({ params }) => {
@@ -52,6 +53,9 @@ function SectionPage() {
   }
   if (slug === "simulador") {
     return <SimulatorPage />;
+  }
+  if (slug === "jornada-pesos") {
+    return <JourneyPoliciesPage />;
   }
   if (slug === "escudos") {
     return <ShieldsLibraryPage />;

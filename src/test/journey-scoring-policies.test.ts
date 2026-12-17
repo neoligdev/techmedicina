@@ -54,6 +54,7 @@ describe("Migração 052 — políticas da JORNADA versionadas pelo Super ADM", 
       "014_journey_shields.sql",
       "050_shield_transition_hardening.sql",
       "052_journey_scoring_policies.sql",
+      "054_journey_policy_audit_read.sql",
     ])
       await db.exec(
         await readFile(new URL(`../../database/migrations/${file}`, import.meta.url), "utf8"),
@@ -182,5 +183,21 @@ describe("Migração 052 — políticas da JORNADA versionadas pelo Super ADM", 
     const policy = journeyPolicyFromRecord(active);
     expect(policy).toEqual({ ...JOURNEY_POLICY_V1_0, rulesVersion: "jornada-v1.1" });
     expect(() => journeyPolicyFromRecord({ ...(active as object), state: "retired" })).toThrow();
+  });
+  it("054: trilha de auditoria legível só pelo Super ADM, mais recente primeiro", async () => {
+    await as("user", superAdmin);
+    const audit = (
+      await db.query<{ r: { action: string; rulesVersion: string; reason: string }[] }>(
+        "SELECT public.tm_list_journey_policy_audit(50) AS r",
+      )
+    ).rows[0]!.r;
+    expect(audit.length).toBeGreaterThan(0);
+    expect(audit[0]!.action).toBe("activate");
+    expect(audit.every((item) => item.reason.length >= 10)).toBe(true);
+    expect(await code(db.query("SELECT public.tm_list_journey_policy_audit(0)"))).toBe("22023");
+    await as("user", doctor);
+    expect(await code(db.query("SELECT public.tm_list_journey_policy_audit(10)"))).toBe("42501");
+    await as("service");
+    expect(await code(db.query("SELECT public.tm_list_journey_policy_audit(10)"))).toBe("42501");
   });
 });
