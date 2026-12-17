@@ -2914,5 +2914,5 @@ Atualizado em 17/12/2026. Gerado a partir do catálogo; verde descreve somente o
 
 - **Status**: 🟢 Concluído no escopo descrito
 - **Autores**: Claude Code
-- **Entregue**: Plano em docs/PLANO_HOMOLOGACAO_WHITE_LABEL_20261217.md: lotes D–H (cadeia de domínio 017–026, 043, 027–029, 053, 054), DNS, TLS, segredos, autenticação, cadastro sintético e testes de isolamento entre duas clínicas.
-- **Próximo Passo**: Aguardando aprovação do proprietário e decisões da seção 9 do plano.
+- **Entregue**: Plano em docs/PLANO_HOMOLOGACAO_WHITE_LABEL_20261217.md: lotes D–I (cadeia de domínio 017–026, 043, 027–029, 054; 053 em lote próprio I) preparados e simulados localmente (scripts/build-cloud-batches-dh.mjs, database/cloud-batches/lote-d..i, sondas e reversões testadas), DNS, TLS, segredos, autenticação, cadastro sintético e testes de isolamento entre duas clínicas.
+- **Próximo Passo**: Comparar as impressões digitais no Cloud (somente leitura) e pedir autorização específica para aplicar D–H; I só com a publicação da develop.

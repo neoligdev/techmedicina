@@ -1,0 +1,142 @@
+{
+  "base": {
+    "cloudAfterC": {
+      "functions": "bfbbda4aed4ff569dab5001512e6ee33",
+      "relations": "ea1ddeb818fbb9cca02a6b520be7ba32",
+      "functionCount": 43,
+      "appliedAt": "2026-12-17",
+      "verified": "fingerprint idêntico à simulação; sonda sem falhas"
+    },
+    "structure": "e93cbf656aa673a6fe0204e1b0cf1f2c"
+  },
+  "d": {
+    "sources": {
+      "017_domain_challenges.sql": "6959445293fc16a7527ee1ec02e5caf780236e2a7dcb559e806f3791cc95eaa7",
+      "018_domain_dns_observations.sql": "ce24344e6ba68ba5b2a6839158786a3b043fc0f1cf5c75fdd5b8d6e6f9fd2586",
+      "019_domain_dns_proof_read.sql": "b2f38f00363d2bdd19587dc858c38365dda5654e05c4e98cce775b8289aa0a73"
+    },
+    "apply": "c3893df20802e7b5e1073460f58c24cea5bbf0ca322073cedad279c7dc43c389",
+    "rollback": "dfe31abd0124e14268921f2053879ca0014cf4066b3a8af82487009282a2bf6c",
+    "expectedBefore": {
+      "functions": "bfbbda4aed4ff569dab5001512e6ee33",
+      "relations": "ea1ddeb818fbb9cca02a6b520be7ba32",
+      "structure": "e93cbf656aa673a6fe0204e1b0cf1f2c",
+      "function_count": 43
+    },
+    "expectedAfter": {
+      "functions": "9e61df38c91180310feb19d6b71150a8",
+      "relations": "9c515514dc9675684f963b3bf7936ff4",
+      "structure": "8b041d201946b5dd33712cef288da227",
+      "function_count": 47
+    },
+    "probe": "2adfc75c2e16b3d0ff0c14559caadc4a835190674192b6468ad653cd7eee08a1"
+  },
+  "e": {
+    "sources": {
+      "020_domain_routing_persistence.sql": "c7872a252927d766fe069553c07edd07fe3e78b54462813dbd348f36e7d739fa",
+      "021_domain_routing_reads.sql": "7c137342c69bd84b604c0cc15c67e437441c143326722fe1ed1faa5336319ac4",
+      "022_domain_routing_key_revocation.sql": "a3c803cf05db593a44e98c9b2a7b8eb39284d066d55074ca969aab3bba43b4e1",
+      "023_domain_routing_key_audit_read.sql": "c77a5094e3519c391156d865582fced4c19f2246299ec4c2905525fcad8e1adb",
+      "024_domain_routing_key_inventory.sql": "e252c2891b988b654ed5fed1d763b16c8d8a9afe95954ecbc0650046e028bbb4"
+    },
+    "apply": "0c8ed6f0aca1d379287b78a335838b5aef3445d739199a8281a16a265fe776e5",
+    "rollback": "f3be605fa18ded66568ed68d9ac361f097051707de80a035b5d4f8dde6e48503",
+    "expectedBefore": {
+      "functions": "9e61df38c91180310feb19d6b71150a8",
+      "relations": "9c515514dc9675684f963b3bf7936ff4",
+      "structure": "8b041d201946b5dd33712cef288da227",
+      "function_count": 47
+    },
+    "expectedAfter": {
+      "functions": "f6c77ca88bbf17635ba0dfd65e865b09",
+      "relations": "7405bbcc30ffd839d5ee58c89414b1eb",
+      "structure": "eb2c57d44d35adbb43ec193ebd508174",
+      "function_count": 55
+    },
+    "probe": "d163485737a7944addb5cfde340919d53440e95389f0a90bf2f49fea90ad2719"
+  },
+  "f": {
+    "sources": {
+      "025_domain_activation.sql": "66d74522b5b57a0d430cb080b65e6136b76b1daa8bf835947d7bd9df4f88ded4",
+      "026_patient_journey_host_lookup.sql": "38a4693651fda126f68f9111ca8213d8d46b19a2753e68898055f8cf9c9edd74",
+      "043_patient_hydration_host_lookup.sql": "5dc14093ec53244a3392edff9b808682bfa66e15f0bd3a5eeed2bd54c36b5ae1"
+    },
+    "apply": "93cd39cc9635668925edaecef485528c45d44a1c24fb70ad935d344f2cb1873f",
+    "rollback": "85df802bb8208bb1166344ffa0229270fb7f321860b95a72b524973a5339d588",
+    "expectedBefore": {
+      "functions": "f6c77ca88bbf17635ba0dfd65e865b09",
+      "relations": "7405bbcc30ffd839d5ee58c89414b1eb",
+      "structure": "eb2c57d44d35adbb43ec193ebd508174",
+      "function_count": 55
+    },
+    "expectedAfter": {
+      "functions": "33e0060aba4bcd36549116a7b5355f52",
+      "relations": "55696c454b2692ad771c321d1a2ecda5",
+      "structure": "d9356604f5fe8b024f2f7ea5ea2de894",
+      "function_count": 58
+    },
+    "probe": "2fcb19130a1667213dc4e011c6b02ee38b2144e32a5cd57eba6af9b3944e515d"
+  },
+  "g": {
+    "sources": {
+      "027_journey_own_self_report_history.sql": "fbe2400240e61ef56a75ea642d25f2fc3c33942295ad3b1cd7321f599b1e26bc",
+      "028_journey_own_goals.sql": "2d531abe1cf34e543c942cc60eadc2490540c2bad9009e7faea23eeded1303df",
+      "029_journey_own_self_report_status.sql": "8d64178e2612df4644faf05017f8855dfa043b4f92c4a99de73b1f601b08d0a8"
+    },
+    "apply": "519895f00717d22883d50e6d5ffdf7480cfd7d22a308ceef0a241e4d84735016",
+    "rollback": "840adf73d9e675554e3808adeceae29ed430def858e248f2f55db1407f0dd8c8",
+    "expectedBefore": {
+      "functions": "33e0060aba4bcd36549116a7b5355f52",
+      "relations": "55696c454b2692ad771c321d1a2ecda5",
+      "structure": "d9356604f5fe8b024f2f7ea5ea2de894",
+      "function_count": 58
+    },
+    "expectedAfter": {
+      "functions": "867fb3a4e152ff67ab08aa0dbd7814f1",
+      "relations": "55696c454b2692ad771c321d1a2ecda5",
+      "structure": "a137bf472de38c914c02cde1c0f2e6b8",
+      "function_count": 61
+    },
+    "probe": "ff8a44ba4e828ccafbdff05ea23e4c0438c6b07ae5c2eaba538ab65907af5fc6"
+  },
+  "h": {
+    "sources": {
+      "054_journey_policy_audit_read.sql": "500b4cb21d1cb4568521842641ce75165aef3f1b32d5b0bc392982cedfee2970"
+    },
+    "apply": "cfb628ed857a05a4490ae247102d442144161eead566f57fedfdc6b37edbd457",
+    "rollback": "9da16e7f23df8aaa093375fecef17ce94de3c5fcdbe702c1b5cd7c8f3250ceae",
+    "expectedBefore": {
+      "functions": "867fb3a4e152ff67ab08aa0dbd7814f1",
+      "relations": "55696c454b2692ad771c321d1a2ecda5",
+      "structure": "a137bf472de38c914c02cde1c0f2e6b8",
+      "function_count": 61
+    },
+    "expectedAfter": {
+      "functions": "b0b3daa0a8a383ec0de46ba8ce472d17",
+      "relations": "55696c454b2692ad771c321d1a2ecda5",
+      "structure": "a137bf472de38c914c02cde1c0f2e6b8",
+      "function_count": 62
+    },
+    "probe": "0a5ed3ea8ecfef00195cfb32f59ce1945b8134e5d31461a0a52766d086646f55"
+  },
+  "i": {
+    "sources": {
+      "053_journey_declared_outcome.sql": "5e0a9f26bffd657adf667dc042cd2011fafe14a1708901cfe76d0549cd4942d7"
+    },
+    "apply": "bf5c7f86c03c264c788d1dbe6d15a268a19241873ff371746576b5818ddbadd2",
+    "rollback": "d9697ff956be751b9c61df325ad9051e0d8558eca5fef041174054bcae32ffc2",
+    "expectedBefore": {
+      "functions": "b0b3daa0a8a383ec0de46ba8ce472d17",
+      "relations": "55696c454b2692ad771c321d1a2ecda5",
+      "structure": "a137bf472de38c914c02cde1c0f2e6b8",
+      "function_count": 62
+    },
+    "expectedAfter": {
+      "functions": "263c213c5f992bcec182d46e7674e4c5",
+      "relations": "55696c454b2692ad771c321d1a2ecda5",
+      "structure": "00ff5cf6b472d47976ed8516659d2240",
+      "function_count": 64
+    },
+    "probe": "3624e64a46bd4fb2812e8d161b7c6ff2446cb0be1bc4d7e2cfc3d129654a7998"
+  }
+}

@@ -88,7 +88,31 @@ function verifier(
     },
   );
 }
+// Modo "cloud" (domain-routing-cloud-simulation.test.ts): mesmo roteiro sobre o estado do Cloud (base + lotes
+// A/B/C, privilégios padrão do Cloud) com os pacotes remotos D–H aplicados exatamente como serão enviados.
+const CLOUD_MODE = process.env["TM_DOMAIN_DB_MODE"] === "cloud";
 beforeAll(async () => {
+  if (CLOUD_MODE) {
+    // @ts-expect-error módulo .mjs de script, sem tipos
+    const { cloudStateDb } = await import("../../scripts/build-cloud-batches-dh.mjs");
+    db = (await cloudStateDb()) as PGlite;
+    for (const id of ["d", "e", "f", "g", "h", "i"])
+      await db.exec(
+        await readFile(
+          new URL(`../../database/cloud-batches/lote-${id}.sql`, import.meta.url),
+          "utf8",
+        ),
+      );
+    await db.query(
+      "INSERT INTO public.tm_platform_operators(user_id,role,is_active) VALUES($1,'super_admin',true)",
+      [operator],
+    );
+    // A auditoria de clínicas (002) exige operador autenticado.
+    await db.query("SELECT set_config('request.jwt.claim.sub',$1,false)", [operator]);
+    await db.query("INSERT INTO public.tm_clinics(id,name) VALUES($1,'Synthetic QA')", [clinic]);
+    await db.query("SELECT set_config('request.jwt.claim.sub','',false)");
+    return;
+  }
   db = new PGlite();
   await db.exec(`CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN; CREATE SCHEMA auth;
     CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
@@ -128,7 +152,7 @@ beforeAll(async () => {
     "INSERT INTO public.tm_platform_operators(user_id,role,is_active) VALUES($1,'super_admin',true)",
     [operator],
   );
-}, 30000);
+}, 120000);
 beforeEach(async () => {
   await db.exec("RESET ROLE; UPDATE public.tm_platform_operators SET is_active=true");
   await user();
@@ -776,6 +800,8 @@ async function activate(revision = domain.revision, actor = operator, targetProj
 it("activates only from a current consumed proof and active clinic, increments revision and audits once", async () => {
   await verifier()(identity, domain.id);
   await db.exec("RESET ROLE");
+  // Com a 002 (estado do Cloud) a alteração de clínica é auditada e exige operador autenticado.
+  await db.query("SELECT set_config('request.jwt.claim.sub',$1,false)", [operator]);
   await db.query("UPDATE public.tm_clinics SET is_active=true WHERE id=$1", [clinic]);
   const saved = await activate();
   expect(saved).toMatchObject({ status: "active", revision: domain.revision + 1 });
@@ -796,11 +822,15 @@ it("activates only from a current consumed proof and active clinic, increments r
 });
 it("does not activate without receipt, with foreign project, stale revision, inactive clinic or revoked key", async () => {
   await db.exec("RESET ROLE");
+  // Com a 002 (estado do Cloud) a alteração de clínica é auditada e exige operador autenticado.
+  await db.query("SELECT set_config('request.jwt.claim.sub',$1,false)", [operator]);
   await db.query("UPDATE public.tm_clinics SET is_active=false WHERE id=$1", [clinic]);
   await expect(activate()).rejects.toMatchObject({ code: "40001" });
   await verifier()(identity, domain.id);
   await db.exec("RESET ROLE");
   await expect(activate()).rejects.toMatchObject({ code: "40001" });
+  // Com a 002 (estado do Cloud) a alteração de clínica é auditada e exige operador autenticado.
+  await db.query("SELECT set_config('request.jwt.claim.sub',$1,false)", [operator]);
   await db.query("UPDATE public.tm_clinics SET is_active=true WHERE id=$1", [clinic]);
   await expect(activate(domain.revision, operator, clinic)).rejects.toMatchObject({
     code: "40001",
@@ -820,6 +850,8 @@ it("does not activate without receipt, with foreign project, stale revision, ina
 it("denies browser activation even with valid proofs and rolls back activation if audit fails", async () => {
   await verifier()(identity, domain.id);
   await db.exec("RESET ROLE");
+  // Com a 002 (estado do Cloud) a alteração de clínica é auditada e exige operador autenticado.
+  await db.query("SELECT set_config('request.jwt.claim.sub',$1,false)", [operator]);
   await db.query("UPDATE public.tm_clinics SET is_active=true WHERE id=$1", [clinic]);
   for (const role of ["anon", "authenticated"]) {
     await user(operator, role);
@@ -850,6 +882,8 @@ it("denies browser activation even with valid proofs and rolls back activation i
 it("rejects activation after expiry of persisted routing proof and leaves no activation", async () => {
   await verifier()(identity, domain.id);
   await db.exec("RESET ROLE");
+  // Com a 002 (estado do Cloud) a alteração de clínica é auditada e exige operador autenticado.
+  await db.query("SELECT set_config('request.jwt.claim.sub',$1,false)", [operator]);
   await db.query("UPDATE public.tm_clinics SET is_active=true WHERE id=$1", [clinic]);
   vi.useFakeTimers();
   vi.setSystemTime(new Date(Date.parse(challenge.expiresAt) + 1000));
@@ -867,6 +901,8 @@ it("rejects activation after expiry of persisted routing proof and leaves no act
 async function activatePatientHost() {
   await verifier()(identity, domain.id);
   await db.exec("RESET ROLE");
+  // Com a 002 (estado do Cloud) a alteração de clínica é auditada e exige operador autenticado.
+  await db.query("SELECT set_config('request.jwt.claim.sub',$1,false)", [operator]);
   await db.query("UPDATE public.tm_clinics SET is_active=true WHERE id=$1", [clinic]);
   await activate();
   const uid = randomUUID(),
@@ -937,10 +973,14 @@ it("refuses incomplete active flags, inactive patient/clinic, expired proofs and
   expect(await lookupPatientHost()).toBeNull();
   await db.exec("RESET ROLE");
   await db.query("UPDATE public.tm_patients SET is_active=true WHERE id=$1", [pid]);
+  // Com a 002 (estado do Cloud) a alteração de clínica é auditada e exige operador autenticado.
+  await db.query("SELECT set_config('request.jwt.claim.sub',$1,false)", [operator]);
   await db.query("UPDATE public.tm_clinics SET is_active=false WHERE id=$1", [clinic]);
   await user(uid);
   expect(await lookupPatientHost()).toBeNull();
   await db.exec("RESET ROLE");
+  // Com a 002 (estado do Cloud) a alteração de clínica é auditada e exige operador autenticado.
+  await db.query("SELECT set_config('request.jwt.claim.sub',$1,false)", [operator]);
   await db.query("UPDATE public.tm_clinics SET is_active=true WHERE id=$1", [clinic]);
   vi.useFakeTimers();
   vi.setSystemTime(new Date(Date.parse(challenge.expiresAt) + 1000));

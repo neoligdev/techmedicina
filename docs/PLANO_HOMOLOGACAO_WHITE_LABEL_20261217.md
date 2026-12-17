@@ -34,11 +34,14 @@ Mesmo método dos lotes A/B/C: simulação PGlite com as impressões digitais re
 | D    | 017, 018, 019                                                                                               | Desafio e prova DNS                                              | 006/007 (já no Cloud) |
 | E    | 020, 021, 022, 023, 024                                                                                     | Chaves de roteamento privadas e auditoria                        | D                     |
 | F    | 025, 026, 043                                                                                               | Ativação do domínio e descoberta do paciente pelo domínio        | E                     |
-| G    | 027, 028, 029, 053                                                                                          | Histórico, metas e status do paciente; "Realizei / Não realizei" | F e 008–012           |
+| G    | 027, 028, 029                                                                                               | Histórico, metas e status do paciente                            | F e 008–012           |
 | H    | 054                                                                                                         | Leitura da auditoria de políticas JORNADA no painel do Super ADM | 052                   |
+| I    | 053                                                                                                         | "Realizei / Não realizei" (só junto com a publicação da develop) | G                     |
 | Fora | 015/016 (agenda), 030–033 (blog), 036–040 (contratos e dispositivos), 046–049 (lembretes e evolução médica) | Não são necessárias para a primeira homologação                  | —                     |
 
 Cada lote será proposto com o seu pacote, hash, simulação e reversão antes da aplicação, como foi feito em A/B/C.
+
+> Atualização (17/12/2026): a 053 saiu do lote G para um lote próprio (I). Os validadores estritos da `main` publicada recusariam o novo campo `outcome` nos eventos e no histórico; por isso a 053 só deve ser aplicada junto com a publicação do código da develop. Pacotes, hashes e resultados em `docs/CLOUD_LOTES_D_I_PREPARACAO_20261217.md`.
 
 ## 4. Domínio, DNS e TLS
 
@@ -81,7 +84,7 @@ Todos os nomes e dados são fictícios e marcados como homologação.
 ## 8. Ordem de execução proposta
 
 1. Aprovar este plano e responder às decisões da seção 9.
-2. Preparar e simular os lotes D–H (local, sem custo e sem efeito remoto).
+2. Preparar e simular os lotes D–I (local, sem custo e sem efeito remoto). ✅ Concluído em 17/12/2026.
 3. Pedir autorização específica para aplicar D–H no Cloud.
 4. Configurar DNS (proprietário) e ativar o domínio de homologação.
 5. Criar as contas e o cadastro sintético.
