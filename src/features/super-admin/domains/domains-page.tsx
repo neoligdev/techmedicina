@@ -29,6 +29,7 @@ import { DomainDnsInstructions } from "./domain-dns-instructions";
 import { DomainTlsCard } from "./domain-tls-card";
 import { DomainAuditModal } from "./domain-audit-modal";
 import { DomainReservationForm } from "./domain-reservation-form";
+import { DomainLifecyclePanel } from "./domain-lifecycle-panel";
 import {
   formatDomainEnvironment,
   isValidClinicUuid,
@@ -88,6 +89,7 @@ export function DomainsPage({
   const [activeDnsDomain, setActiveDnsDomain] = useState<ReservedDomain | null>(null);
   const [activeTlsDomain, setActiveTlsDomain] = useState<ReservedDomain | null>(null);
   const [activeAuditDomain, setActiveAuditDomain] = useState<ReservedDomain | null>(null);
+  const [activeLifecycleDomain, setActiveLifecycleDomain] = useState<ReservedDomain | null>(null);
 
   const mounted = useRef(true);
 
@@ -618,6 +620,19 @@ export function DomainsPage({
                             type="button"
                             variant="outline"
                             size="sm"
+                            onClick={() => setActiveLifecycleDomain(domain)}
+                            className="h-7 text-[11px] px-2.5 gap-1"
+                            title="Ciclo de verificação e ativação"
+                            aria-label={`Ver ciclo de verificação de ${domain.hostname}`}
+                          >
+                            <CheckCircle2 size={12} />
+                            <span>Verificação</span>
+                          </Button>
+
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
                             onClick={() => setActiveDnsDomain(domain)}
                             className="h-7 text-[11px] px-2.5 gap-1"
                             title="Ver instruções de DNS TXT"
@@ -699,6 +714,31 @@ export function DomainsPage({
           )}
         </CardContent>
       </Card>
+
+      {/* Ciclo de verificação: desafio DNS, roteamento, recibo e ativação (endpoints White Label) */}
+      {activeLifecycleDomain && (
+        <div className="relative animate-in fade-in duration-200">
+          <div className="flex items-center justify-between mb-2">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Ciclo de verificação
+            </h4>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={() => setActiveLifecycleDomain(null)}
+              className="text-xs h-7"
+            >
+              Fechar ciclo de verificação
+            </Button>
+          </div>
+          <DomainLifecyclePanel
+            key={activeLifecycleDomain.id}
+            domain={activeLifecycleDomain}
+            token={token}
+          />
+        </div>
+      )}
 
       {/* Painel Contextual de DNS TXT */}
       {activeDnsDomain && (
