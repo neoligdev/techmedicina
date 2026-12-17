@@ -137,3 +137,19 @@ describe("a ferramenta nunca escreve no dispositivo", () => {
     expect(src).not.toMatch(/fetch\(|XMLHttpRequest|WebSocket|sendBeacon/);
   });
 });
+
+describe("versão em arquivo único", () => {
+  it("está atualizada em relação aos fontes e mantém a rede bloqueada", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { resolve } = await import("node:path");
+    const scriptPath: string = resolve(process.cwd(), "scripts/build-h59-standalone.mjs");
+    const mod = (await import(/* @vite-ignore */ scriptPath)) as {
+      buildStandalone: () => string;
+      STANDALONE_PATH: string;
+    };
+    const committed = readFileSync(mod.STANDALONE_PATH, "utf8");
+    expect(committed).toBe(mod.buildStandalone());
+    expect(committed).toContain("connect-src 'none'");
+    expect(committed).not.toMatch(/writeValue|fetch\(|XMLHttpRequest|WebSocket/);
+  });
+});

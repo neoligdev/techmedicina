@@ -1,0 +1,531 @@
+<!-- Arquivo gerado por scripts/build-h59-standalone.mjs. Não editar à mão. -->
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'sha256-wWgW1ht9uizX8bnsP1SvZU27FANLGpTqbWU5aXpnj3U='; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'none'"
+    />
+    <title>Diagnóstico BLE — pulseira H59 (somente leitura)</title>
+    <style>
+      body {
+        font:
+          15px/1.45 system-ui,
+          sans-serif;
+        margin: 0 auto;
+        max-width: 960px;
+        padding: 16px;
+        color: #1b1f24;
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0 0 4px;
+      }
+      .aviso {
+        background: #fff4e5;
+        border: 1px solid #f0c27a;
+        padding: 10px 12px;
+        border-radius: 6px;
+        margin: 12px 0;
+      }
+      textarea {
+        width: 100%;
+        min-height: 60px;
+        font:
+          13px ui-monospace,
+          monospace;
+        box-sizing: border-box;
+      }
+      button {
+        font: inherit;
+        padding: 6px 12px;
+        margin: 4px 6px 4px 0;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      .svc {
+        border: 1px solid #d0d7de;
+        border-radius: 6px;
+        margin: 10px 0;
+        padding: 8px 12px;
+      }
+      .chr {
+        margin: 6px 0 6px 12px;
+        font-size: 13px;
+      }
+      code,
+      pre {
+        font:
+          12px ui-monospace,
+          monospace;
+      }
+      pre#log {
+        background: #f6f8fa;
+        border: 1px solid #d0d7de;
+        padding: 8px;
+        max-height: 320px;
+        overflow: auto;
+        white-space: pre-wrap;
+      }
+      .muted {
+        color: #57606a;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Diagnóstico BLE da pulseira H59</h1>
+    <p class="muted">
+      Ferramenta local de bancada. Não envia nada para a internet, não grava no dispositivo e não
+      altera firmware.
+    </p>
+
+    <div class="aviso">
+      <strong>Somente leitura.</strong> A ferramenta lê características padrão do Bluetooth SIG
+      (Device Information, Battery, Heart Rate) e lista o resto sem interpretar. Ao clicar em "Ouvir
+      notificações", o navegador ativa a assinatura padrão de notificações (descritor CCCD), o único
+      efeito no dispositivo. Use apenas um dispositivo de teste, sem dados de pacientes.
+    </div>
+
+    <p id="suporte"></p>
+
+    <label for="uuids"
+      >UUIDs de serviços adicionais, opcional (ex.: os vistos no nRF Connect). O Web Bluetooth só dá
+      acesso a serviços declarados antes da conexão.</label
+    >
+    <textarea id="uuids" placeholder="ex.: 0000fee7-0000-1000-8000-00805f9b34fb, fee7"></textarea>
+    <label><input type="checkbox" id="filtro" /> Filtrar pelo prefixo do nome:</label>
+    <input id="prefixo" value="H59" size="10" />
+
+    <div>
+      <button id="conectar">Procurar e conectar</button>
+      <button id="desconectar" disabled>Desconectar</button>
+      <button id="exportar" disabled>Exportar registro (JSON)</button>
+    </div>
+
+    <h2>Resumo</h2>
+    <ul id="resumo">
+      <li class="muted">Conecte a pulseira para ver o que ela expõe.</li>
+    </ul>
+
+    <h2>Anotações</h2>
+    <p class="muted">
+      Registre o que você fez na pulseira (ex.: "abri a tela de frequência", "comecei a caminhar").
+      A anotação entra no relatório com horário, para cruzar com as notificações.
+    </p>
+    <input id="nota" size="50" placeholder="o que você fez agora" />
+    <button id="anotar">Anotar</button>
+
+    <div id="servicos"></div>
+    <h2>Registro</h2>
+    <pre id="log"></pre>
+
+    <script type="module">
+"use strict";
+// Parsers e utilidades GATT para a ferramenta de diagnóstico da pulseira H59.
+// Somente características PADRÃO publicadas pelo Bluetooth SIG (GATT Specification
+// Supplement / Assigned Numbers). Nada aqui é específico do fabricante: serviços
+// desconhecidos são apenas listados e registrados em hexadecimal, sem interpretação.
+
+const BASE_UUID_SUFFIX = "-0000-1000-8000-00805f9b34fb";
+
+/** Serviços padrão que a ferramenta sabe ler. */
+const STANDARD_SERVICES = Object.freeze({
+  device_information: 0x180a,
+  battery_service: 0x180f,
+  heart_rate: 0x180d,
+});
+
+/** Características padrão interpretadas. */
+const STANDARD_CHARACTERISTICS = Object.freeze({
+  0x2a29: { name: "manufacturer_name", kind: "utf8" },
+  0x2a24: { name: "model_number", kind: "utf8" },
+  0x2a25: { name: "serial_number", kind: "utf8", sensitive: true },
+  0x2a27: { name: "hardware_revision", kind: "utf8" },
+  0x2a26: { name: "firmware_revision", kind: "utf8" },
+  0x2a28: { name: "software_revision", kind: "utf8" },
+  0x2a19: { name: "battery_level", kind: "battery" },
+  0x2a37: { name: "heart_rate_measurement", kind: "heart_rate" },
+  0x2a38: { name: "body_sensor_location", kind: "body_sensor_location" },
+});
+
+const BODY_SENSOR_LOCATIONS = ["other", "chest", "wrist", "finger", "hand", "ear_lobe", "foot"];
+
+/** Converte um UUID de 16 bits, 32 bits ou 128 bits para a forma canônica de 128 bits. */
+function normalizeUuid(input) {
+  if (typeof input === "number") {
+    if (!Number.isInteger(input) || input < 0 || input > 0xffffffff) return null;
+    return input.toString(16).padStart(8, "0") + BASE_UUID_SUFFIX;
+  }
+  if (typeof input !== "string") return null;
+  const s = input.trim().toLowerCase().replace(/^0x/, "");
+  if (/^[0-9a-f]{4}$/.test(s)) return "0000" + s + BASE_UUID_SUFFIX;
+  if (/^[0-9a-f]{8}$/.test(s)) return s + BASE_UUID_SUFFIX;
+  if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(s)) return s;
+  return null;
+}
+
+/** Retorna o número de 16 bits se o UUID estiver na base do SIG; senão null. */
+function shortUuid(uuid) {
+  const n = normalizeUuid(uuid);
+  if (!n || !n.endsWith(BASE_UUID_SUFFIX) || !n.startsWith("0000")) return null;
+  return parseInt(n.slice(4, 8), 16);
+}
+
+/** Lê a lista de UUIDs colada pelo usuário (vírgula, espaço ou quebra de linha). */
+function parseUuidList(text) {
+  const valid = [];
+  const invalid = [];
+  for (const token of String(text ?? "").split(/[\s,;]+/)) {
+    if (!token) continue;
+    const n = normalizeUuid(token);
+    if (n) {
+      if (!valid.includes(n)) valid.push(n);
+    } else invalid.push(token);
+  }
+  return { valid, invalid };
+}
+
+function toBytes(data) {
+  if (data instanceof Uint8Array) return data;
+  if (data instanceof ArrayBuffer) return new Uint8Array(data);
+  if (ArrayBuffer.isView(data))
+    return new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
+  if (Array.isArray(data)) return Uint8Array.from(data);
+  throw new TypeError("dados BLE inválidos");
+}
+
+function bytesToHex(data) {
+  return Array.from(toBytes(data), (b) => b.toString(16).padStart(2, "0")).join(" ");
+}
+
+function parseUtf8(data) {
+  return new TextDecoder("utf-8", { fatal: false }).decode(toBytes(data)).replace(/\0+$/, "");
+}
+
+/** Battery Level (0x2A19): uint8, 0–100 %. */
+function parseBatteryLevel(data) {
+  const b = toBytes(data);
+  if (b.length < 1) return { ok: false, error: "vazio" };
+  const v = b[0];
+  if (v > 100) return { ok: false, error: "fora_da_faixa", raw: v };
+  return { ok: true, percent: v };
+}
+
+/** Body Sensor Location (0x2A38): uint8 enumerado. */
+function parseBodySensorLocation(data) {
+  const b = toBytes(data);
+  if (b.length < 1) return { ok: false, error: "vazio" };
+  const loc = BODY_SENSOR_LOCATIONS[b[0]];
+  return loc ? { ok: true, location: loc } : { ok: true, location: "reserved", raw: b[0] };
+}
+
+/**
+ * Heart Rate Measurement (0x2A37).
+ * flags bit0: formato (0 = uint8, 1 = uint16); bits1-2: contato do sensor;
+ * bit3: energia gasta presente (uint16, kJ); bit4: intervalos RR presentes
+ * (uint16 cada, resolução 1/1024 s). Little-endian.
+ */
+function parseHeartRateMeasurement(data) {
+  const b = toBytes(data);
+  if (b.length < 2) return { ok: false, error: "curto" };
+  const flags = b[0];
+  const hr16 = (flags & 0x01) !== 0;
+  const contactSupported = (flags & 0x04) !== 0;
+  const contactDetected = (flags & 0x02) !== 0;
+  const energyPresent = (flags & 0x08) !== 0;
+  const rrPresent = (flags & 0x10) !== 0;
+  let i = 1;
+  const need = (n) => i + n <= b.length;
+  let bpm;
+  if (hr16) {
+    if (!need(2)) return { ok: false, error: "curto" };
+    bpm = b[i] | (b[i + 1] << 8);
+    i += 2;
+  } else {
+    bpm = b[i];
+    i += 1;
+  }
+  let energyKj = null;
+  if (energyPresent) {
+    if (!need(2)) return { ok: false, error: "curto" };
+    energyKj = b[i] | (b[i + 1] << 8);
+    i += 2;
+  }
+  const rrMs = [];
+  if (rrPresent) {
+    if ((b.length - i) % 2 !== 0) return { ok: false, error: "rr_incompleto" };
+    while (i < b.length) {
+      const raw = b[i] | (b[i + 1] << 8);
+      rrMs.push(Math.round((raw * 1000) / 1024));
+      i += 2;
+    }
+  }
+  return {
+    ok: true,
+    bpm,
+    sensorContact: contactSupported
+      ? contactDetected
+        ? "detected"
+        : "not_detected"
+      : "unsupported",
+    energyKj,
+    rrMs,
+  };
+}
+
+/** Interpreta uma característica padrão; para as desconhecidas, retorna só o hex. */
+function decodeCharacteristic(uuid, data) {
+  const short = shortUuid(uuid);
+  const spec = short !== null ? STANDARD_CHARACTERISTICS[short] : undefined;
+  const hex = bytesToHex(data);
+  if (!spec) return { known: false, hex };
+  let value;
+  switch (spec.kind) {
+    case "utf8":
+      value = parseUtf8(data);
+      break;
+    case "battery":
+      value = parseBatteryLevel(data);
+      break;
+    case "heart_rate":
+      value = parseHeartRateMeasurement(data);
+      break;
+    case "body_sensor_location":
+      value = parseBodySensorLocation(data);
+      break;
+    default:
+      value = null;
+  }
+  return { known: true, name: spec.name, sensitive: spec.sensitive === true, value, hex };
+}
+
+/** Lista as propriedades declaradas de uma característica (BluetoothCharacteristicProperties). */
+function describeProperties(props) {
+  const names = [
+    "broadcast",
+    "read",
+    "writeWithoutResponse",
+    "write",
+    "notify",
+    "indicate",
+    "authenticatedSignedWrites",
+    "reliableWrite",
+    "writableAuxiliaries",
+  ];
+  return names.filter((n) => props && props[n] === true);
+}
+
+/** Mascara valores sensíveis (ex.: número de série) antes de exportar. */
+function maskSensitive(text) {
+  const s = String(text ?? "");
+  if (s.length <= 4) return "****";
+  return "*".repeat(s.length - 4) + s.slice(-4);
+}
+
+
+const $ = (id) => document.getElementById(id);
+const session = {
+  startedAt: new Date().toISOString(),
+  userAgent: navigator.userAgent,
+  device: null,
+  services: [],
+  events: [],
+};
+let device = null;
+
+function log(type, detail) {
+  const entry = { at: new Date().toISOString(), type, ...detail };
+  session.events.push(entry);
+  $("log").textContent += `${entry.at} ${type} ${JSON.stringify(detail)}\n`;
+  $("log").scrollTop = $("log").scrollHeight;
+}
+
+function safeValue(decoded) {
+  if (decoded.known && decoded.sensitive)
+    return { ...decoded, value: maskSensitive(String(decoded.value)), hex: "(oculto)" };
+  return decoded;
+}
+
+if (!("bluetooth" in navigator)) {
+  $("suporte").textContent =
+    "Este navegador não oferece Web Bluetooth. Use Chrome ou Edge no Android, Windows, macOS ou Linux. iOS/Safari não suporta.";
+  $("conectar").disabled = true;
+} else {
+  $("suporte").textContent =
+    "Web Bluetooth disponível. A página precisa ser aberta via https:// ou http://localhost.";
+}
+
+$("conectar").addEventListener("click", async () => {
+  const { valid, invalid } = parseUuidList($("uuids").value);
+  if (invalid.length) log("uuid_ignorado", { invalid });
+  const optionalServices = [...Object.values(STANDARD_SERVICES), ...valid];
+  const prefix = $("prefixo").value.trim();
+  const options =
+    $("filtro").checked && prefix
+      ? { filters: [{ namePrefix: prefix }], optionalServices }
+      : { acceptAllDevices: true, optionalServices };
+  try {
+    device = await navigator.bluetooth.requestDevice(options);
+    session.device = { name: device.name ?? null };
+    log("dispositivo_escolhido", { name: device.name ?? null });
+    device.addEventListener("gattserverdisconnected", () => {
+      log("desconectado", {});
+      $("desconectar").disabled = true;
+    });
+    const server = await device.gatt.connect();
+    log("conectado", {});
+    $("desconectar").disabled = false;
+    $("exportar").disabled = false;
+    await enumerate(server);
+  } catch (err) {
+    log("erro", { name: err?.name, message: err?.message });
+  }
+});
+
+$("anotar").addEventListener("click", () => {
+  const text = $("nota").value.trim().slice(0, 300);
+  if (!text) return;
+  log("anotacao", { text });
+  $("nota").value = "";
+});
+
+$("desconectar").addEventListener("click", () => device?.gatt?.disconnect());
+
+$("exportar").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(session, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `h59-diagnostico-${session.startedAt.replace(/[:.]/g, "-")}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+async function enumerate(server) {
+  const container = $("servicos");
+  container.textContent = "";
+  session.services = [];
+  let services = [];
+  try {
+    services = await server.getPrimaryServices();
+  } catch (err) {
+    log("erro_servicos", { name: err?.name, message: err?.message });
+    return;
+  }
+  for (const service of services) {
+    const svcRecord = { uuid: service.uuid, characteristics: [] };
+    session.services.push(svcRecord);
+    const box = document.createElement("div");
+    box.className = "svc";
+    box.innerHTML = `<strong>Serviço</strong> <code></code>`;
+    box.querySelector("code").textContent = service.uuid;
+    container.appendChild(box);
+    let chars = [];
+    try {
+      chars = await service.getCharacteristics();
+    } catch (err) {
+      log("erro_caracteristicas", { service: service.uuid, message: err?.message });
+    }
+    for (const ch of chars) {
+      const props = describeProperties(ch.properties);
+      const rec = { uuid: ch.uuid, properties: props };
+      svcRecord.characteristics.push(rec);
+      const row = document.createElement("div");
+      row.className = "chr";
+      const label = document.createElement("code");
+      label.textContent = `${ch.uuid} [${props.join(", ")}]`;
+      row.appendChild(label);
+      const out = document.createElement("div");
+      out.className = "muted";
+      row.appendChild(out);
+      box.appendChild(row);
+
+      const decodedProbe = decodeCharacteristic(ch.uuid, new Uint8Array());
+      if (props.includes("read") && decodedProbe.known) {
+        try {
+          const v = await ch.readValue();
+          const d = safeValue(decodeCharacteristic(ch.uuid, v));
+          rec.read = d;
+          out.textContent = JSON.stringify(d);
+          log("leitura", { characteristic: ch.uuid, decoded: d });
+        } catch (err) {
+          log("erro_leitura", { characteristic: ch.uuid, message: err?.message });
+        }
+      } else if (props.includes("read")) {
+        const btn = document.createElement("button");
+        btn.textContent = "Ler (hex)";
+        btn.addEventListener("click", async () => {
+          try {
+            const v = await ch.readValue();
+            const d = decodeCharacteristic(ch.uuid, v);
+            out.textContent = d.hex;
+            log("leitura", { characteristic: ch.uuid, decoded: d });
+          } catch (err) {
+            log("erro_leitura", { characteristic: ch.uuid, message: err?.message });
+          }
+        });
+        row.appendChild(btn);
+      }
+      if (props.includes("notify") || props.includes("indicate")) {
+        const btn = document.createElement("button");
+        btn.textContent = "Ouvir notificações";
+        btn.addEventListener("click", async () => {
+          try {
+            ch.addEventListener("characteristicvaluechanged", (ev) => {
+              const d = safeValue(decodeCharacteristic(ch.uuid, ev.target.value));
+              out.textContent = d.known ? JSON.stringify(d.value) : d.hex;
+              log("notificacao", { characteristic: ch.uuid, decoded: d });
+            });
+            await ch.startNotifications();
+            btn.disabled = true;
+            log("notificacoes_ativadas", { characteristic: ch.uuid });
+          } catch (err) {
+            log("erro_notificacao", { characteristic: ch.uuid, message: err?.message });
+          }
+        });
+        row.appendChild(btn);
+      }
+    }
+  }
+  log("enumeracao_concluida", { services: session.services.length });
+  renderSummary();
+}
+
+const STANDARD_LABELS = {
+  device_information: "Informações do dispositivo (0x180A)",
+  battery_service: "Bateria (0x180F)",
+  heart_rate: "Frequência cardíaca padrão (0x180D)",
+};
+
+function renderSummary() {
+  const found = new Set(session.services.map((s) => s.uuid));
+  const ul = $("resumo");
+  ul.textContent = "";
+  const add = (text) => {
+    const li = document.createElement("li");
+    li.textContent = text;
+    ul.appendChild(li);
+  };
+  const standard = [];
+  for (const [key, short] of Object.entries(STANDARD_SERVICES)) {
+    const present = found.has(normalizeUuid(short));
+    standard.push({ service: key, present });
+    add(`${STANDARD_LABELS[key] ?? key}: ${present ? "ENCONTRADO" : "não encontrado"}`);
+  }
+  const standardUuids = new Set(Object.values(STANDARD_SERVICES).map((v) => normalizeUuid(v)));
+  const others = session.services.filter((s) => !standardUuids.has(s.uuid));
+  add(
+    others.length
+      ? `Outros serviços liberados (não interpretados): ${others.length} — ${others.map((s) => s.uuid).join(", ")}`
+      : "Outros serviços: nenhum liberado. Para vê-los, liste os UUIDs em chrome://bluetooth-internals e cole no campo acima.",
+  );
+  session.summary = { standard, otherServices: others.map((s) => s.uuid) };
+}
+
+</script>
+  </body>
+</html>

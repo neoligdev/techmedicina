@@ -1,5 +1,6 @@
 import {
   STANDARD_SERVICES,
+  normalizeUuid,
   decodeCharacteristic,
   describeProperties,
   maskSensitive,
@@ -63,6 +64,13 @@ $("conectar").addEventListener("click", async () => {
   } catch (err) {
     log("erro", { name: err?.name, message: err?.message });
   }
+});
+
+$("anotar").addEventListener("click", () => {
+  const text = $("nota").value.trim().slice(0, 300);
+  if (!text) return;
+  log("anotacao", { text });
+  $("nota").value = "";
 });
 
 $("desconectar").addEventListener("click", () => device?.gatt?.disconnect());
@@ -163,4 +171,36 @@ async function enumerate(server) {
     }
   }
   log("enumeracao_concluida", { services: session.services.length });
+  renderSummary();
+}
+
+const STANDARD_LABELS = {
+  device_information: "Informações do dispositivo (0x180A)",
+  battery_service: "Bateria (0x180F)",
+  heart_rate: "Frequência cardíaca padrão (0x180D)",
+};
+
+function renderSummary() {
+  const found = new Set(session.services.map((s) => s.uuid));
+  const ul = $("resumo");
+  ul.textContent = "";
+  const add = (text) => {
+    const li = document.createElement("li");
+    li.textContent = text;
+    ul.appendChild(li);
+  };
+  const standard = [];
+  for (const [key, short] of Object.entries(STANDARD_SERVICES)) {
+    const present = found.has(normalizeUuid(short));
+    standard.push({ service: key, present });
+    add(`${STANDARD_LABELS[key] ?? key}: ${present ? "ENCONTRADO" : "não encontrado"}`);
+  }
+  const standardUuids = new Set(Object.values(STANDARD_SERVICES).map((v) => normalizeUuid(v)));
+  const others = session.services.filter((s) => !standardUuids.has(s.uuid));
+  add(
+    others.length
+      ? `Outros serviços liberados (não interpretados): ${others.length} — ${others.map((s) => s.uuid).join(", ")}`
+      : "Outros serviços: nenhum liberado. Para vê-los, liste os UUIDs em chrome://bluetooth-internals e cole no campo acima.",
+  );
+  session.summary = { standard, otherServices: others.map((s) => s.uuid) };
 }
