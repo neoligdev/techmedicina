@@ -104,3 +104,12 @@ it("ativa explicitamente e confere a versão devolvida", async () => {
     ).status,
   ).toBe(503);
 });
+it("sem a RPC 054 no ambiente o painel lista versões e marca auditoria indisponível", async () => {
+  const rpc = vi.fn(async (_c: unknown, name: string) => {
+    if (name === "tm_list_journey_policy_audit") throw new Error("PGRST202");
+    return [policy];
+  });
+  const handlers = createJourneyPolicyHandlers(async () => superAdmin as never, rpc);
+  const response = await handlers.GET(new Request("https://local.test/x"));
+  expect(await response.json()).toEqual({ policies: [policy], audit: null });
+});

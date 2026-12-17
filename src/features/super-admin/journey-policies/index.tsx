@@ -147,7 +147,9 @@ export function JourneyPoliciesPage({ api: injected }: { api?: JourneyPolicyApi 
           <CardTitle>Auditoria</CardTitle>
         </CardHeader>
         <CardContent>
-          {overview?.audit.length ? (
+          {overview && overview.audit === null ? (
+            <p>Trilha de auditoria indisponível neste ambiente (requer a migração 054).</p>
+          ) : overview?.audit?.length ? (
             <ul className="space-y-2">
               {overview.audit.map((entry) => (
                 <li key={entry.id} className="text-sm">

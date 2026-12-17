@@ -32,10 +32,14 @@ export function createJourneyPolicyHandlers<C extends { identity: AuthenticatedI
           .array(journeyPolicyVersionSchema)
           .max(500)
           .parse(await rpc(context, "tm_list_journey_scoring_policies", {}));
-        const audit = z
-          .array(journeyPolicyAuditEntrySchema)
-          .max(500)
-          .parse(await rpc(context, "tm_list_journey_policy_audit", { p_limit: 200 }));
+        // A trilha (054) é opcional: sem ela o painel continua listando versões.
+        const audit = await rpc(context, "tm_list_journey_policy_audit", { p_limit: 200 }).then(
+          (value) => z.array(journeyPolicyAuditEntrySchema).max(500).parse(value),
+          (error: unknown) => {
+            if (error instanceof AuthError && error.status !== 400) throw error;
+            return null;
+          },
+        );
         return Response.json({ policies, audit }, { headers });
       }
       const command = journeyPolicyCommandSchema.safeParse(await readBoundedJson(request, 8192));

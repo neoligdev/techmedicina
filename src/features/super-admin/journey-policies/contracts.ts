@@ -33,7 +33,8 @@ export type JourneyPolicyAuditEntry = z.infer<typeof journeyPolicyAuditEntrySche
 export const journeyPolicyOverviewSchema = z
   .object({
     policies: z.array(journeyPolicyVersionSchema).max(500),
-    audit: z.array(journeyPolicyAuditEntrySchema).max(500),
+    /** null enquanto a RPC de leitura da auditoria (054) não existir no ambiente. */
+    audit: z.array(journeyPolicyAuditEntrySchema).max(500).nullable(),
   })
   .strict();
 
