@@ -1,0 +1,29 @@
+{
+  "capturedAt": "2026-12-17",
+  "source": "Lovable Cloud 75200069 (somente leitura), PostgreSQL 17.11",
+  "fingerprint": {
+    "functions": "bfbbda4aed4ff569dab5001512e6ee33",
+    "relations": "ea1ddeb818fbb9cca02a6b520be7ba32",
+    "structure": "e93cbf656aa673a6fe0204e1b0cf1f2c",
+    "function_count": 43
+  },
+  "rowCounts": {
+    "tm_admin_audit": 3,
+    "tm_clinic_branding": 1,
+    "tm_clinic_domains": 1,
+    "tm_clinics": 1,
+    "tm_domain_audit": 1,
+    "tm_platform_operators": 1,
+    "all_other_public_tables": 0
+  },
+  "existingRowsTouchedByConstraintChanges": {
+    "tm_clinic_domains.status": ["pending_verification"],
+    "tm_domain_audit.action": ["domain_reserved"],
+    "tm_clinics.is_active": [false]
+  },
+  "constraintsReplacedByBatchF": {
+    "tm_clinic_domains_status_check": "CHECK ((status = 'pending_verification'::text))",
+    "tm_domain_audit_action_check": "CHECK ((action = 'domain_reserved'::text))"
+  },
+  "note": "Os lotes D–H não alteram nenhuma linha existente; a 025 apenas amplia duas restrições. A reversão (lote-*-reversao.sql) restaura as definições acima."
+}

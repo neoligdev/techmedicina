@@ -98,8 +98,8 @@ export const CLOUD_BASE = [
 ];
 
 /** Banco simulado no estado atual do Cloud (base + lotes A/B/C). */
-export async function cloudStateDb() {
-  const db = new PGlite();
+export async function cloudStateDb(Engine = PGlite) {
+  const db = new Engine();
   await db.exec(CLOUD_ROLES_SQL);
   for (const number of CLOUD_BASE) await db.exec(read(`database/migrations/${fileFor(number)}`));
   for (const id of ["a", "b", "c"]) await db.exec(read(`database/cloud-batches/lote-${id}.sql`));
