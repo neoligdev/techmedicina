@@ -125,6 +125,11 @@ export const journeyScoreEventSchema = z
     occurredAt: z.string().datetime(),
     receivedAt: z.string().datetime().optional(),
     quantity: z.number().positive().optional(),
+    /**
+     * Resultado declarado: "done" (realizei) ou "not_done" (não realizei). A ausência de registro é
+     * "não informado" e nunca é convertida em "não realizei".
+     */
+    outcome: z.enum(["done", "not_done"]).optional(),
   })
   .strict();
 
@@ -160,6 +165,14 @@ export const journeyScoreBreakdownSchema = z
     evidenceCount: z.number().int().nonnegative(),
     sources: z.array(z.string()),
     reason: z.string().optional(),
+    /**
+     * Situação de adesão para leitura clínica: confirmada (realizei), parcial, não adesão declarada
+     * (não realizei), desconhecida (sem informação) ou não aplicável. "unknown" nunca significa
+     * descumprimento comprovado.
+     */
+    adherence: z
+      .enum(["confirmed", "partial", "declared_not_done", "unknown", "not_applicable"])
+      .optional(),
   })
   .strict();
 

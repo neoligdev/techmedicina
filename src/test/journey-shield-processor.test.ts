@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { InMemoryShieldRepository } from "@/features/journey/shield-repository";
 import { JOURNEY_POLICY_V1_0, totalPolicyWeight } from "@/lib/journey/journey-policy";
+import { ADHERENCE_LABELS, summarizeAdherence } from "@/lib/journey/adherence";
 import {
   JourneyScopeError,
   journeyWindowDates,
@@ -305,5 +306,82 @@ describe("JORNADA v1.0 (política provisória do proprietário)", () => {
         new InMemoryShieldRepository(),
       ),
     ).rejects.toThrow();
+  });
+});
+
+describe("JORNADA v1.0 — protocolo e adesão declarada", () => {
+  const ids = {
+    checkIn: "42000000-0000-4000-8000-000000000001",
+    protocol: "42000000-0000-4000-8000-000000000002",
+    activity: "42000000-0000-4000-8000-000000000003",
+  };
+  const goal = (id: string, kind: "check_in" | "protocol" | "activity") => ({
+    id,
+    clinicId: clinic,
+    patientId: patient,
+    kind,
+    effectiveFrom: "2026-01-01T00:00:00.000Z",
+  });
+  const days = journeyWindowDates("2026-12-14");
+  const mark = (goalId: string, outcome: "done" | "not_done" = "done") =>
+    days.map((day) => ({ ...event(goalId, `${day}T15:00:00.000Z`), outcome }));
+  const run = (goals: ReturnType<typeof goal>[], events: ReturnType<typeof mark>) =>
+    processJourneyShieldWindow(
+      input({ policy: JOURNEY_POLICY_V1_0, goals, events }),
+      new InMemoryShieldRepository(),
+    );
+
+  it("sem protocolo vinculado, o peso de protocolo sai do denominador e 100 continua alcançável", async () => {
+    const result = await run([goal(ids.checkIn, "check_in")], mark(ids.checkIn));
+    for (const day of result.dailyScores) expect(day.score).toBe(100);
+    expect(result.dailyScores[0]!.breakdown.map((b) => b.kind)).toEqual(["check_in"]);
+  });
+
+  it("com protocolo vinculado e não informado, ele conta no denominador sem virar não adesão", async () => {
+    const result = await run(
+      [goal(ids.checkIn, "check_in"), goal(ids.protocol, "protocol")],
+      mark(ids.checkIn),
+    );
+    for (const day of result.dailyScores) expect(day.score).toBe(50);
+    const summary = summarizeAdherence(result.dailyScores);
+    expect(summary.find((s) => s.goalId === ids.protocol)!.days).toMatchObject({
+      unknown: 7,
+      declared_not_done: 0,
+    });
+  });
+
+  it("'Não realizei' é participação: o dia é avaliável, a meta não pontua e fica como não adesão declarada", async () => {
+    const result = await run([goal(ids.activity, "activity")], mark(ids.activity, "not_done"));
+    for (const day of result.dailyScores) {
+      expect(day.status).toBe("evaluated");
+      expect(day.score).toBe(0);
+      expect(day.breakdown[0]!.adherence).toBe("declared_not_done");
+    }
+    expect(result.outcome).toBe("evaluated");
+    const summary = summarizeAdherence(result.dailyScores)[0]!;
+    expect(summary.days.declared_not_done).toBe(7);
+    expect(ADHERENCE_LABELS.unknown).toBe("Não informado");
+  });
+
+  it("'Realizei' prevalece sobre 'Não realizei' no mesmo dia (correção do paciente)", async () => {
+    const result = await run(
+      [goal(ids.activity, "activity")],
+      [...mark(ids.activity, "not_done"), ...mark(ids.activity, "done")],
+    );
+    for (const day of result.dailyScores) expect(day.score).toBe(100);
+  });
+
+  it("falha de sincronização aparece como tal no resumo, não como não informado", async () => {
+    const result = await processJourneyShieldWindow(
+      input({
+        policy: JOURNEY_POLICY_V1_0,
+        goals: [goal(ids.activity, "activity")],
+        events: mark(ids.activity),
+        syncFailureDates: days.slice(6),
+      }),
+      new InMemoryShieldRepository(),
+    );
+    const summary = summarizeAdherence(result.dailyScores)[0]!;
+    expect(summary.days).toMatchObject({ confirmed: 6, sync_failure: 1, unknown: 0 });
   });
 });

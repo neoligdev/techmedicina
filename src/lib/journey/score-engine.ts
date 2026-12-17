@@ -258,15 +258,18 @@ export function calculateDailyJourneyScore(
 
     // Meta é elegível para o dia!
     const goalEvents = validEventsForPatient.filter((e) => e.goalId === goal.id);
+    // Todo registro informado conta como participação; só "realizei" contribui para o cumprimento.
     const evidenceCount = goalEvents.length;
     const sources = Array.from(new Set(goalEvents.map((e) => e.source)));
+    const doneEvents = goalEvents.filter((e) => e.outcome !== "not_done");
+    const declaredNotDone = doneEvents.length === 0 && evidenceCount > 0;
 
     let completionRatio = 0;
 
-    if (evidenceCount > 0) {
+    if (doneEvents.length > 0) {
       if (goal.targetValue && goal.targetValue > 0) {
         // Meta com progresso cumulativo proporcional (ex: 2000 ml de água)
-        const totalQuantity = goalEvents.reduce(
+        const totalQuantity = doneEvents.reduce(
           (acc, e) => acc + (e.quantity && e.quantity > 0 ? e.quantity : 1),
           0,
         );
@@ -293,11 +296,20 @@ export function calculateDailyJourneyScore(
       contributedWeight: Math.round(contributed * 100) / 100,
       evidenceCount,
       sources,
+      adherence: isFulfilled
+        ? "confirmed"
+        : declaredNotDone
+          ? "declared_not_done"
+          : doneEvents.length > 0
+            ? "partial"
+            : "unknown",
       reason: isFulfilled
         ? "Meta integralmente cumprida"
-        : evidenceCount > 0
-          ? `Meta parcialmente cumprida (${Math.round(completionRatio * 100)}%)`
-          : "Nenhum registro para esta meta no dia avaliado",
+        : declaredNotDone
+          ? "Paciente informou que não realizou"
+          : doneEvents.length > 0
+            ? `Meta parcialmente cumprida (${Math.round(completionRatio * 100)}%)`
+            : "Sem informação para esta meta no dia avaliado (não equivale a descumprimento)",
     });
   }
 
