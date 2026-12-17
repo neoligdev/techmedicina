@@ -140,28 +140,46 @@ export function DomainLifecyclePanel({ domain, token, fetcher = fetch }: Props) 
   const stage = status?.stage;
   const current = STEPS.findIndex((s) => s.stage === stage);
   const canActivate =
-    stage === "routing_verified" && status?.keyring.activationEnabled && status.clinicActive === true;
+    stage === "routing_verified" &&
+    status?.keyring.activationEnabled &&
+    status.clinicActive === true;
 
   return (
     <Card className="border-border/60 bg-card/60 shadow-sm" data-testid="domain-lifecycle-panel">
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <div>
-            <CardTitle className="text-base font-semibold">Ciclo de verificação do domínio</CardTitle>
+            <CardTitle className="text-base font-semibold">
+              Ciclo de verificação do domínio
+            </CardTitle>
             <CardDescription className="text-xs">{domain.hostname}</CardDescription>
           </div>
-          <Button type="button" variant="outline" size="sm" className="h-8 text-xs gap-1" disabled={busy} onClick={() => void load()}>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="h-8 text-xs gap-1"
+            disabled={busy}
+            onClick={() => void load()}
+          >
             <RefreshCw size={12} /> Atualizar estado
           </Button>
         </div>
       </CardHeader>
       <CardContent className="space-y-4 text-sm">
         {error && (
-          <div role="alert" className="flex items-start gap-2 rounded-md border border-destructive/40 bg-destructive/10 p-2 text-xs text-destructive">
+          <div
+            role="alert"
+            className="flex items-start gap-2 rounded-md border border-destructive/40 bg-destructive/10 p-2 text-xs text-destructive"
+          >
             <ShieldAlert size={14} className="mt-0.5 shrink-0" /> {error}
           </div>
         )}
-        {notice && <p className="text-xs text-emerald-700" role="status">{notice}</p>}
+        {notice && (
+          <p className="text-xs text-emerald-700" role="status">
+            {notice}
+          </p>
+        )}
         {!status && !error && (
           <p className="text-xs text-muted-foreground flex items-center gap-1.5">
             <Loader2 size={12} className="animate-spin" /> Carregando estado…
@@ -171,18 +189,29 @@ export function DomainLifecyclePanel({ domain, token, fetcher = fetch }: Props) 
           <>
             <ol className="grid gap-1.5" aria-label="Etapas do domínio">
               {STEPS.map((step, i) => (
-                <li key={step.stage} className="flex items-center gap-2 text-xs" aria-current={i === current ? "step" : undefined}>
+                <li
+                  key={step.stage}
+                  className="flex items-center gap-2 text-xs"
+                  aria-current={i === current ? "step" : undefined}
+                >
                   {i < current || stage === "active" ? (
                     <CheckCircle2 size={14} className="text-emerald-600" />
                   ) : (
-                    <Circle size={14} className={i === current ? "text-primary" : "text-muted-foreground/50"} />
+                    <Circle
+                      size={14}
+                      className={i === current ? "text-primary" : "text-muted-foreground/50"}
+                    />
                   )}
-                  <span className={i === current ? "font-semibold" : "text-muted-foreground"}>{step.label}</span>
+                  <span className={i === current ? "font-semibold" : "text-muted-foreground"}>
+                    {step.label}
+                  </span>
                 </li>
               ))}
             </ol>
             {stage === "lease_expired" && (
-              <p className="text-xs text-amber-700">A concessão do domínio expirou. A renovação ainda não está disponível.</p>
+              <p className="text-xs text-amber-700">
+                A concessão do domínio expirou. A renovação ainda não está disponível.
+              </p>
             )}
             <p className="text-xs">
               <strong>Próxima ação:</strong> {NEXT_LABEL[status.nextAction] ?? status.nextAction}
@@ -213,7 +242,11 @@ export function DomainLifecyclePanel({ domain, token, fetcher = fetch }: Props) 
                 disabled={busy || !(stage === "reserved" || stage === "awaiting_dns")}
                 onClick={() =>
                   void run(
-                    { action: "issue_dns_challenge", domainId: domain.id, expectedRevision: status.domain.revision },
+                    {
+                      action: "issue_dns_challenge",
+                      domainId: domain.id,
+                      expectedRevision: status.domain.revision,
+                    },
                     "Desafio DNS emitido. Crie o registro TXT abaixo no provedor de DNS.",
                   )
                 }
@@ -226,7 +259,9 @@ export function DomainLifecyclePanel({ domain, token, fetcher = fetch }: Props) 
                 variant="outline"
                 className="h-8 text-xs"
                 disabled={busy || stage !== "awaiting_dns"}
-                onClick={() => void run({ action: "verify_dns", domainId: domain.id }, "DNS verificado.")}
+                onClick={() =>
+                  void run({ action: "verify_dns", domainId: domain.id }, "DNS verificado.")
+                }
               >
                 Verificar DNS
               </Button>
@@ -238,7 +273,11 @@ export function DomainLifecyclePanel({ domain, token, fetcher = fetch }: Props) 
                 disabled={busy || stage !== "dns_verified" || !status.dnsProof}
                 onClick={() =>
                   void run(
-                    { action: "issue_routing_challenge", domainId: domain.id, dnsChallengeId: status.dnsProof?.challengeId },
+                    {
+                      action: "issue_routing_challenge",
+                      domainId: domain.id,
+                      dnsChallengeId: status.dnsProof?.challengeId,
+                    },
                     "Desafio de roteamento emitido.",
                   )
                 }
@@ -251,7 +290,12 @@ export function DomainLifecyclePanel({ domain, token, fetcher = fetch }: Props) 
                 variant="outline"
                 className="h-8 text-xs"
                 disabled={busy || stage !== "awaiting_routing"}
-                onClick={() => void run({ action: "verify_routing", domainId: domain.id }, "Roteamento verificado.")}
+                onClick={() =>
+                  void run(
+                    { action: "verify_routing", domainId: domain.id },
+                    "Roteamento verificado.",
+                  )
+                }
               >
                 Verificar roteamento
               </Button>
@@ -264,7 +308,11 @@ export function DomainLifecyclePanel({ domain, token, fetcher = fetch }: Props) 
                 title={canActivate ? "Ativa o domínio" : NEXT_LABEL[status.nextAction]}
                 onClick={() => {
                   if (!status.routingReceipt) return;
-                  if (typeof window !== "undefined" && !window.confirm(`Ativar ${domain.hostname}?`)) return;
+                  if (
+                    typeof window !== "undefined" &&
+                    !window.confirm(`Ativar ${domain.hostname}?`)
+                  )
+                    return;
                   void run(
                     {
                       action: "activate",
@@ -281,12 +329,16 @@ export function DomainLifecyclePanel({ domain, token, fetcher = fetch }: Props) 
             </div>
             {stage === "awaiting_routing" && (
               <p className="text-[11px] text-muted-foreground">
-                A verificação de roteamento abre uma conexão HTTPS fixada no IP do domínio. Se o servidor publicado
-                responder indisponível, rode o verificador Node: <code>npx tsx scripts/white-label-verifier.ts verify-routing {domain.id}</code>.
+                A verificação de roteamento abre uma conexão HTTPS fixada no IP do domínio. Se o
+                servidor publicado responder indisponível, rode o verificador Node:{" "}
+                <code>npx tsx scripts/white-label-verifier.ts verify-routing {domain.id}</code>.
               </p>
             )}
             {(stage === "awaiting_dns" || challengeToken) && (
-              <DomainDnsInstructions domain={domain} {...(challengeToken ? { challengeToken } : {})} />
+              <DomainDnsInstructions
+                domain={domain}
+                {...(challengeToken ? { challengeToken } : {})}
+              />
             )}
           </>
         )}

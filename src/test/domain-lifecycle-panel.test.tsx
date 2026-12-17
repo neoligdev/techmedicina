@@ -23,7 +23,14 @@ const keyring = {
 
 function state(stage: string, extra: Record<string, unknown> = {}) {
   return {
-    domain: { id: domain.id, clinicId: domain.clinic_id, hostname: domain.hostname, environment: "clinic_portal", status: "pending_verification", revision: 3 },
+    domain: {
+      id: domain.id,
+      clinicId: domain.clinic_id,
+      hostname: domain.hostname,
+      environment: "clinic_portal",
+      status: "pending_verification",
+      revision: 3,
+    },
     clinicActive: false,
     dnsChallenge: null,
     dnsProof: null,
@@ -32,7 +39,13 @@ function state(stage: string, extra: Record<string, unknown> = {}) {
     activation: null,
     checkedAt: "2026-12-17T10:00:00Z",
     stage,
-    nextAction: { reserved: "issue_dns_challenge", awaiting_dns: "verify_dns", dns_verified: "issue_routing_challenge", routing_verified: "activation_disabled" }[stage] ?? "none",
+    nextAction:
+      {
+        reserved: "issue_dns_challenge",
+        awaiting_dns: "verify_dns",
+        dns_verified: "issue_routing_challenge",
+        routing_verified: "activation_disabled",
+      }[stage] ?? "none",
     keyring,
     ...extra,
   };
@@ -46,13 +59,23 @@ afterEach(cleanup);
 describe("DomainLifecyclePanel", () => {
   it("consulta o estado com o token e mostra a próxima ação", async () => {
     const fetcher = vi.fn(async () => json(state("reserved")));
-    render(<DomainLifecyclePanel domain={domain} token="tok" fetcher={fetcher as unknown as typeof fetch} />);
+    render(
+      <DomainLifecyclePanel
+        domain={domain}
+        token="tok"
+        fetcher={fetcher as unknown as typeof fetch}
+      />,
+    );
     expect(await screen.findByText("Emitir o desafio DNS")).toBeTruthy();
     const [url, init] = fetcher.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe(`/api/platform/domain-lifecycle?view=status&domainId=${domain.id}`);
     expect((init.headers as Record<string, string>)["Authorization"]).toBe("Bearer tok");
-    expect(screen.getByRole("button", { name: "Verificar DNS" }).hasAttribute("disabled")).toBe(true);
-    expect(screen.getByRole("button", { name: "Ativar domínio" }).hasAttribute("disabled")).toBe(true);
+    expect(screen.getByRole("button", { name: "Verificar DNS" }).hasAttribute("disabled")).toBe(
+      true,
+    );
+    expect(screen.getByRole("button", { name: "Ativar domínio" }).hasAttribute("disabled")).toBe(
+      true,
+    );
   });
 
   it("emite o desafio com a revisão atual e exibe o TXT emitido pelo servidor", async () => {
@@ -63,35 +86,68 @@ describe("DomainLifecyclePanel", () => {
         return json(
           {
             action: "issue_dns_challenge",
-            result: { record: { name: `_plugpix-verification.${domain.hostname}`, type: "TXT", value: "plugpix-domain-verification=abc123" } },
+            result: {
+              record: {
+                name: `_plugpix-verification.${domain.hostname}`,
+                type: "TXT",
+                value: "plugpix-domain-verification=abc123",
+              },
+            },
           },
           201,
         );
       }
       return json(state(issued ? "awaiting_dns" : "reserved"));
     });
-    render(<DomainLifecyclePanel domain={domain} token="tok" fetcher={fetcher as unknown as typeof fetch} />);
+    render(
+      <DomainLifecyclePanel
+        domain={domain}
+        token="tok"
+        fetcher={fetcher as unknown as typeof fetch}
+      />,
+    );
     fireEvent.click(await screen.findByRole("button", { name: "Emitir desafio DNS" }));
     await screen.findByText(/Desafio DNS emitido/);
-    const post = fetcher.mock.calls.find((c) => (c[1] as RequestInit | undefined)?.method === "POST")!;
+    const post = fetcher.mock.calls.find(
+      (c) => (c[1] as RequestInit | undefined)?.method === "POST",
+    )!;
     expect(JSON.parse(String((post[1] as RequestInit).body))).toEqual({
       action: "issue_dns_challenge",
       domainId: domain.id,
       expectedRevision: 3,
     });
-    await waitFor(() => expect(screen.getAllByText(/plugpix-domain-verification=abc123/).length).toBeGreaterThan(0));
-    expect(screen.getByRole("button", { name: "Verificar DNS" }).hasAttribute("disabled")).toBe(false);
+    await waitFor(() =>
+      expect(screen.getAllByText(/plugpix-domain-verification=abc123/).length).toBeGreaterThan(0),
+    );
+    expect(screen.getByRole("button", { name: "Verificar DNS" }).hasAttribute("disabled")).toBe(
+      false,
+    );
   });
 
   it("emite o desafio de roteamento a partir da prova DNS", async () => {
-    const proof = { challengeId: "00000000-0000-4000-8000-0000000000aa", revision: 3, verifiedAt: "2026-12-17T09:00:00Z", expiresAt: "2026-12-24T09:00:00Z" };
+    const proof = {
+      challengeId: "00000000-0000-4000-8000-0000000000aa",
+      revision: 3,
+      verifiedAt: "2026-12-17T09:00:00Z",
+      expiresAt: "2026-12-24T09:00:00Z",
+    };
     const fetcher = vi.fn(async (_url: string, init?: RequestInit) =>
-      init?.method === "POST" ? json({ action: "issue_routing_challenge", result: {} }, 201) : json(state("dns_verified", { dnsProof: proof })),
+      init?.method === "POST"
+        ? json({ action: "issue_routing_challenge", result: {} }, 201)
+        : json(state("dns_verified", { dnsProof: proof })),
     );
-    render(<DomainLifecyclePanel domain={domain} token="tok" fetcher={fetcher as unknown as typeof fetch} />);
+    render(
+      <DomainLifecyclePanel
+        domain={domain}
+        token="tok"
+        fetcher={fetcher as unknown as typeof fetch}
+      />,
+    );
     fireEvent.click(await screen.findByRole("button", { name: "Emitir desafio de roteamento" }));
     await screen.findByText("Desafio de roteamento emitido.");
-    const post = fetcher.mock.calls.find((c) => (c[1] as RequestInit | undefined)?.method === "POST")!;
+    const post = fetcher.mock.calls.find(
+      (c) => (c[1] as RequestInit | undefined)?.method === "POST",
+    )!;
     expect(JSON.parse(String((post[1] as RequestInit).body))).toEqual({
       action: "issue_routing_challenge",
       domainId: domain.id,
@@ -100,16 +156,39 @@ describe("DomainLifecyclePanel", () => {
   });
 
   it("mantém a ativação bloqueada enquanto desabilitada no servidor", async () => {
-    const receipt = { challengeId: "00000000-0000-4000-8000-0000000000bb", recordedAt: "2026-12-17T09:30:00Z", expiresAt: "2026-12-24T09:00:00Z", keyId: "hml-1" };
-    const fetcher = vi.fn(async () => json(state("routing_verified", { routingReceipt: receipt, clinicActive: true })));
-    render(<DomainLifecyclePanel domain={domain} token="tok" fetcher={fetcher as unknown as typeof fetch} />);
+    const receipt = {
+      challengeId: "00000000-0000-4000-8000-0000000000bb",
+      recordedAt: "2026-12-17T09:30:00Z",
+      expiresAt: "2026-12-24T09:00:00Z",
+      keyId: "hml-1",
+    };
+    const fetcher = vi.fn(async () =>
+      json(state("routing_verified", { routingReceipt: receipt, clinicActive: true })),
+    );
+    render(
+      <DomainLifecyclePanel
+        domain={domain}
+        token="tok"
+        fetcher={fetcher as unknown as typeof fetch}
+      />,
+    );
     expect(await screen.findByText(/Ativação desabilitada/)).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Ativar domínio" }).hasAttribute("disabled")).toBe(true);
+    expect(screen.getByRole("button", { name: "Ativar domínio" }).hasAttribute("disabled")).toBe(
+      true,
+    );
   });
 
   it("mostra o erro do servidor sem detalhes internos", async () => {
     const fetcher = vi.fn(async () => json({ error: "Acesso restrito ao Super ADM" }, 403));
-    render(<DomainLifecyclePanel domain={domain} token="tok" fetcher={fetcher as unknown as typeof fetch} />);
-    expect((await screen.findByRole("alert")).textContent).toContain("Acesso restrito ao Super ADM");
+    render(
+      <DomainLifecyclePanel
+        domain={domain}
+        token="tok"
+        fetcher={fetcher as unknown as typeof fetch}
+      />,
+    );
+    expect((await screen.findByRole("alert")).textContent).toContain(
+      "Acesso restrito ao Super ADM",
+    );
   });
 });
