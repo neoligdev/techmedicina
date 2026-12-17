@@ -138,5 +138,26 @@
       "function_count": 64
     },
     "probe": "3624e64a46bd4fb2812e8d161b7c6ff2446cb0be1bc4d7e2cfc3d129654a7998"
+  },
+  "j": {
+    "sources": {
+      "055_routing_key_lifecycle.sql": "6ccfdf05fc64c1225c0cf3f42c930aed80db63a5ab3cf2cfdfc2657ce86a3df4"
+    },
+    "apply": "99c278644a06e4f5bd0e9f4f57e1d6d08efb3bad9e87260c7a5099758400fbee",
+    "rollback": "803104039329551a667138a38c74311b6c764b55797e24a8e541367dca0140b4",
+    "expectedBefore": {
+      "functions": "b0b3daa0a8a383ec0de46ba8ce472d17",
+      "relations": "55696c454b2692ad771c321d1a2ecda5",
+      "structure": "a137bf472de38c914c02cde1c0f2e6b8",
+      "function_count": 62
+    },
+    "expectedAfter": {
+      "functions": "106fe4faa1a8eb3bf5a8ca640b5b5028",
+      "relations": "55696c454b2692ad771c321d1a2ecda5",
+      "structure": "e7c6e552e70439ae8e60eaa8c433ad21",
+      "function_count": 67
+    },
+    "builtOn": "h",
+    "probe": "9f9ec1b9f0935ff51af331fca16d41c2ffbd989ba3272119baaaaacbb334848e"
   }
 }

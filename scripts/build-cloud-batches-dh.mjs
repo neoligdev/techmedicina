@@ -44,6 +44,10 @@ export const BATCHES = {
   i: ["053"],
 };
 
+// Lotes construídos sobre outro estado que não o do lote anterior: J (055) parte do Cloud atual (após H),
+// independente de I. Se I for aplicado antes de J, J precisa ser regenerado (a guarda prévia aborta).
+export const DETACHED_BATCHES = { j: { after: "h", numbers: ["055"], privateFunctions: true } };
+
 // A simulação roda Postgres 18 (PGlite) e o Cloud roda 17.11: restrições NOT NULL do catálogo (contype 'n',
 // novidade do 18) ficam fora; a obrigatoriedade das colunas já entra por attnotnull.
 // Três impressões digitais: funções (definição + ACL), ACL das relações e estrutura (colunas, restrições,
@@ -119,7 +123,7 @@ async function catalog(db) {
     tables: await q(`SELECT c.oid::int AS oid, c.relname AS name FROM pg_class c
       WHERE c.relnamespace='public'::regnamespace AND c.relkind='r'`),
     columns:
-      await q(`SELECT c.relname AS tbl, a.attname AS col, pg_get_expr(d.adbin,d.adrelid) AS def
+      await q(`SELECT c.relname AS tbl, a.attname AS col, pg_get_expr(d.adbin,d.adrelid) AS def, a.attnotnull AS notnull
       FROM pg_attribute a JOIN pg_class c ON c.oid=a.attrelid LEFT JOIN pg_attrdef d ON d.adrelid=a.attrelid AND d.adnum=a.attnum
       WHERE c.relnamespace='public'::regnamespace AND c.relkind='r' AND a.attnum>0 AND NOT a.attisdropped`),
     constraints:
@@ -163,6 +167,12 @@ function rollbackFrom(before, after) {
   const newCols = after.columns.filter(
     (c) => oldTables.has(c.tbl) && !oldCols.has(key(c.tbl, c.col)),
   );
+  // Colunas existentes que mudaram de obrigatoriedade (ALTER COLUMN ... DROP/SET NOT NULL).
+  const oldColMap = new Map(before.columns.map((c) => [key(c.tbl, c.col), c]));
+  const nullChanged = after.columns.filter((c) => {
+    const old = oldColMap.get(key(c.tbl, c.col));
+    return old && old.notnull !== c.notnull;
+  });
   const beforeCons = new Map(before.constraints.map((c) => [key(c.tbl, c.name), c]));
   const afterCons = new Map(after.constraints.map((c) => [key(c.tbl, c.name), c]));
   const onOld = (tbl) => oldTables.has(tbl.replace(/^public\./, ""));
@@ -197,8 +207,18 @@ function rollbackFrom(before, after) {
   for (const f of restoredFns) sql.push(`${f.def};`);
   for (const c of addedCons) sql.push(`ALTER TABLE ${c.tbl} DROP CONSTRAINT ${c.name};`);
   for (const c of newCols) sql.push(`ALTER TABLE public.${c.tbl} DROP COLUMN ${c.col};`);
+  for (const c of nullChanged)
+    sql.push(
+      `ALTER TABLE public.${c.tbl} ALTER COLUMN ${c.col} ${c.notnull ? "DROP" : "SET"} NOT NULL;`,
+    );
   for (const c of droppedCons) sql.push(`ALTER TABLE ${c.tbl} ADD CONSTRAINT ${c.name} ${c.def};`);
-  return { sql: sql.join("\n"), newTables: newTables.map((t) => t.name), newFns, newCols };
+  return {
+    sql: sql.join("\n"),
+    newTables: newTables.map((t) => t.name),
+    newFns,
+    newCols,
+    nullChanged,
+  };
 }
 
 const guard = (name, sql) => `DO $${name}$\nBEGIN\n${sql}\nEND\n$${name}$;\n`;
@@ -230,40 +250,67 @@ async function build() {
   )
     throw new Error("simulação não reproduz o Cloud após o lote C");
   const manifest = { base: { cloudAfterC: manifestABC.c.cloudAfter, structure: start.structure } };
-  for (const [id, numbers] of Object.entries(BATCHES)) {
-    const parts = numbers.map((n) => body(fileFor(n)));
-    const pre = await fingerprint(db);
-    const before = await catalog(db);
-    await db.exec(`BEGIN;\n${parts.map((p) => p.sql).join("\n")}\nCOMMIT;`);
-    const post = await fingerprint(db);
-    const after = await catalog(db);
-    const diff = rollbackFrom(before, after);
+  for (const [id, numbers] of Object.entries(BATCHES)) await buildOne(db, id, numbers, manifest);
+  await db.close();
+  for (const [id, { after, numbers, privateFunctions }] of Object.entries(DETACHED_BATCHES)) {
+    const detached = await cloudStateDb();
+    for (const prior of Object.keys(BATCHES)) {
+      await detached.exec(read(`database/cloud-batches/lote-${prior}.sql`));
+      if (prior === after) break;
+    }
+    if (
+      JSON.stringify(await fingerprint(detached)) !== JSON.stringify(manifest[after].expectedAfter)
+    )
+      throw new Error(`base do lote ${id} não reproduz o estado após ${after}`);
+    await buildOne(detached, id, numbers, manifest, { privateFunctions });
+    manifest[id].builtOn = after;
+    await detached.close();
+  }
+  return manifest;
+}
 
-    // Checagens semânticas além das impressões digitais.
-    const semantic = [
-      ...diff.newTables.map((t) =>
-        must(
-          `(SELECT relrowsecurity FROM pg_class WHERE oid='public.${t}'::regclass) AND NOT has_table_privilege('anon','public.${t}','SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') AND NOT has_table_privilege('authenticated','public.${t}','INSERT,UPDATE,DELETE,TRUNCATE') AND (SELECT count(*) FROM public.${t})=0`,
-          `RLS, privilegios ou dados inesperados em ${t}`,
-        ),
+async function buildOne(db, id, numbers, manifest, options = {}) {
+  const parts = numbers.map((n) => body(fileFor(n)));
+  const pre = await fingerprint(db);
+  const before = await catalog(db);
+  await db.exec(`BEGIN;\n${parts.map((p) => p.sql).join("\n")}\nCOMMIT;`);
+  const post = await fingerprint(db);
+  const after = await catalog(db);
+  const diff = rollbackFrom(before, after);
+
+  // Checagens semânticas além das impressões digitais.
+  const semantic = [
+    ...diff.newTables.map((t) =>
+      must(
+        `(SELECT relrowsecurity FROM pg_class WHERE oid='public.${t}'::regclass) AND NOT has_table_privilege('anon','public.${t}','SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') AND NOT has_table_privilege('authenticated','public.${t}','INSERT,UPDATE,DELETE,TRUNCATE') AND (SELECT count(*) FROM public.${t})=0`,
+        `RLS, privilegios ou dados inesperados em ${t}`,
       ),
-      ...diff.newFns.map((f) =>
-        must(
-          `NOT has_function_privilege('anon','public.${f.name}(${f.types})','EXECUTE')`,
-          `${f.name} executavel por anon`,
-        ),
+    ),
+    ...diff.newFns.map((f) =>
+      must(
+        `NOT has_function_privilege('anon','public.${f.name}(${f.types})','EXECUTE')`,
+        `${f.name} executavel por anon`,
       ),
-    ].join("\n");
-    const header = `-- LOTE ${id.toUpperCase()} — gerado por scripts/build-cloud-batches-dh.mjs; não editar à mão.
+    ),
+    ...(options.privateFunctions
+      ? diff.newFns.map((f) =>
+          must(
+            `NOT has_function_privilege('authenticated','public.${f.name}(${f.types})','EXECUTE')`,
+            `${f.name} executavel por authenticated`,
+          ),
+        )
+      : []),
+  ].join("\n");
+  const header = `-- LOTE ${id.toUpperCase()} — gerado por scripts/build-cloud-batches-dh.mjs; não editar à mão.
 -- Executar como UMA única requisição (transação implícita): qualquer erro desfaz todo o lote.
 ${parts.map((p) => `-- ${p.file} sha256 ${p.sha}`).join("\n")}
 SET LOCAL lock_timeout = '5s';
 SET LOCAL statement_timeout = '120s';
 `;
-    const sql = `${header}${guard("pre", fpCheck(pre, "anterior").join("\n"))}${parts
-      .map((p) => `-- ===== ${p.file}\n${p.sql}\n`)
-      .join("")}${guard("post", [...fpCheck(post, "esperado"), semantic].join("\n"))}`;
-    const back = `-- REVERSÃO DO LOTE ${id.toUpperCase()} — gerada da diferença do catálogo; só funciona com as tabelas novas vazias.
+  const sql = `${header}${guard("pre", fpCheck(pre, "anterior").join("\n"))}${parts
+    .map((p) => `-- ===== ${p.file}\n${p.sql}\n`)
+    .join("")}${guard("post", [...fpCheck(post, "esperado"), semantic].join("\n"))}`;
+  const back = `-- REVERSÃO DO LOTE ${id.toUpperCase()} — gerada da diferença do catálogo; só funciona com as tabelas novas vazias.
 SET LOCAL lock_timeout = '5s';
 ${guard(
   "pre",
@@ -288,37 +335,34 @@ ${guard(
 )}${diff.sql}
 ${guard("post", fpCheck(pre, "anterior").join("\n"))}`;
 
-    // A reversão precisa devolver o estado anterior exato; depois o lote é reaplicado (atomicamente).
-    try {
-      await db.exec(back);
-    } catch (error) {
-      console.error("ROLLBACK SQL\n" + diff.sql);
-      throw new Error(`reversão ${id}: ${error.message}`);
-    }
-    const restored = await fingerprint(db);
-    if (JSON.stringify(restored) !== JSON.stringify(pre))
-      throw new Error(`reversão do lote ${id} não restaura o estado anterior`);
-    await db.exec(sql);
-    if (JSON.stringify(await fingerprint(db)) !== JSON.stringify(post))
-      throw new Error(`lote ${id} não reproduz o estado esperado`);
-
-    writeFileSync(new URL(`database/cloud-batches/lote-${id}.sql`, root), sql);
-    writeFileSync(new URL(`database/cloud-batches/lote-${id}-reversao.sql`, root), back);
-    manifest[id] = {
-      sources: Object.fromEntries(parts.map((p) => [p.file, p.sha])),
-      apply: sha(sql),
-      rollback: sha(back),
-      expectedBefore: pre,
-      expectedAfter: post,
-    };
+  // A reversão precisa devolver o estado anterior exato; depois o lote é reaplicado (atomicamente).
+  try {
+    await db.exec(back);
+  } catch (error) {
+    console.error("ROLLBACK SQL\n" + diff.sql);
+    throw new Error(`reversão ${id}: ${error.message}`);
   }
-  await db.close();
-  return manifest;
+  const restored = await fingerprint(db);
+  if (JSON.stringify(restored) !== JSON.stringify(pre))
+    throw new Error(`reversão do lote ${id} não restaura o estado anterior`);
+  await db.exec(sql);
+  if (JSON.stringify(await fingerprint(db)) !== JSON.stringify(post))
+    throw new Error(`lote ${id} não reproduz o estado esperado`);
+
+  writeFileSync(new URL(`database/cloud-batches/lote-${id}.sql`, root), sql);
+  writeFileSync(new URL(`database/cloud-batches/lote-${id}-reversao.sql`, root), back);
+  manifest[id] = {
+    sources: Object.fromEntries(parts.map((p) => [p.file, p.sha])),
+    apply: sha(sql),
+    rollback: sha(back),
+    expectedBefore: pre,
+    expectedAfter: post,
+  };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const manifest = await build();
-  for (const id of Object.keys(BATCHES)) {
+  for (const id of [...Object.keys(BATCHES), ...Object.keys(DETACHED_BATCHES)]) {
     const probe = read(`database/cloud-batches/sonda-lote-${id}.sql`);
     manifest[id].probe = sha(probe);
   }

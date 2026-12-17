@@ -39,6 +39,12 @@ const counts = async () =>
 const seeded = await counts();
 console.log(`Postgres ${version}; espelho`, JSON.stringify(seeded));
 
+// Lotes destacados (ex.: J sobre o estado após H): aplica os anteriores antes de começar.
+if (manifest[ids[0]].builtOn)
+  for (const prior of "defghi") {
+    await db.exec(read(`database/cloud-batches/lote-${prior}.sql`));
+    if (prior === manifest[ids[0]].builtOn) break;
+  }
 const first = manifest[ids[0]].expectedBefore;
 if (!same(await fp(), first)) fail(`estado inicial difere do esperado antes de ${ids[0]}`);
 

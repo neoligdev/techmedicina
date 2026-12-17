@@ -15,15 +15,20 @@ const entrySchema = z
   .object({
     id: z.string().uuid(),
     actorUserId: z.string().uuid(),
-    action: z.literal("routing_key_revoked"),
-    previousRevision: z.number().int().positive(),
+    // 055 acrescenta cadastro e ativação; a 022 só tinha revogação.
+    action: z.enum(["routing_key_registered", "routing_key_activated", "routing_key_revoked"]),
+    previousRevision: z.number().int().positive().nullable(),
     revision: z.number().int().positive(),
     wasActive: z.boolean(),
     publicKeyDigest: z.string().regex(/^[a-f0-9]{64}$/),
     occurredAt: z.string().datetime({ offset: true }),
   })
   .strict()
-  .refine((entry) => entry.revision === entry.previousRevision + 1);
+  .refine((entry) =>
+    entry.action === "routing_key_registered"
+      ? entry.previousRevision === null && entry.revision === 1 && !entry.wasActive
+      : entry.previousRevision !== null && entry.revision === entry.previousRevision + 1,
+  );
 const pageSchema = z
   .object({
     projectId: z.string().uuid(),
